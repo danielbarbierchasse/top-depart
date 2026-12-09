@@ -2,91 +2,139 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0e11" />
-  <title>Top Départ</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapDépart</title>
   <style>
     :root {
-      --bg: #0d0e11;
-      --surface: #15171c;
-      --surface-hover: #1c1f26;
-      --border: #262932;
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --amber: #f59e0b;
-      --blue: #38bdf8;
-      --green: #10b981;
-      --radius: 16px;
+      --bg: #0f1012;
+      --surface: #17191d;
+      --surface-2: #1f2228;
+      --border: #2c3038;
+      --text: #f1f2f4;
+      --muted: #9aa0a8;
+      --accent: #e03e3e;
+      --accent-hover: #c93232;
+      --accent-soft: rgba(224, 62, 62, 0.14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
+      line-height: 1.45;
       min-height: 100vh;
-      line-height: 1.5;
-      padding-bottom: 60px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: #464c58;
+      background: #272b33;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    button.ghost:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(13, 14, 17, 0.88);
-      backdrop-filter: blur(12px);
+      z-index: 10;
+      background: rgba(15, 16, 18, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
+    .brand-dot {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: var(--amber);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
-    .sync-pill.online .sync-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .sync-pill.online { color: #d1fae5; border-color: rgba(16, 185, 129, 0.35); }
-    .sync-pill.offline .sync-dot { background: #ef4444; }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
     .header-actions {
       display: flex;
@@ -95,1262 +143,1948 @@
       flex-wrap: wrap;
     }
 
-    .btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover { background: var(--surface-hover); border-color: #3a3f4d; }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
-
-    .container {
-      max-width: 1120px;
+    main {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 28px 20px;
+      padding: 24px 16px 64px;
     }
 
-    .cards-grid {
+    /* Écran 1 : deux grandes tuiles illustrées */
+    .home-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
       gap: 24px;
-      margin-top: 8px;
+      margin-top: 24px;
     }
 
-    .trip-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+    .mode-tile {
+      position: relative;
+      min-height: 285px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 0;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: var(--surface);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .trip-card:hover {
-      transform: translateY(-3px);
-      border-color: #3f4554;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    .mode-tile.van-tile {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.24), transparent 55%),
+        linear-gradient(155deg, #2b1d14 0%, #17191d 55%, #111317 100%);
     }
 
-    .trip-card.van:hover { border-color: rgba(245, 158, 11, 0.5); }
-    .trip-card.plane:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .mode-tile.plane-tile {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.24), transparent 55%),
+        linear-gradient(155deg, #132536 0%, #17191d 55%, #111317 100%);
+    }
 
-    .card-art {
-      height: 195px;
-      width: 100%;
+    .mode-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .mode-art-wrap {
       position: relative;
+      width: 100%;
+      height: 168px;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .card-art svg { width: 100%; height: 100%; display: block; }
-
-    .card-body { padding: 22px 24px 24px; position: relative; }
-
-    .trip-card.van .card-body {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, rgba(21, 23, 28, 0) 100%);
+    .mode-art-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .trip-card.plane .card-body {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09) 0%, rgba(21, 23, 28, 0) 100%);
-    }
-
-    .badge-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #d1d5db;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 10px;
-    }
-
-    .card-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
-
-    .card-progress-wrap { display: flex; align-items: center; gap: 12px; }
-
-    .progress-bar {
-      flex: 1;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .trip-card.van .progress-fill { background: var(--amber); }
-    .trip-card.plane .progress-fill { background: var(--blue); }
-
-    .progress-label { font-size: 0.8rem; font-weight: 700; color: #e5e7eb; white-space: nowrap; }
-
-    .view-hidden { display: none !important; }
-
-    .checklist-topbar {
+    .mode-body {
+      padding: 18px 22px 22px;
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mode-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .mode-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .mode-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Navigation supérieure */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .checklist-title-group { display: flex; align-items: center; gap: 14px; }
-    .checklist-title-group h2 { font-size: 1.6rem; font-weight: 800; }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-    .toolbar {
+    .current-mode-badge {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Écran 2 : tuiles carrées colorées */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .cat-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background:
+        linear-gradient(165deg, color-mix(in srgb, var(--tile-color, #e03e3e) 22%, #17191d) 0%, #15171b 100%);
+      border: 1px solid color-mix(in srgb, var(--tile-color, #e03e3e) 42%, #2c3038);
+      border-top: 4px solid var(--tile-color, #e03e3e);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cat-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--tile-color, #e03e3e);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .cat-tile.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    .cat-tile.drag-over {
+      border-style: dashed;
+      border-width: 2px;
+      border-color: #fff;
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: color-mix(in srgb, var(--tile-color, #e03e3e) 24%, rgba(15, 16, 18, 0.7));
+      border: 1px solid color-mix(in srgb, var(--tile-color, #e03e3e) 55%, transparent);
+    }
+
+    .cat-tools {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tile-mini-btn {
+      padding: 5px 7px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: rgba(15, 16, 18, 0.75);
+      color: var(--muted);
+    }
+
+    .tile-mini-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .cat-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .cat-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .drag-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Écran 3 : détail d'une liste */
+    .print-header {
+      display: none;
+    }
+
+    .list-banner {
+      background:
+        linear-gradient(120deg, color-mix(in srgb, var(--list-color, #e03e3e) 20%, #17191d) 0%, #17191d 70%);
+      border: 1px solid color-mix(in srgb, var(--list-color, #e03e3e) 38%, #2c3038);
+      border-left: 5px solid var(--list-color, #e03e3e);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .list-banner-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .list-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-box {
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .progress-top strong {
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .search-input {
+      min-width: 200px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .add-label {
+      flex: 1 1 240px;
+    }
+
+    .add-qty {
+      width: 86px;
+    }
+
+    .items-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      min-width: 210px;
-      flex: 1;
-      max-width: 320px;
-    }
-
-    .search-input:focus { outline: none; border-color: var(--accent); }
-
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-
-    .cat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .cat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cat-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cat-count {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.06);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .cat-actions { display: flex; gap: 4px; }
-
-    .icon-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-    }
-
-    .icon-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .icon-btn.danger:hover { color: #f87171; }
-
-    .items-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .item-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.02);
-      transition: background 0.12s;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .item-row:hover { background: rgba(255, 255, 255, 0.05); }
-
-    .item-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-      font-size: 0.92rem;
-      user-select: none;
+    .item-row:last-child {
+      border-bottom: none;
     }
 
-    .item-checkbox {
-      width: 18px;
-      height: 18px;
+    .item-row.checked .item-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-check {
+      width: 19px;
+      height: 19px;
       accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .qty-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      padding: 1px 7px;
-      border-radius: 999px;
-      margin-left: 4px;
-      white-space: nowrap;
-    }
-
-    .item-row.checked .item-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
-      opacity: 0.65;
-    }
-
-    .add-item-form { display: flex; gap: 6px; }
-
-    .add-item-input {
+    .item-text {
       flex: 1;
+      font-size: 0.95rem;
+      cursor: pointer;
+      word-break: break-word;
+      margin-left: 2px;
+    }
+
+    .print-qty-badge {
+      display: none;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .edit-text-input {
+      flex: 1;
+      padding: 6px 9px !important;
+      font-size: 0.92rem !important;
+      margin-left: 2px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 10px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 2px 4px;
+      flex-shrink: 0;
     }
 
-    .add-item-input:focus { outline: none; border-color: var(--accent); }
+    .qty-btn {
+      padding: 2px 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.2;
+      border-radius: 5px;
+    }
 
+    .qty-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .qty-input {
+      width: 48px;
+      text-align: center;
+      border: none !important;
+      background: transparent !important;
+      padding: 3px 2px !important;
+      font-size: 0.88rem !important;
+      font-weight: 600;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .move-btn, .edit-item-btn, .del-item-btn {
+      padding: 4px 7px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: transparent;
+      border-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .move-btn:hover:not(:disabled), .edit-item-btn:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .del-item-btn:hover:not(:disabled) {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .empty-state {
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: flex;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 520px;
-      padding: 22px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+      border-radius: 14px;
+      padding: 20px;
     }
 
-    .modal h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .modal p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
-
-    .modal textarea, .modal select, .modal input[type="text"] {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 14px;
-      font-family: inherit;
     }
 
-    .modal textarea { min-height: 150px; resize: vertical; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; }
+    .modal-header h2 {
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #1f232c;
-      color: #fff;
-      border: 1px solid #374151;
-      padding: 10px 16px;
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"], .field select, .field textarea {
+      width: 100%;
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      padding: 0;
+      border: 2px solid transparent;
+    }
+
+    .swatch-btn.selected {
+      border-color: #fff;
+      transform: scale(1.12);
+    }
+
+    .color-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .color-custom-wrap input[type="color"] {
+      width: 34px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .icon-picker {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .icon-choice {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-choice.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preview-box {
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      z-index: 200;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
+      background: var(--bg);
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 6px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .preview-row:last-child {
+      border-bottom: none;
+    }
+
+    .preview-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .preview-qty {
+      width: 60px;
+      padding: 3px 6px !important;
+      font-size: 0.82rem !important;
+      text-align: center;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
 
     @media print {
-      header, .toolbar, .add-item-form, .cat-actions, .icon-btn, #homeView { display: none !important; }
-      body { background: #fff; color: #000; padding: 0; }
-      .cat-card { border: 1px solid #ccc; background: #fff; break-inside: avoid; }
-      .cat-title, .item-text { color: #000 !important; }
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        min-height: auto;
+      }
+
+      header,
+      .nav-bar,
+      .list-banner-actions,
+      .progress-box,
+      .controls-row,
+      .add-row,
+      .qty-box,
+      .move-btn,
+      .edit-item-btn,
+      .del-item-btn,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #111;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #111;
+      }
+
+      .print-meta {
+        font-size: 0.85rem;
+        color: #444;
+      }
+
+      .list-banner {
+        background: #fff !important;
+        border: none !important;
+        border-bottom: 1px solid #ccc !important;
+        border-radius: 0;
+        padding: 0 0 8px 0;
+        margin-bottom: 12px;
+      }
+
+      .list-banner-title {
+        color: #111;
+      }
+
+      .items-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6px;
+      }
+
+      .item-row {
+        border-bottom: 1px solid #ddd !important;
+        padding: 8px 12px;
+        page-break-inside: avoid;
+      }
+
+      .item-row:hover {
+        background: transparent !important;
+      }
+
+      .item-row.checked .item-text {
+        color: #555 !important;
+      }
+
+      .item-text {
+        color: #111 !important;
+      }
+
+      .print-qty-badge.has-qty {
+        display: inline;
+        color: #111;
+      }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="brand" onclick="showHome()">
-      <h1>Top Départ</h1>
-      <span id="syncPill" class="sync-pill">
-        <span class="sync-dot"></span>
-        <span id="syncText">Connexion...</span>
-      </span>
-    </div>
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" title="Retour à l'accueil">
+        <span class="brand-dot"></span>
+        <h1>CapDépart</h1>
+      </div>
 
-    <div class="header-actions">
-      <button class="btn" onclick="openKeepModal()">Importer Keep</button>
-      <button class="btn" onclick="exportJSON()">Export JSON</button>
-      <button class="btn" onclick="triggerImportJSON()">Import JSON</button>
-      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="handleImportJSON(event)" />
+      <div class="header-actions">
+        <button id="openImportBtn">Importer Keep</button>
+        <button id="exportJsonBtn" title="Exporter une sauvegarde JSON">Export JSON</button>
+        <button id="importJsonTriggerBtn" title="Importer une sauvegarde JSON">Import JSON</button>
+        <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
+      </div>
     </div>
   </header>
 
-  <main id="homeView" class="container">
-    <div class="cards-grid">
-      <div class="trip-card van" onclick="openProfile('fourgon')">
-        <div class="card-art">
-          <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="vanSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2b1e10"/>
-                <stop offset="100%" stop-color="#14110e"/>
-              </linearGradient>
-            </defs>
-            <rect width="600" height="240" fill="url(#vanSky)"/>
-            <circle cx="470" cy="64" r="34" fill="#f59e0b" opacity="0.22"/>
-            <circle cx="470" cy="64" r="20" fill="#f59e0b"/>
-            <path d="M0 165 Q 140 120 300 155 T 600 140 L 600 240 L 0 240 Z" fill="#1c1917"/>
-            <path d="M0 185 Q 200 150 420 175 T 600 165 L 600 240 L 0 240 Z" fill="#121110"/>
-            <rect x="0" y="196" width="600" height="44" fill="#0c0c0e"/>
-            <line x1="20" y1="216" x2="70" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="115" y1="216" x2="165" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="210" y1="216" x2="260" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="305" y1="216" x2="355" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="400" y1="216" x2="450" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <line x1="495" y1="216" x2="545" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <g transform="translate(135, 86)">
-              <rect x="35" y="0" width="90" height="7" rx="3" fill="#64748b"/>
-              <path d="M16 14 H185 C198 14 206 22 212 42 L222 72 C225 78 225 84 225 92 V102 C225 107 221 110 216 110 H14 C8 110 4 106 4 100 V26 C4 19 9 14 16 14 Z" fill="#f8fafc"/>
-              <rect x="4" y="68" width="221" height="12" fill="#f59e0b"/>
-              <rect x="24" y="28" width="44" height="26" rx="5" fill="#1e293b"/>
-              <rect x="80" y="28" width="54" height="26" rx="5" fill="#1e293b"/>
-              <path d="M148 28 H184 C190 28 194 31 197 38 L203 54 H148 Z" fill="#bae6fd"/>
-              <rect x="217" y="83" width="8" height="10" rx="2" fill="#fef08a"/>
-              <circle cx="54" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-              <circle cx="54" cy="110" r="9" fill="#cbd5e1"/>
-              <circle cx="176" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
-              <circle cx="176" cy="110" r="9" fill="#cbd5e1"/>
-            </g>
-          </svg>
-        </div>
-        <div class="card-body">
-          <span class="badge-tag">ROAD TRIP &amp; AUTONOMIE</span>
-          <h2 class="card-title">Fourgon</h2>
-          <p class="card-desc" id="vanDesc">Chargement, bivouac, matériel et vie à bord</p>
-          <div class="card-progress-wrap">
-            <div class="progress-bar"><div class="progress-fill" id="vanProgressFill" style="width:0%"></div></div>
-            <span class="progress-label" id="vanProgressText">0 / 0</span>
-          </div>
-        </div>
-      </div>
+  <main id="appRoot"></main>
 
-      <div class="trip-card plane" onclick="openProfile('avion')">
-        <div class="card-art">
-          <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="planeSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0f2334"/>
-                <stop offset="100%" stop-color="#11161d"/>
-              </linearGradient>
-            </defs>
-            <rect width="600" height="240" fill="url(#planeSky)"/>
-            <circle cx="145" cy="72" r="32" fill="#38bdf8" opacity="0.16"/>
-            <ellipse cx="430" cy="155" rx="75" ry="14" fill="#1e293b" opacity="0.7"/>
-            <ellipse cx="140" cy="175" rx="90" ry="15" fill="#1e293b" opacity="0.7"/>
-            <path d="M55 182 Q 280 145 545 102" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 10" opacity="0.7"/>
-            <g transform="translate(230, 38) rotate(-12)">
-              <polygon points="88,52 128,12 146,14 116,52" fill="#94a3b8"/>
-              <polygon points="14,52 2,20 22,20 42,52" fill="#0284c7"/>
-              <path d="M10 52 H188 C210 52 224 58 228 65 C224 72 208 76 186 76 H24 C14 76 8 68 10 52 Z" fill="#f8fafc"/>
-              <path d="M24 70 H195 C206 70 218 68 225 65 C221 72 206 76 186 76 H24 Z" fill="#38bdf8"/>
-              <path d="M196 56 H212 C217 56 221 59 223 62 H196 Z" fill="#0f172a"/>
-              <circle cx="65" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="80" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="95" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="110" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="125" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="140" cy="62" r="2.8" fill="#1e293b"/>
-              <circle cx="155" cy="62" r="2.8" fill="#1e293b"/>
-              <polygon points="94,68 134,108 154,106 124,68" fill="#cbd5e1"/>
-            </g>
-          </svg>
-        </div>
-        <div class="card-body">
-          <span class="badge-tag">BAGAGES &amp; DÉPART</span>
-          <h2 class="card-title">Voyage en avion</h2>
-          <p class="card-desc" id="planeDesc">Valise, documents, santé et électronique</p>
-          <div class="card-progress-wrap">
-            <div class="progress-bar"><div class="progress-fill" id="planeProgressFill" style="width:0%"></div></div>
-            <span class="progress-label" id="planeProgressText">0 / 0</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <section id="checklistView" class="container view-hidden">
-    <div class="checklist-topbar">
-      <div class="checklist-title-group">
-        <button class="btn" onclick="showHome()">← Accueil</button>
-        <h2 id="activeProfileTitle">Fourgon</h2>
-      </div>
-      <span class="progress-label" id="activeProgressBadge">0 / 0 prêts</span>
-    </div>
-
-    <div class="toolbar">
-      <button class="btn btn-primary" onclick="openNewCategoryModal()">+ Nouvelle catégorie</button>
-      <button class="btn" onclick="uncheckAllCurrent()">↺ Tout décocher</button>
-      <button class="btn" id="toggleHideCheckedBtn" onclick="toggleHideChecked()">Masquer cochés</button>
-      <button class="btn" onclick="window.print()">Imprimer</button>
-      <input type="text" id="searchInput" class="search-input" placeholder="Filtrer un objet..." oninput="renderChecklist()" />
-    </div>
-
-    <div id="categoriesGrid" class="categories-grid"></div>
-  </section>
-
-  <div id="keepModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('keepModal')">
+  <div class="modal-backdrop" id="listModal">
     <div class="modal">
-      <h3>Importer une liste Google Keep</h3>
-      <p>Colle ta liste copiée depuis Google Keep (une ligne par article). Elle sera ajoutée comme nouvelle catégorie.</p>
-      <select id="keepTargetProfile">
-        <option value="fourgon">Dans : Fourgon</option>
-        <option value="avion">Dans : Voyage en avion</option>
-      </select>
-      <input type="text" id="keepCategoryTitle" placeholder="Nom de la catégorie" />
-      <textarea id="keepTextInput" placeholder="- Élément 1&#10;- Élément 2"></textarea>
+      <div class="modal-header">
+        <h2 id="listModalTitle">Nouvelle liste</h2>
+        <button class="ghost" id="closeListModalBtn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="listNameInput">Nom de la catégorie</label>
+        <input type="text" id="listNameInput" placeholder="Ex. : Préparation, Vêtements, Papiers..." />
+      </div>
+
+      <div class="field">
+        <label>Dessin / icône de la tuile</label>
+        <div class="icon-picker" id="iconPicker"></div>
+      </div>
+
+      <div class="field">
+        <label>Couleur de la tuile</label>
+        <div class="swatches" id="colorSwatches"></div>
+      </div>
+
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('keepModal')">Annuler</button>
-        <button class="btn btn-primary" onclick="importFromKeep()">Importer la liste</button>
+        <button type="button" id="cancelListModalBtn">Annuler</button>
+        <button type="button" class="primary" id="saveListModalBtn">Enregistrer</button>
       </div>
     </div>
   </div>
 
-  <div id="catModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('catModal')">
+  <div class="modal-backdrop" id="importModal">
     <div class="modal">
-      <h3>Nouvelle catégorie</h3>
-      <p>Ajoute une rubrique à ta liste de départ.</p>
-      <input type="text" id="newCatTitleInput" placeholder="Nom de la catégorie..." onkeydown="if(event.key==='Enter') createCategory()" />
+      <div class="modal-header">
+        <h2><span class="brand-dot"></span> Importer depuis Google Keep</h2>
+        <button class="ghost" id="closeImportBtn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="keepRawInput">Colle ici ta liste copiée depuis Google Keep :</label>
+        <textarea id="keepRawInput" placeholder="Ex. :&#10;- 5 t-shirts légers&#10;- 6 boîtes de conserve&#10;- Passeport"></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="targetProfileSelect">Mode de destination</label>
+          <select id="targetProfileSelect">
+            <option value="fourgon">Fourgon</option>
+            <option value="avion">Voyage en avion</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="targetListSelect">Liste de destination</label>
+          <select id="targetListSelect"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <label id="previewCountLabel" style="margin:0;">Aperçu (0 élément sélectionné)</label>
+          <button type="button" class="ghost" id="toggleSelectAllPreviewBtn" style="padding:3px 8px; font-size:0.8rem;">
+            Tout cocher / décocher
+          </button>
+        </div>
+        <div class="preview-box" id="previewList">
+          <div class="empty-state">Colle du texte ci-dessus pour voir l'aperçu.</div>
+        </div>
+      </div>
+
       <div class="modal-footer">
-        <button class="btn" onclick="closeModal('catModal')">Annuler</button>
-        <button class="btn btn-primary" onclick="createCategory()">Créer</button>
+        <button type="button" id="cancelImportBtn">Annuler</button>
+        <button type="button" class="primary" id="confirmImportBtn" disabled>Importer les éléments</button>
       </div>
     </div>
   </div>
-
-  <div id="toast" class="toast"></div>
 
   <script>
-    const SUPABASE_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
-    let sb = null;
-    if (window.supabase) {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    }
+    const STORAGE_KEY = 'capdepart_v2_data';
+    const COLORS = ['#e03e3e', '#d97706', '#2563eb', '#0d9488', '#7c3aed', '#db2777', '#65a30d', '#64748b'];
+    const ICONS = ['🚐', '✈️', '👕', '📄', '🩺', '🛠️', '🍳', '🔌', '🎒', '🥾', '🧴', '📌'];
 
-    const INITIAL_PROFILES = {
+    const MODE_META = {
       fourgon: {
         label: 'Fourgon',
-        subtitle: 'Chargement, bivouac, matériel et vie à bord',
-        lists: [
-          {
-            id: 'fourgon-vetements', name: 'Vêtements dan', icon: '👕', color: '#e03e3e',
-            items: [
-              { id: 'imp-1796739205160-0', text: 'Sweat-shirts / Pulls', qty: 3, checked: false },
-              { id: 'imp-1796739205160-1', text: 'K-way / Coupe-vent / Manteau', qty: 2, checked: false },
-              { id: 'imp-1796739205160-2', text: 'Jeans et pantalons', qty: 3, checked: false },
-              { id: 'imp-1796739205160-3', text: 'T-shirts', qty: 12, checked: false },
-              { id: 'imp-1796739205160-4', text: 'Maillots de bain', qty: 1, checked: false },
-              { id: 'imp-1796739205160-5', text: 'Pyjamas', qty: 1, checked: false },
-              { id: 'imp-1796739205160-6', text: 'Sous-vêtements', qty: 12, checked: false },
-              { id: 'imp-1796739205160-7', text: 'Tongs', qty: 1, checked: false },
-              { id: 'item-1796739308158-ydbn', text: 'pantoufles', qty: 1, checked: false },
-              { id: 'item-1796743914274-5d73', text: 'crocs', qty: 1, checked: false },
-              { id: 'imp-1796739205160-8', text: 'Baskets / Chaussures de randonnée', qty: 1, checked: false },
-              { id: 'imp-1796739205160-9', text: 'Casquettes / Chapeaux', qty: 1, checked: false },
-              { id: 'imp-1796739205160-10', text: 'Coussins', qty: '', checked: false },
-              { id: 'imp-1796739205160-11', text: 'Des draps', qty: '', checked: false },
-              { id: 'imp-1796739205160-12', text: 'Couverture / plaid', qty: '', checked: false }
-            ]
-          },
-          { id: 'fourgon-1796739406566', name: 'vetements la glaude', icon: '👕', color: '#65a30d', items: [] },
-          {
-            id: 'fourgon-papiers', name: 'Papiers & Santé', icon: '📄', color: '#d97706',
-            items: [
-              { id: 'f11', text: 'Cartes grises, assurances & permis', qty: 1, checked: false },
-              { id: 'f12', text: 'Cartes bancaires & espèces', qty: 1, checked: false },
-              { id: 'f13', text: 'Trousse à pharmacie & traitements', qty: 1, checked: false }
-            ]
-          },
-          {
-            id: 'fourgon-1796736866827', name: 'preparation marcel', icon: '🛠️', color: '#2563eb',
-            items: [
-              { id: 'imp-1796737120710-0', text: 'Niveaux', qty: '', checked: false },
-              { id: 'imp-1796737120710-1', text: 'Remplissage eau', qty: '', checked: false },
-              { id: 'imp-1796737120710-2', text: 'Remplissage jerrican', qty: '', checked: false },
-              { id: 'imp-1796737120710-3', text: 'Mise en route frigo', qty: '', checked: false },
-              { id: 'imp-1796737120710-4', text: 'Mise en route WC', qty: '', checked: false },
-              { id: 'imp-1796737120710-5', text: 'Produits clopes', qty: '', checked: false },
-              { id: 'imp-1796737120710-6', text: 'Linge de maison', qty: '', checked: false },
-              { id: 'imp-1796737120710-7', text: 'charge', qty: '', checked: false },
-              { id: 'imp-1796737120710-8', text: 'Produit vaisselle', qty: '', checked: false },
-              { id: 'imp-1796737120710-9', text: 'Écouteurs', qty: '', checked: false },
-              { id: 'imp-1796737120710-10', text: 'Tablette', qty: '', checked: false },
-              { id: 'imp-1796737120710-11', text: 'Livre', qty: '', checked: false },
-              { id: 'imp-1796737120710-12', text: 'Liseuse', qty: '', checked: false },
-              { id: 'imp-1796737120710-13', text: 'Médicaments', qty: '', checked: false },
-              { id: 'imp-1796737120710-14', text: 'Shampooing', qty: '', checked: false },
-              { id: 'imp-1796737120710-15', text: 'Gel douche', qty: '', checked: false },
-              { id: 'imp-1796737120710-16', text: 'Lingettes corps', qty: '', checked: false },
-              { id: 'imp-1796737120710-17', text: 'Lingettes ménage', qty: '', checked: false },
-              { id: 'imp-1796737120710-18', text: 'PQ', qty: '', checked: false },
-              { id: 'imp-1796737120710-19', text: 'Tondeuse', qty: '', checked: false },
-              { id: 'imp-1796737120710-20', text: 'Savon mains', qty: '', checked: false },
-              { id: 'imp-1796737120710-21', text: 'Deo', qty: '', checked: false },
-              { id: 'imp-1796737120710-22', text: 'Passeport', qty: '', checked: false },
-              { id: 'imp-1796737120710-23', text: 'Éponges', qty: '', checked: false },
-              { id: 'imp-1796737120710-24', text: 'Dosettes chlore', qty: '', checked: false },
-              { id: 'imp-1796737120710-25', text: 'Caisse a outils', qty: '', checked: false },
-              { id: 'imp-1796737120710-26', text: 'Gourde', qty: '', checked: false },
-              { id: 'imp-1796737120710-27', text: 'Power bank', qty: '', checked: false }
-            ]
-          },
-          {
-            id: 'fourgon-1796736893006', name: 'nourriture', icon: '🍳', color: '#0d9488',
-            items: [
-              { id: 'imp-1796736965724-0', text: 'Ail en poudre', qty: 1, checked: false },
-              { id: 'imp-1796736965724-1', text: 'Eau gazeuse', qty: 6, checked: false },
-              { id: 'imp-1796736965724-2', text: 'Vin', qty: 2, checked: false },
-              { id: 'imp-1796736965724-3', text: 'Coca', qty: 6, checked: false },
-              { id: 'imp-1796736965724-4', text: 'Farine', qty: 1, checked: false },
-              { id: 'imp-1796736965724-5', text: 'Conserves', qty: 6, checked: false },
-              { id: 'imp-1796736965724-6', text: 'Pâtes', qty: 3, checked: false },
-              { id: 'imp-1796736965724-7', text: 'Riz', qty: 2, checked: false },
-              { id: 'imp-1796736965724-8', text: 'Petit dej', qty: 1, checked: false },
-              { id: 'imp-1796736965724-9', text: 'Lait', qty: 6, checked: false },
-              { id: 'imp-1796736965724-10', text: 'Fruits et légumes', qty: '', checked: false },
-              { id: 'imp-1796736965724-11', text: 'Yaourts', qty: '', checked: false },
-              { id: 'imp-1796736965724-12', text: 'Fromage', qty: '', checked: false },
-              { id: 'imp-1796736965724-13', text: 'Confiture', qty: '', checked: false },
-              { id: 'imp-1796736965724-14', text: 'Moutarde', qty: '', checked: false },
-              { id: 'imp-1796736965724-15', text: 'Beurre', qty: '', checked: false },
-              { id: 'imp-1796736965724-16', text: 'Café', qty: '', checked: false },
-              { id: 'imp-1796736965724-17', text: 'Céréales', qty: '', checked: false },
-              { id: 'imp-1796736965724-18', text: 'Viande', qty: '', checked: false },
-              { id: 'imp-1796736965724-19', text: 'Purée', qty: '', checked: false },
-              { id: 'imp-1796736965724-20', text: 'Polenta', qty: 4, checked: false },
-              { id: 'imp-1796736965724-21', text: 'Sel', qty: '', checked: false },
-              { id: 'imp-1796736965724-22', text: 'Poivre', qty: '', checked: false },
-              { id: 'imp-1796736965724-23', text: 'Sopalin', qty: '', checked: false },
-              { id: 'imp-1796736965724-24', text: 'Eau minérale', qty: 6, checked: false },
-              { id: 'imp-1796736965724-25', text: 'Charcuterie', qty: '', checked: false },
-              { id: 'imp-1796736965724-26', text: 'Biscuits apéro', qty: '', checked: false },
-              { id: 'imp-1796736965724-27', text: 'Huile', qty: 1, checked: false },
-              { id: 'imp-1796736965724-28', text: 'Vinaigre', qty: 1, checked: false },
-              { id: 'imp-1796736965724-29', text: 'Œufs', qty: 8, checked: false },
-              { id: 'imp-1796736965724-30', text: 'Produit wc', qty: 1, checked: false },
-              { id: 'imp-1796736965724-31', text: 'recharge nescafé', qty: 1, checked: false }
-            ]
-          },
-          {
-            id: 'fourgon-1796738013267', name: 'maison avant depart', icon: '🔌', color: '#7c3aed',
-            items: [
-              { id: 'imp-1796738122636-1', text: 'Débrancher télé, imprimante, ordinateur ,frigo', qty: '', checked: false },
-              { id: 'imp-1796738122636-2', text: 'Batterie voiture', qty: 2, checked: false },
-              { id: 'imp-1796738122636-3', text: "Couper l'eau", qty: '', checked: false },
-              { id: 'imp-1796738122636-4', text: 'Éteindre cumulus', qty: '', checked: false },
-              { id: 'imp-1796738122636-5', text: 'Cacher clés', qty: '', checked: false },
-              { id: 'imp-1796738122636-6', text: 'Fermer volets', qty: '', checked: false },
-              { id: 'imp-1796738122636-7', text: 'Rentrer coussins sdj', qty: '', checked: false }
-            ]
-          },
-          {
-            id: 'fourgon-1796738569093', name: 'hivernage', icon: '🚐', color: '#db2777',
-            items: [
-              { id: 'imp-1796738586957-0', text: 'Nettoyage cuves', qty: '', checked: false },
-              { id: 'imp-1796738586957-1', text: 'Purge robinet', qty: '', checked: false },
-              { id: 'imp-1796738586957-2', text: 'Purge cumulus mk PM', qty: '', checked: false },
-              { id: 'imp-1796738586957-3', text: 'Enlever couette et coussins', qty: '', checked: false },
-              { id: 'imp-1796738586957-4', text: 'Graissage joints', qty: '', checked: false },
-              { id: 'imp-1796738586957-5', text: 'Débranchez batterie moteur', qty: '', checked: false },
-              { id: 'imp-1796738586957-6', text: "Absorbeur d'humidité", qty: '', checked: false },
-              { id: 'imp-1796738586957-7', text: 'Bâche', qty: '', checked: false },
-              { id: 'imp-1796738586957-8', text: 'Enlever bouteille de gaz', qty: '', checked: false },
-              { id: 'imp-1796738586957-9', text: 'Nettoyage extérieur', qty: '', checked: false },
-              { id: 'imp-1796738586957-10', text: 'Nettoyage intérieur', qty: '', checked: false }
-            ]
-          }
-        ]
+        badge: 'Road trip & autonomie',
+        subtitle: 'Chargement, bivouac, matériel et vie à bord'
       },
       avion: {
         label: 'Voyage en avion',
-        subtitle: 'Valise, documents, santé et électronique',
-        lists: [
-          {
-            id: 'avion-vetements', name: 'Vêtements dan', icon: '👕', color: '#e03e3e',
-            items: [
-              { id: 'imp-1796738291650-0', text: 't-shirts légers et respirants (mérinos fin ou synthétique séchage rapide)', qty: 7, checked: false },
-              { id: 'imp-1796738291650-1', text: 't-shirt manches longues léger (soleil et moustiques le soir)', qty: 1, checked: false },
-              { id: 'imp-1796738291650-2', text: "polaire fine ou coupe-vent léger déperlant (matins frais à Ella, Lipton's Seat et train)", qty: 1, checked: false },
-              { id: 'imp-1796738291650-3', text: 'shorts légers', qty: 2, checked: false },
-              { id: 'imp-1796738291650-4', text: 'pantalon léger (toile fine ou souple, pour soirées fraîches et temples)', qty: 1, checked: false },
-              { id: 'imp-1796738291650-6', text: 'sous-vêtements', qty: 7, checked: false },
-              { id: 'imp-1796738291650-7', text: 'maillot de bain', qty: 1, checked: false },
-              { id: 'imp-1796738291650-8', text: 'casquette ou chapeau + lunettes de soleil', qty: 1, checked: false },
-              { id: 'imp-1796738291650-10', text: "paire de baskets légères à semelle accrocheuse (dans l'avion)", qty: 1, checked: false },
-              { id: 'imp-1796738291650-11', text: 'paire de sandales ou tongs robustes', qty: 1, checked: false },
-              { id: 'imp-1796738291650-13', text: 'sac à viande (soie ou microfibre fine)', qty: 1, checked: false },
-              { id: 'imp-1796738291650-14', text: 'poncho de pluie léger ou coupe-vent imperméable compact', qty: 1, checked: false },
-              { id: 'item-1796738347338-swz2', text: 'chaussettes', qty: 4, checked: false }
-            ]
-          },
-          { id: 'avion-1796739436785', name: 'vetements la glaude', icon: '🎒', color: '#e2ee3a', items: [] },
-          {
-            id: 'avion-papiers', name: 'Papiers & Santé', icon: '🩺', color: '#d97706',
-            items: [
-              { id: 'a6', text: 'Passeports & copies numériques', qty: 1, checked: false },
-              { id: 'a7', text: 'Billets d’avion & réservations', qty: 1, checked: false },
-              { id: 'item-1796743590186-r8kn', text: 'visa', qty: 1, checked: false }
-            ]
-          },
-          {
-            id: 'avion-technique', name: 'Bagage & Électronique', icon: '🔌', color: '#2563eb',
-            items: [
-              { id: 'a9', text: 'Adaptateur prise universel & chargeurs', qty: 1, checked: false },
-              { id: 'a10', text: 'Batterie externe', qty: 1, checked: false },
-              { id: 'a11', text: 'Appareil photo, cartes mémoire & câbles', qty: 1, checked: false },
-              { id: 'item-1796743528887-vvba', text: 'telephone', qty: 2, checked: false },
-              { id: 'item-1796743543061-846r', text: 'tablette', qty: '', checked: false }
-            ]
-          },
-          {
-            id: 'avion-1796738160792', name: 'maison avant départ', icon: '📄', color: '#0d9488',
-            items: [
-              { id: 'imp-1796738168208-1', text: 'Débrancher télé, imprimante, ordinateur ,frigo', qty: '', checked: false },
-              { id: 'imp-1796738168208-2', text: 'Batterie voiture', qty: '', checked: false },
-              { id: 'imp-1796738168208-3', text: "Couper l'eau", qty: '', checked: false },
-              { id: 'imp-1796738168208-4', text: 'Éteindre cumulus', qty: '', checked: false },
-              { id: 'imp-1796738168208-5', text: 'Cacher clés', qty: '', checked: false },
-              { id: 'imp-1796738168208-6', text: 'Fermer volets', qty: '', checked: false },
-              { id: 'imp-1796738168208-7', text: 'Rentrer coussins sdj', qty: '', checked: false }
-            ]
-          },
-          {
-            id: 'avion-1796743633779', name: 'medicaments', icon: '🩺', color: '#db2777',
-            items: [
-              { id: 'item-1796743654625-cxqn', text: 'traitements dan', qty: '', checked: false },
-              { id: 'item-1796743673512-4tab', text: 'dafalgan', qty: '', checked: false },
-              { id: 'item-1796743707241-7lm2', text: 'spasfon', qty: '', checked: false },
-              { id: 'item-1796743739247-8i37', text: 'immodium', qty: '', checked: false },
-              { id: 'item-1796743760432-6c7c', text: 'gaviscon', qty: '', checked: false },
-              { id: 'item-1796743777700-wxrp', text: 'repulsif moustique', qty: '', checked: false }
-            ]
-          }
-        ]
+        badge: 'Bagages & départ',
+        subtitle: 'Valise, documents, santé et électronique'
       }
     };
 
-    let state = {
-      lists: [],
-      items: [],
-      activeProfile: null,
-      hideChecked: false,
-      online: false
+    const DEFAULT_DATA = {
+      view: 'home',
+      activeProfile: 'fourgon',
+      activeListId: null,
+      profiles: {
+        fourgon: {
+          label: 'Fourgon',
+          subtitle: 'Chargement, bivouac, matériel et vie à bord',
+          lists: [
+            {
+              id: 'fourgon-chargement',
+              name: 'Chargement & Matériel',
+              icon: '🛠️',
+              color: '#d97706',
+              items: [
+                { id: 'f1', text: 'Bouteilles / packs d’eau', qty: 6, checked: false },
+                { id: 'f2', text: 'Conserves & nourriture sèche', qty: 10, checked: false },
+                { id: 'f3', text: 'Cales de niveau & rallonge électrique', qty: 1, checked: false },
+                { id: 'f4', text: 'Outillage de dépannage & fusibles', qty: 1, checked: false }
+              ]
+            },
+            {
+              id: 'fourgon-vetements',
+              name: 'Vêtements',
+              icon: '👕',
+              color: '#2563eb',
+              items: [
+                { id: 'f5', text: 'T-shirts', qty: 7, checked: false },
+                { id: 'f6', text: 'Polaires / pulls', qty: 3, checked: false },
+                { id: 'f7', text: 'Pantalons / shorts', qty: 4, checked: false }
+              ]
+            },
+            {
+              id: 'fourgon-papiers',
+              name: 'Papiers & Santé',
+              icon: '📄',
+              color: '#e03e3e',
+              items: [
+                { id: 'f8', text: 'Cartes grises, assurances & permis', qty: 1, checked: false },
+                { id: 'f9', text: 'Trousse à pharmacie & traitements', qty: 1, checked: false }
+              ]
+            }
+          ]
+        },
+        avion: {
+          label: 'Voyage en avion',
+          subtitle: 'Valise, documents, santé et électronique',
+          lists: [
+            {
+              id: 'avion-vetements',
+              name: 'Vêtements',
+              icon: '👕',
+              color: '#0d9488',
+              items: [
+                { id: 'a1', text: 'T-shirts légers respirants', qty: 6, checked: false },
+                { id: 'a2', text: 'Shorts / bermudas', qty: 4, checked: false },
+                { id: 'a3', text: 'Chaussettes & sous-vêtements', qty: 7, checked: false }
+              ]
+            },
+            {
+              id: 'avion-papiers',
+              name: 'Papiers & Santé',
+              icon: '🩺',
+              color: '#7c3aed',
+              items: [
+                { id: 'a4', text: 'Passeports & copies numériques', qty: 1, checked: false },
+                { id: 'a5', text: 'Trousse santé & répulsif', qty: 1, checked: false }
+              ]
+            },
+            {
+              id: 'avion-technique',
+              name: 'Électronique',
+              icon: '🔌',
+              color: '#db2777',
+              items: [
+                { id: 'a6', text: 'Adaptateur prise universel & chargeurs', qty: 1, checked: false },
+                { id: 'a7', text: 'Batterie externe', qty: 1, checked: false }
+              ]
+            }
+          ]
+        }
+      }
     };
 
-    const STORAGE_KEY = 'topdepart_state_v2';
-
-    function uid() {
-      return (crypto.randomUUID)
-        ? crypto.randomUUID()
-        : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    function normalizeState(parsed) {
+      const base = cloneDefault();
+      if (!parsed || typeof parsed !== 'object' || !parsed.profiles) return base;
+
+      ['fourgon', 'avion'].forEach(key => {
+        const srcProf = parsed.profiles[key];
+        if (srcProf && typeof srcProf === 'object') {
+          base.profiles[key].label = srcProf.label || MODE_META[key].label;
+          base.profiles[key].subtitle = srcProf.subtitle || MODE_META[key].subtitle;
+          if (Array.isArray(srcProf.lists)) {
+            base.profiles[key].lists = srcProf.lists.map((l, idx) => ({
+              id: l.id || `${key}-list-${idx}`,
+              name: l.name || `Liste ${idx + 1}`,
+              icon: l.icon || COLORS_OR_ICON_FALLBACK(key, idx),
+              color: l.color || COLORS[idx % COLORS.length],
+              items: Array.isArray(l.items) ? l.items : []
+            }));
+          }
+        }
+      });
+
+      base.view = ['home', 'categories', 'list'].includes(parsed.view) ? parsed.view : 'home';
+      base.activeProfile = parsed.activeProfile === 'avion' ? 'avion' : 'fourgon';
+      base.activeListId = parsed.activeListId || null;
+      return base;
     }
 
-    function setSyncStatus(isOnline, label) {
-      state.online = isOnline;
-      const pill = document.getElementById('syncPill');
-      const txt = document.getElementById('syncText');
-      pill.className = 'sync-pill ' + (isOnline ? 'online' : 'offline');
-      txt.textContent = label;
+    function COLORS_OR_ICON_FALLBACK(key, idx) {
+      const pool = key === 'fourgon' ? ['🛠️', '👕', '📄', '🍳', '🔌', '🥾', '📌'] : ['👕', '🩺', '🔌', '📄', '🎒', '🧴', '📌'];
+      return pool[idx % pool.length];
     }
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ lists: state.lists, items: state.items }));
-    }
-
-    function loadLocal() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.lists)) state.lists = parsed.lists;
-          if (Array.isArray(parsed.items)) state.items = parsed.items;
-        }
-      } catch (e) { console.warn('Erreur lecture cache local', e); }
+        if (!raw) return cloneDefault();
+        return normalizeState(JSON.parse(raw));
+      } catch {
+        return cloneDefault();
+      }
     }
 
-    function parsePayloadToFlat(data) {
-      const lists = [];
-      const items = [];
+    let state = loadState();
+    let onlyRemaining = false;
+    let searchQuery = '';
+    let editingItemId = null;
+    let draggedListId = null;
+    let editingListId = null;
+    let selectedListIcon = '📌';
+    let selectedListColor = '#e03e3e';
+    let previewItems = [];
 
-      if (data && data.profiles && typeof data.profiles === 'object') {
-        ['fourgon', 'avion'].forEach(profileKey => {
-          const prof = data.profiles[profileKey];
-          if (!prof || !Array.isArray(prof.lists)) return;
-          prof.lists.forEach((cat, cIdx) => {
-            const listId = cat.id || uid();
-            lists.push({
-              id: listId,
-              profile: profileKey,
-              title: cat.name || cat.title || 'Sans titre',
-              icon: cat.icon || '',
-              color: cat.color || '',
-              position: typeof cat.position === 'number' ? cat.position : cIdx
-            });
-            if (Array.isArray(cat.items)) {
-              cat.items.forEach((it, iIdx) => {
-                items.push({
-                  id: it.id || uid(),
-                  list_id: listId,
-                  label: it.text || it.label || '',
-                  qty: it.qty !== undefined && it.qty !== null ? String(it.qty) : '',
-                  checked: Boolean(it.checked),
-                  position: typeof it.position === 'number' ? it.position : iIdx
-                });
-              });
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function getCurrentProfile() {
+      return state.profiles[state.activeProfile];
+    }
+
+    function getCurrentList() {
+      const profile = getCurrentProfile();
+      if (!profile || !Array.isArray(profile.lists)) return null;
+      return profile.lists.find(l => l.id === state.activeListId) || null;
+    }
+
+    function getModeIllustrationSVG(key) {
+      if (key === 'fourgon') {
+        return `
+          <svg viewBox="0 0 460 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="460" height="170" fill="url(#vanSky)" />
+            <circle cx="370" cy="44" r="24" fill="#FBBF24" fill-opacity="0.22" />
+            <circle cx="370" cy="44" r="13" fill="#F59E0B" />
+            <path d="M0 112 Q110 82 225 106 T460 94 L460 170 L0 170 Z" fill="#1D232B" />
+            <path d="M0 124 Q145 104 285 118 T460 112 L460 170 L0 170 Z" fill="#13171D" />
+            <rect x="0" y="138" width="460" height="32" fill="#0D1014" />
+            <line x1="20" y1="154" x2="72" y2="154" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 14" />
+            <line x1="115" y1="154" x2="185" y2="154" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-dasharray="22 16" />
+            <line x1="230" y1="154" x2="310" y2="154" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 16" />
+            <g transform="translate(115, 58)">
+              <rect x="6" y="10" width="166" height="66" rx="14" fill="#F8FAFC" />
+              <path d="M154 10 H174 C184 10 190 18 192 34 L196 56 C197 66 192 76 182 76 H172 Z" fill="#E2E8F0" />
+              <rect x="6" y="48" width="188" height="10" fill="#F59E0B" />
+              <rect x="20" y="20" width="38" height="20" rx="4" fill="#1E293B" />
+              <rect x="66" y="20" width="42" height="20" rx="4" fill="#1E293B" />
+              <rect x="116" y="20" width="32" height="20" rx="4" fill="#1E293B" />
+              <path d="M158 20 H172 C178 20 182 25 184 36 H158 Z" fill="#38BDF8" fill-opacity="0.45" stroke="#1E293B" stroke-width="2" />
+              <rect x="24" y="4" width="64" height="6" rx="3" fill="#475569" />
+              <circle cx="44" cy="76" r="17" fill="#0F172A" stroke="#CBD5E1" stroke-width="3" />
+              <circle cx="44" cy="76" r="7" fill="#94A3B8" />
+              <circle cx="158" cy="76" r="17" fill="#0F172A" stroke="#CBD5E1" stroke-width="3" />
+              <circle cx="158" cy="76" r="7" fill="#94A3B8" />
+            </g>
+            <defs>
+              <linearGradient id="vanSky" x1="0" y1="0" x2="460" y2="170" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B2314" />
+                <stop offset="1" stop-color="#15181E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 460 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="460" height="170" fill="url(#planeSky)" />
+          <circle cx="92" cy="46" r="28" fill="#38BDF8" fill-opacity="0.16" />
+          <path d="M25 128 Q60 112 95 124 Q120 114 148 128 Z" fill="#E2E8F0" fill-opacity="0.16" />
+          <path d="M315 62 Q348 48 378 58 Q402 50 428 62 Z" fill="#E2E8F0" fill-opacity="0.14" />
+          <path d="M40 132 L420 52" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="7 7" stroke-opacity="0.55" />
+          <g transform="translate(128, 36) rotate(-14)">
+            <path d="M12 46 L176 42 C196 42 208 48 212 54 C208 60 196 65 174 65 L12 60 Z" fill="#F8FAFC" />
+            <path d="M12 46 L176 42 C196 42 208 48 212 54 L12 53 Z" fill="#38BDF8" fill-opacity="0.22" />
+            <path d="M74 44 L126 6 L146 6 L112 44 Z" fill="#E2E8F0" />
+            <path d="M84 61 L136 96 L154 96 L118 61 Z" fill="#CBD5E1" />
+            <path d="M18 46 L2 18 L18 18 L36 46 Z" fill="#0284C7" />
+            <path d="M22 59 L10 76 L22 76 L36 60 Z" fill="#64748B" />
+            <circle cx="156" cy="52" r="2.5" fill="#0F172A" />
+            <circle cx="144" cy="52" r="2.5" fill="#0F172A" />
+            <circle cx="132" cy="52" r="2.5" fill="#0F172A" />
+            <circle cx="120" cy="52" r="2.5" fill="#0F172A" />
+            <circle cx="108" cy="52" r="2.5" fill="#0F172A" />
+          </g>
+          <defs>
+            <linearGradient id="planeSky" x1="0" y1="0" x2="460" y2="170" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#13293D" />
+              <stop offset="1" stop-color="#141820" />
+            </linearGradient>
+          </defs>
+        </svg>
+      `;
+    }
+
+    function moveItem(itemId, direction) {
+      const currentList = getCurrentList();
+      if (!currentList) return;
+      const idx = currentList.items.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= currentList.items.length) return;
+      const [moved] = currentList.items.splice(idx, 1);
+      currentList.items.splice(targetIdx, 0, moved);
+      saveState();
+      render();
+    }
+
+    function reorderLists(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      const profile = getCurrentProfile();
+      const lists = profile.lists;
+      const fromIdx = lists.findIndex(l => l.id === sourceId);
+      const toIdx = lists.findIndex(l => l.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = lists.splice(fromIdx, 1);
+      lists.splice(toIdx, 0, moved);
+      saveState();
+      render();
+    }
+
+    function updatePrintHeader() {
+      const profile = getCurrentProfile();
+      const currentList = getCurrentList();
+      const titleEl = document.getElementById('printTitle');
+      const metaEl = document.getElementById('printMeta');
+      if (!titleEl || !metaEl) return;
+      const dateStr = new Date().toLocaleDateString('fr-FR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+      titleEl.textContent = currentList
+        ? `${profile.label} — ${currentList.name}`
+        : `CapDépart — ${profile.label}`;
+      metaEl.textContent = `CapDépart · ${dateStr}`;
+    }
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      root.innerHTML = '';
+
+      if (state.view === 'home') {
+        renderHome(root);
+      } else if (state.view === 'categories') {
+        renderCategories(root);
+      } else {
+        renderListDetail(root);
+      }
+    }
+
+    function renderHome(root) {
+      const grid = document.createElement('div');
+      grid.className = 'home-grid';
+
+      ['fourgon', 'avion'].forEach(key => {
+        const prof = state.profiles[key];
+        const meta = MODE_META[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `mode-tile ${key === 'fourgon' ? 'van-tile' : 'plane-tile'}`;
+
+        const artWrap = document.createElement('div');
+        artWrap.className = 'mode-art-wrap';
+        artWrap.innerHTML = getModeIllustrationSVG(key);
+
+        const body = document.createElement('div');
+        body.className = 'mode-body';
+
+        const badge = document.createElement('span');
+        badge.className = 'mode-badge';
+        badge.textContent = meta.badge;
+
+        const title = document.createElement('div');
+        title.className = 'mode-title';
+        title.textContent = prof.label || meta.label;
+
+        const sub = document.createElement('div');
+        sub.className = 'mode-sub';
+        sub.textContent = `${prof.lists.length} catégorie${prof.lists.length > 1 ? 's' : ''} · ${prof.subtitle || meta.subtitle}`;
+
+        body.append(badge, title, sub);
+        btn.append(artWrap, body);
+
+        btn.addEventListener('click', () => {
+          state.activeProfile = key;
+          state.activeListId = null;
+          state.view = 'categories';
+          editingItemId = null;
+          onlyRemaining = false;
+          searchQuery = '';
+          saveState();
+          render();
+        });
+
+        grid.appendChild(btn);
+      });
+
+      root.appendChild(grid);
+    }
+
+    function renderCategories(root) {
+      const profile = getCurrentProfile();
+      const modeIcon = state.activeProfile === 'fourgon' ? '🚐' : '✈️';
+
+      const navBar = document.createElement('div');
+      navBar.className = 'nav-bar';
+
+      const navLeft = document.createElement('div');
+      navLeft.className = 'nav-left';
+
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.textContent = '← Modes';
+      backBtn.addEventListener('click', () => {
+        state.view = 'home';
+        saveState();
+        render();
+      });
+
+      const heading = document.createElement('span');
+      heading.className = 'current-mode-badge';
+      heading.textContent = `${modeIcon} ${profile.label}`;
+
+      navLeft.append(backBtn, heading);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'primary';
+      addBtn.textContent = '+ Nouvelle liste';
+      addBtn.addEventListener('click', () => openListModal(null));
+
+      navBar.append(navLeft, addBtn);
+      root.appendChild(navBar);
+
+      const grid = document.createElement('div');
+      grid.className = 'category-grid';
+
+      profile.lists.forEach(list => {
+        const tile = document.createElement('div');
+        tile.className = 'cat-tile';
+        tile.style.setProperty('--tile-color', list.color || '#e03e3e');
+        tile.draggable = true;
+
+        tile.addEventListener('dragstart', e => {
+          draggedListId = list.id;
+          tile.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', list.id);
+          }
+        });
+
+        tile.addEventListener('dragend', () => {
+          draggedListId = null;
+          tile.classList.remove('dragging');
+          document.querySelectorAll('.cat-tile.drag-over').forEach(el => el.classList.remove('drag-over'));
+        });
+
+        tile.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (draggedListId && draggedListId !== list.id) {
+            tile.classList.add('drag-over');
+          }
+        });
+
+        tile.addEventListener('dragleave', () => {
+          tile.classList.remove('drag-over');
+        });
+
+        tile.addEventListener('drop', e => {
+          e.preventDefault();
+          tile.classList.remove('drag-over');
+          const sourceId = draggedListId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+          reorderLists(sourceId, list.id);
+        });
+
+        const top = document.createElement('div');
+        top.className = 'cat-top';
+
+        const iconEl = document.createElement('div');
+        iconEl.className = 'cat-icon';
+        iconEl.textContent = list.icon || '📌';
+
+        const tools = document.createElement('div');
+        tools.className = 'cat-tools';
+
+        const styleBtn = document.createElement('button');
+        styleBtn.type = 'button';
+        styleBtn.className = 'tile-mini-btn';
+        styleBtn.textContent = '✎';
+        styleBtn.title = 'Renommer, changer la couleur ou l’icône';
+        styleBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openListModal(list.id);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'tile-mini-btn';
+        delBtn.textContent = '✕';
+        delBtn.title = 'Supprimer cette liste';
+        delBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (!confirm(`Supprimer la liste "${list.name}" ?`)) return;
+          profile.lists = profile.lists.filter(l => l.id !== list.id);
+          saveState();
+          render();
+        });
+
+        tools.append(styleBtn, delBtn);
+        top.append(iconEl, tools);
+
+        const bottom = document.createElement('div');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'cat-name';
+        nameEl.textContent = list.name;
+
+        const checkedCount = (list.items || []).filter(i => i.checked).length;
+        const totalCount = (list.items || []).length;
+        const metaEl = document.createElement('div');
+        metaEl.className = 'cat-meta';
+        metaEl.textContent = `${checkedCount} / ${totalCount} cochés`;
+
+        bottom.append(nameEl, metaEl);
+        tile.append(top, bottom);
+
+        tile.addEventListener('click', () => {
+          state.activeListId = list.id;
+          state.view = 'list';
+          editingItemId = null;
+          onlyRemaining = false;
+          searchQuery = '';
+          saveState();
+          render();
+        });
+
+        grid.appendChild(tile);
+      });
+
+      root.appendChild(grid);
+
+      const hint = document.createElement('div');
+      hint.className = 'drag-hint';
+      hint.textContent = 'Astuce : glisse-dépose une tuile pour changer l’ordre des listes, ou clique sur ✎ pour choisir couleur et dessin.';
+      root.appendChild(hint);
+    }
+
+    function renderListDetail(root) {
+      const profile = getCurrentProfile();
+      const currentList = getCurrentList();
+
+      if (!currentList) {
+        state.view = 'categories';
+        saveState();
+        renderCategories(root);
+        return;
+      }
+
+      const printHeader = document.createElement('div');
+      printHeader.className = 'print-header';
+      printHeader.innerHTML = `<div class="print-title" id="printTitle"></div><div class="print-meta" id="printMeta"></div>`;
+      root.appendChild(printHeader);
+
+      const navBar = document.createElement('div');
+      navBar.className = 'nav-bar';
+
+      const navLeft = document.createElement('div');
+      navLeft.className = 'nav-left';
+
+      const backCatBtn = document.createElement('button');
+      backCatBtn.type = 'button';
+      backCatBtn.textContent = `← ${profile.label}`;
+      backCatBtn.addEventListener('click', () => {
+        state.activeListId = null;
+        state.view = 'categories';
+        editingItemId = null;
+        saveState();
+        render();
+      });
+
+      navLeft.appendChild(backCatBtn);
+      navBar.appendChild(navLeft);
+      root.appendChild(navBar);
+
+      const banner = document.createElement('div');
+      banner.className = 'list-banner';
+      banner.style.setProperty('--list-color', currentList.color || '#e03e3e');
+
+      const bannerTitle = document.createElement('div');
+      bannerTitle.className = 'list-banner-title';
+      bannerTitle.textContent = `${currentList.icon || '📌'} ${currentList.name}`;
+
+      const bannerActions = document.createElement('div');
+      bannerActions.className = 'list-banner-actions';
+
+      const editListBtn = document.createElement('button');
+      editListBtn.type = 'button';
+      editListBtn.textContent = 'Renommer / Couleur';
+      editListBtn.addEventListener('click', () => openListModal(currentList.id));
+
+      bannerActions.appendChild(editListBtn);
+      banner.append(bannerTitle, bannerActions);
+      root.appendChild(banner);
+
+      const items = currentList.items || [];
+      const totalCount = items.length;
+      const checkedCount = items.filter(i => i.checked).length;
+      const pct = totalCount === 0 ? 0 : Math.round((checkedCount / totalCount) * 100);
+
+      const progressBox = document.createElement('div');
+      progressBox.className = 'progress-box';
+      progressBox.innerHTML = `
+        <div class="progress-top">
+          <span>${checkedCount} / ${totalCount} cochés</span>
+          <strong>${pct} %</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      `;
+      root.appendChild(progressBox);
+
+      const controlsRow = document.createElement('div');
+      controlsRow.className = 'controls-row';
+
+      const filterGroup = document.createElement('div');
+      filterGroup.className = 'filter-group';
+
+      const filterBtn = document.createElement('button');
+      filterBtn.type = 'button';
+      filterBtn.textContent = onlyRemaining ? 'Reste à faire : Actif' : 'Reste à faire : Tout';
+      filterBtn.addEventListener('click', () => {
+        onlyRemaining = !onlyRemaining;
+        render();
+      });
+
+      const searchInp = document.createElement('input');
+      searchInp.type = 'text';
+      searchInp.className = 'search-input';
+      searchInp.placeholder = 'Filtrer un élément...';
+      searchInp.value = searchQuery;
+      searchInp.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      filterGroup.append(filterBtn, searchInp);
+
+      const actionGroup = document.createElement('div');
+      actionGroup.className = 'action-group';
+
+      const printBtn = document.createElement('button');
+      printBtn.type = 'button';
+      printBtn.textContent = 'Imprimer la liste';
+      printBtn.addEventListener('click', () => {
+        if (editingItemId !== null) {
+          editingItemId = null;
+          render();
+        }
+        updatePrintHeader();
+        window.print();
+      });
+
+      const uncheckBtn = document.createElement('button');
+      uncheckBtn.type = 'button';
+      uncheckBtn.textContent = 'Tout décocher';
+      uncheckBtn.addEventListener('click', () => {
+        items.forEach(item => { item.checked = false; });
+        saveState();
+        render();
+      });
+
+      actionGroup.append(printBtn, uncheckBtn);
+      controlsRow.append(filterGroup, actionGroup);
+      root.appendChild(controlsRow);
+
+      const addForm = document.createElement('form');
+      addForm.className = 'add-row';
+
+      const newTextInp = document.createElement('input');
+      newTextInp.type = 'text';
+      newTextInp.className = 'add-label';
+      newTextInp.placeholder = 'Ajouter un élément (vêtement, nourriture, matériel...)';
+      newTextInp.required = true;
+
+      const newQtyInp = document.createElement('input');
+      newQtyInp.type = 'number';
+      newQtyInp.className = 'add-qty';
+      newQtyInp.min = '0';
+      newQtyInp.step = '1';
+      newQtyInp.placeholder = 'Qté';
+
+      const addSubmit = document.createElement('button');
+      addSubmit.type = 'submit';
+      addSubmit.className = 'primary';
+      addSubmit.textContent = 'Ajouter';
+
+      addForm.append(newTextInp, newQtyInp, addSubmit);
+      addForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = newTextInp.value.trim();
+        if (!text) return;
+        const rawQty = newQtyInp.value.trim();
+        const qty = rawQty === '' ? '' : Math.max(0, parseInt(rawQty, 10) || 0);
+        currentList.items.push({
+          id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          text,
+          qty,
+          checked: false
+        });
+        saveState();
+        render();
+      });
+
+      root.appendChild(addForm);
+
+      const canReorder = !onlyRemaining && searchQuery.trim() === '';
+      const filtered = items.filter(item => {
+        if (onlyRemaining && item.checked) return false;
+        if (searchQuery.trim() !== '') {
+          return item.text.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        }
+        return true;
+      });
+
+      const card = document.createElement('div');
+      card.className = 'items-card';
+
+      if (filtered.length === 0) {
+        card.innerHTML = `<div class="empty-state">Aucun élément à afficher ici.</div>`;
+        root.appendChild(card);
+        updatePrintHeader();
+        return;
+      }
+
+      filtered.forEach(item => {
+        const realIndex = items.findIndex(i => i.id === item.id);
+        const row = document.createElement('div');
+        row.className = 'item-row' + (item.checked ? ' checked' : '');
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'item-check';
+        cb.checked = !!item.checked;
+        cb.addEventListener('change', () => {
+          item.checked = cb.checked;
+          saveState();
+          render();
+        });
+        row.appendChild(cb);
+
+        if (editingItemId === item.id) {
+          const editInp = document.createElement('input');
+          editInp.type = 'text';
+          editInp.className = 'edit-text-input';
+          editInp.value = item.text;
+
+          const commitEdit = () => {
+            const trimmed = editInp.value.trim();
+            if (trimmed) {
+              item.text = trimmed;
+              saveState();
+            }
+            editingItemId = null;
+            render();
+          };
+
+          editInp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitEdit();
+            } else if (e.key === 'Escape') {
+              editingItemId = null;
+              render();
             }
           });
-        });
-        return { lists, items };
-      }
-
-      if (data && Array.isArray(data.lists) && Array.isArray(data.items)) {
-        return {
-          lists: data.lists.map((l, idx) => ({
-            id: l.id || uid(),
-            profile: l.profile || 'fourgon',
-            title: l.title || l.name || 'Sans titre',
-            icon: l.icon || '',
-            color: l.color || '',
-            position: typeof l.position === 'number' ? l.position : idx
-          })),
-          items: data.items.map((i, idx) => ({
-            id: i.id || uid(),
-            list_id: i.list_id,
-            label: i.label || i.text || '',
-            qty: i.qty !== undefined && i.qty !== null ? String(i.qty) : '',
-            checked: Boolean(i.checked),
-            position: typeof i.position === 'number' ? i.position : idx
-          }))
-        };
-      }
-
-      throw new Error('Format JSON non reconnu (ni profiles ni lists/items)');
-    }
-
-    function buildFlatFromProfiles(profilesObj) {
-      return parsePayloadToFlat({ profiles: profilesObj });
-    }
-
-    async function initApp() {
-      loadLocal();
-      if (state.lists.length === 0) {
-        const seed = buildFlatFromProfiles(INITIAL_PROFILES);
-        state.lists = seed.lists;
-        state.items = seed.items;
-        saveLocal();
-      }
-      renderAll();
-
-      if (!sb) {
-        setSyncStatus(false, 'Hors ligne (cache)');
-        return;
-      }
-
-      try {
-        const [{ data: listsData, error: listsErr }, { data: itemsData, error: itemsErr }] = await Promise.all([
-          sb.from('capdepart_lists').select('*').order('position', { ascending: true }),
-          sb.from('capdepart_items').select('*').order('position', { ascending: true })
-        ]);
-
-        if (listsErr || itemsErr) throw (listsErr || itemsErr);
-
-        if (listsData && listsData.length > 0) {
-          state.lists = listsData;
-          state.items = itemsData || [];
-          saveLocal();
+          editInp.addEventListener('blur', commitEdit);
+          row.appendChild(editInp);
+          setTimeout(() => {
+            editInp.focus();
+            editInp.setSelectionRange(editInp.value.length, editInp.value.length);
+          }, 0);
         } else {
-          await syncAllToSupabase();
+          const span = document.createElement('span');
+          span.className = 'item-text';
+          span.textContent = item.text;
+
+          const printBadge = document.createElement('span');
+          const hasQty = item.qty !== '' && item.qty !== null && item.qty !== undefined;
+          printBadge.className = 'print-qty-badge' + (hasQty ? ' has-qty' : '');
+          printBadge.textContent = hasQty ? `(×${item.qty})` : '';
+          span.appendChild(printBadge);
+
+          span.addEventListener('click', () => {
+            item.checked = !item.checked;
+            saveState();
+            render();
+          });
+          row.appendChild(span);
         }
 
-        setSyncStatus(true, 'En direct');
-        renderAll();
-        subscribeRealtime();
-      } catch (err) {
-        console.error('Erreur Supabase:', err);
-        setSyncStatus(false, 'Hors ligne (cache)');
-      }
-    }
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'move-btn';
+        upBtn.textContent = '↑';
+        upBtn.disabled = !canReorder || realIndex <= 0;
+        upBtn.addEventListener('click', () => moveItem(item.id, -1));
 
-    async function syncAllToSupabase() {
-      if (!sb) return;
-      await sb.from('capdepart_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-      await sb.from('capdepart_lists').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-      if (state.lists.length) {
-        const cleanLists = state.lists.map(({ id, profile, title, position }) => ({ id, profile, title, position }));
-        await sb.from('capdepart_lists').insert(cleanLists);
-      }
-      if (state.items.length) {
-        const cleanItems = state.items.map(({ id, list_id, label, checked, position }) => ({ id, list_id, label, checked, position }));
-        await sb.from('capdepart_items').insert(cleanItems);
-      }
-    }
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'move-btn';
+        downBtn.textContent = '↓';
+        downBtn.disabled = !canReorder || realIndex >= items.length - 1;
+        downBtn.addEventListener('click', () => moveItem(item.id, 1));
 
-    function subscribeRealtime() {
-      if (!sb) return;
-      sb.channel('topdepart-realtime')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_lists' }, payload => {
-          if (payload.eventType === 'INSERT') {
-            if (!state.lists.some(l => l.id === payload.new.id)) state.lists.push(payload.new);
-          } else if (payload.eventType === 'UPDATE') {
-            const idx = state.lists.findIndex(l => l.id === payload.new.id);
-            if (idx > -1) state.lists[idx] = { ...state.lists[idx], ...payload.new };
-          } else if (payload.eventType === 'DELETE') {
-            state.lists = state.lists.filter(l => l.id !== payload.old.id);
-          }
-          saveLocal();
-          renderAll();
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_items' }, payload => {
-          if (payload.eventType === 'INSERT') {
-            if (!state.items.some(i => i.id === payload.new.id)) state.items.push(payload.new);
-          } else if (payload.eventType === 'UPDATE') {
-            const idx = state.items.findIndex(i => i.id === payload.new.id);
-            if (idx > -1) state.items[idx] = { ...state.items[idx], ...payload.new };
-          } else if (payload.eventType === 'DELETE') {
-            state.items = state.items.filter(i => i.id !== payload.old.id);
-          }
-          saveLocal();
-          renderAll();
-        })
-        .subscribe((status) => {
-          if (status === 'SUBSCRIBED') setSyncStatus(true, 'En direct');
-        });
-    }
+        const qtyBox = document.createElement('div');
+        qtyBox.className = 'qty-box';
 
-    function showHome() {
-      state.activeProfile = null;
-      document.getElementById('homeView').classList.remove('view-hidden');
-      document.getElementById('checklistView').classList.add('view-hidden');
-      renderHomeStats();
-    }
-
-    function openProfile(profile) {
-      state.activeProfile = profile;
-      document.getElementById('activeProfileTitle').textContent = profile === 'fourgon' ? 'Fourgon' : 'Voyage en avion';
-      document.getElementById('homeView').classList.add('view-hidden');
-      document.getElementById('checklistView').classList.remove('view-hidden');
-      renderChecklist();
-    }
-
-    function renderAll() {
-      renderHomeStats();
-      if (state.activeProfile) renderChecklist();
-    }
-
-    function getStats(profile) {
-      const pLists = state.lists.filter(l => l.profile === profile);
-      const listIds = new Set(pLists.map(l => l.id));
-      const pItems = state.items.filter(i => listIds.has(i.list_id));
-      const checked = pItems.filter(i => i.checked).length;
-      return { cats: pLists.length, total: pItems.length, checked };
-    }
-
-    function renderHomeStats() {
-      const van = getStats('fourgon');
-      const plane = getStats('avion');
-
-      document.getElementById('vanDesc').textContent = `${van.cats} catégories · Chargement, bivouac, matériel et vie à bord`;
-      document.getElementById('vanProgressText').textContent = `${van.checked} / ${van.total}`;
-      document.getElementById('vanProgressFill').style.width = van.total ? `${Math.round((van.checked / van.total) * 100)}%` : '0%';
-
-      document.getElementById('planeDesc').textContent = `${plane.cats} catégories · Valise, documents, santé et électronique`;
-      document.getElementById('planeProgressText').textContent = `${plane.checked} / ${plane.total}`;
-      document.getElementById('planeProgressFill').style.width = plane.total ? `${Math.round((plane.checked / plane.total) * 100)}%` : '0%';
-    }
-
-    function renderChecklist() {
-      if (!state.activeProfile) return;
-      const stats = getStats(state.activeProfile);
-      document.getElementById('activeProgressBadge').textContent = `${stats.checked} / ${stats.total} prêts`;
-
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const grid = document.getElementById('categoriesGrid');
-      const pLists = state.lists
-        .filter(l => l.profile === state.activeProfile)
-        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
-
-      if (pLists.length === 0) {
-        grid.innerHTML = `<div class="cat-card" style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted)">Aucune catégorie pour ce mode de voyage. Clique sur <strong>+ Nouvelle catégorie</strong> pour commencer.</div>`;
-        return;
-      }
-
-      grid.innerHTML = pLists.map(list => {
-        const allCatItems = state.items
-          .filter(i => i.list_id === list.id)
-          .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
-
-        const checkedCount = allCatItems.filter(i => i.checked).length;
-
-        const visibleItems = allCatItems.filter(item => {
-          if (state.hideChecked && item.checked) return false;
-          if (query && !item.label.toLowerCase().includes(query) && !list.title.toLowerCase().includes(query)) return false;
-          return true;
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'qty-btn';
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', () => {
+          item.qty = Math.max(0, (Number(item.qty) || 0) - 1);
+          saveState();
+          render();
         });
 
-        const itemsHtml = visibleItems.map(item => {
-          const qtyHtml = item.qty && String(item.qty).trim() !== '' ? `<span class="qty-badge">×${escapeHtml(item.qty)}</span>` : '';
-          return `
-            <li class="item-row ${item.checked ? 'checked' : ''}">
-              <label class="item-label">
-                <input type="checkbox" class="item-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItem('${item.id}', this.checked)" />
-                <span class="item-text">${escapeHtml(item.label)}</span>
-                ${qtyHtml}
-              </label>
-              <button class="icon-btn danger" title="Supprimer" onclick="deleteItem('${item.id}')">✕</button>
-            </li>
-          `;
-        }).join('');
+        const qtyInp = document.createElement('input');
+        qtyInp.type = 'number';
+        qtyInp.className = 'qty-input';
+        qtyInp.min = '0';
+        qtyInp.step = '1';
+        qtyInp.value = item.qty === '' || item.qty === null || item.qty === undefined ? '' : item.qty;
+        qtyInp.placeholder = '—';
+        qtyInp.addEventListener('change', () => {
+          const val = qtyInp.value.trim();
+          item.qty = val === '' ? '' : Math.max(0, parseInt(val, 10) || 0);
+          saveState();
+          render();
+        });
 
-        const iconPrefix = list.icon ? `<span>${escapeHtml(list.icon)}</span>` : '';
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'qty-btn';
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', () => {
+          item.qty = (Number(item.qty) || 0) + 1;
+          saveState();
+          render();
+        });
 
-        return `
-          <div class="cat-card">
-            <div class="cat-header">
-              <div class="cat-title">
-                ${iconPrefix}
-                <span>${escapeHtml(list.title)}</span>
-                <span class="cat-count">${checkedCount}/${allCatItems.length}</span>
-              </div>
-              <div class="cat-actions">
-                <button class="icon-btn" title="Renommer" onclick="renameCategory('${list.id}')">✎</button>
-                <button class="icon-btn danger" title="Supprimer la catégorie" onclick="deleteCategory('${list.id}')">🗑</button>
-              </div>
-            </div>
-            <ul class="items-list">${itemsHtml}</ul>
-            <form class="add-item-form" onsubmit="addItem(event, '${list.id}')">
-              <input type="text" class="add-item-input" placeholder="+ Ajouter un élément..." required />
-              <button type="submit" class="btn btn-sm">+</button>
-            </form>
-          </div>
-        `;
-      }).join('');
-    }
+        qtyBox.append(minusBtn, qtyInp, plusBtn);
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'edit-item-btn';
+        editBtn.textContent = '✎';
+        editBtn.title = 'Modifier le texte ou ajouter un détail';
+        editBtn.addEventListener('click', () => {
+          editingItemId = item.id;
+          render();
+        });
 
-    async function toggleItem(itemId, isChecked) {
-      const item = state.items.find(i => i.id === itemId);
-      if (!item) return;
-      item.checked = isChecked;
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_items').update({ checked: isChecked }).eq('id', itemId);
-    }
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-item-btn';
+        delBtn.textContent = '✕';
+        delBtn.title = 'Supprimer';
+        delBtn.addEventListener('click', () => {
+          currentList.items = currentList.items.filter(i => i.id !== item.id);
+          if (editingItemId === item.id) editingItemId = null;
+          saveState();
+          render();
+        });
 
-    async function addItem(e, listId) {
-      e.preventDefault();
-      const input = e.target.querySelector('input');
-      const label = input.value.trim();
-      if (!label) return;
-      input.value = '';
-
-      const catItems = state.items.filter(i => i.list_id === listId);
-      const newItem = {
-        id: uid(),
-        list_id: listId,
-        label,
-        qty: '',
-        checked: false,
-        position: catItems.length
-      };
-
-      state.items.push(newItem);
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_items').insert([{ id: newItem.id, list_id: newItem.list_id, label: newItem.label, checked: false, position: newItem.position }]);
-    }
-
-    async function deleteItem(itemId) {
-      state.items = state.items.filter(i => i.id !== itemId);
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_items').delete().eq('id', itemId);
-    }
-
-    function openNewCategoryModal() {
-      document.getElementById('newCatTitleInput').value = '';
-      document.getElementById('catModal').classList.remove('view-hidden');
-      setTimeout(() => document.getElementById('newCatTitleInput').focus(), 50);
-    }
-
-    async function createCategory() {
-      const title = document.getElementById('newCatTitleInput').value.trim();
-      if (!title || !state.activeProfile) return;
-      closeModal('catModal');
-
-      const pLists = state.lists.filter(l => l.profile === state.activeProfile);
-      const newList = {
-        id: uid(),
-        profile: state.activeProfile,
-        title,
-        icon: '📁',
-        position: pLists.length
-      };
-
-      state.lists.push(newList);
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_lists').insert([{ id: newList.id, profile: newList.profile, title: newList.title, position: newList.position }]);
-      showToast('Catégorie ajoutée');
-    }
-
-    async function renameCategory(listId) {
-      const list = state.lists.find(l => l.id === listId);
-      if (!list) return;
-      const next = prompt('Nouveau nom de la catégorie :', list.title);
-      if (!next || !next.trim()) return;
-      list.title = next.trim();
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_lists').update({ title: list.title }).eq('id', listId);
-    }
-
-    async function deleteCategory(listId) {
-      if (!confirm('Supprimer cette catégorie et tous ses éléments ?')) return;
-      state.lists = state.lists.filter(l => l.id !== listId);
-      state.items = state.items.filter(i => i.list_id !== listId);
-      saveLocal();
-      renderAll();
-      if (sb) {
-        await sb.from('capdepart_items').delete().eq('list_id', listId);
-        await sb.from('capdepart_lists').delete().eq('id', listId);
-      }
-      showToast('Catégorie supprimée');
-    }
-
-    async function uncheckAllCurrent() {
-      if (!state.activeProfile) return;
-      const listIds = state.lists.filter(l => l.profile === state.activeProfile).map(l => l.id);
-      if (listIds.length === 0) return;
-
-      state.items.forEach(item => {
-        if (listIds.includes(item.list_id)) item.checked = false;
+        row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
+        card.appendChild(row);
       });
-      saveLocal();
-      renderAll();
-      if (sb) await sb.from('capdepart_items').update({ checked: false }).in('list_id', listIds);
-      showToast('Toutes les cases ont été décochées');
+
+      root.appendChild(card);
+      updatePrintHeader();
     }
 
-    function toggleHideChecked() {
-      state.hideChecked = !state.hideChecked;
-      const btn = document.getElementById('toggleHideCheckedBtn');
-      btn.textContent = state.hideChecked ? 'Afficher tout' : 'Masquer cochés';
-      renderChecklist();
+    const listModal = document.getElementById('listModal');
+    const listModalTitle = document.getElementById('listModalTitle');
+    const listNameInput = document.getElementById('listNameInput');
+    const iconPickerEl = document.getElementById('iconPicker');
+    const colorSwatchesEl = document.getElementById('colorSwatches');
+
+    function renderListModalPickers() {
+      iconPickerEl.innerHTML = '';
+      ICONS.forEach(ic => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'icon-choice' + (selectedListIcon === ic ? ' selected' : '');
+        b.textContent = ic;
+        b.addEventListener('click', () => {
+          selectedListIcon = ic;
+          renderListModalPickers();
+        });
+        iconPickerEl.appendChild(b);
+      });
+
+      colorSwatchesEl.innerHTML = '';
+      COLORS.forEach(col => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch-btn' + (selectedListColor.toLowerCase() === col.toLowerCase() ? ' selected' : '');
+        b.style.background = col;
+        b.addEventListener('click', () => {
+          selectedListColor = col;
+          renderListModalPickers();
+        });
+        colorSwatchesEl.appendChild(b);
+      });
+
+      const customWrap = document.createElement('label');
+      customWrap.className = 'color-custom-wrap';
+      const customInp = document.createElement('input');
+      customInp.type = 'color';
+      customInp.value = /^#[0-9a-fA-F]{6}$/.test(selectedListColor) ? selectedListColor : '#e03e3e';
+      customInp.title = 'Choisir une autre couleur';
+      customInp.addEventListener('input', e => {
+        selectedListColor = e.target.value;
+        colorSwatchesEl.querySelectorAll('.swatch-btn').forEach(btn => btn.classList.remove('selected'));
+      });
+      const txt = document.createElement('span');
+      txt.textContent = 'Libre';
+      customWrap.append(customInp, txt);
+      colorSwatchesEl.appendChild(customWrap);
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('view-hidden');
-    }
-
-    function openKeepModal() {
-      if (state.activeProfile) {
-        document.getElementById('keepTargetProfile').value = state.activeProfile;
+    function openListModal(listId) {
+      const profile = getCurrentProfile();
+      editingListId = listId;
+      if (listId) {
+        const existing = profile.lists.find(l => l.id === listId);
+        listModalTitle.textContent = 'Personnaliser la liste';
+        listNameInput.value = existing ? existing.name : '';
+        selectedListIcon = (existing && existing.icon) || '📌';
+        selectedListColor = (existing && existing.color) || '#e03e3e';
+      } else {
+        listModalTitle.textContent = 'Nouvelle liste';
+        listNameInput.value = '';
+        selectedListIcon = state.activeProfile === 'fourgon' ? '🛠️' : '🎒';
+        selectedListColor = COLORS[profile.lists.length % COLORS.length];
       }
-      document.getElementById('keepCategoryTitle').value = '';
-      document.getElementById('keepTextInput').value = '';
-      document.getElementById('keepModal').classList.remove('view-hidden');
+      renderListModalPickers();
+      listModal.classList.add('open');
+      listNameInput.focus();
     }
 
-    async function importFromKeep() {
-      const profile = document.getElementById('keepTargetProfile').value;
-      const rawTitle = document.getElementById('keepCategoryTitle').value.trim();
-      const rawText = document.getElementById('keepTextInput').value;
+    function closeListModal() {
+      listModal.classList.remove('open');
+      editingListId = null;
+    }
 
-      const lines = rawText
-        .split(/\r?\n/)
-        .map(line => line.replace(/^[\s\-*•\[\]xX✓✔☑☐]+/, '').trim())
-        .filter(Boolean);
+    document.getElementById('closeListModalBtn').addEventListener('click', closeListModal);
+    document.getElementById('cancelListModalBtn').addEventListener('click', closeListModal);
+    listModal.addEventListener('click', e => {
+      if (e.target === listModal) closeListModal();
+    });
 
-      if (lines.length === 0) {
-        showToast('Colle au moins un élément à importer');
+    document.getElementById('saveListModalBtn').addEventListener('click', () => {
+      const name = listNameInput.value.trim();
+      if (!name) return;
+      const profile = getCurrentProfile();
+
+      if (editingListId) {
+        const target = profile.lists.find(l => l.id === editingListId);
+        if (target) {
+          target.name = name;
+          target.icon = selectedListIcon;
+          target.color = selectedListColor;
+        }
+      } else {
+        const newId = `${state.activeProfile}-${Date.now()}`;
+        profile.lists.push({
+          id: newId,
+          name,
+          icon: selectedListIcon,
+          color: selectedListColor,
+          items: []
+        });
+      }
+
+      saveState();
+      closeListModal();
+      render();
+    });
+
+    const importModal = document.getElementById('importModal');
+    const keepRawInput = document.getElementById('keepRawInput');
+    const targetProfileSelect = document.getElementById('targetProfileSelect');
+    const targetListSelect = document.getElementById('targetListSelect');
+    const previewListEl = document.getElementById('previewList');
+    const previewCountLabel = document.getElementById('previewCountLabel');
+    const confirmImportBtn = document.getElementById('confirmImportBtn');
+
+    function populateTargetLists() {
+      const profKey = targetProfileSelect.value;
+      const lists = state.profiles[profKey]?.lists || [];
+      targetListSelect.innerHTML = '';
+      lists.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l.id;
+        opt.textContent = `${l.icon || '📌'} ${l.name}`;
+        targetListSelect.appendChild(opt);
+      });
+      if (state.activeListId && lists.some(l => l.id === state.activeListId)) {
+        targetListSelect.value = state.activeListId;
+      }
+    }
+
+    function parseKeepText(raw) {
+      const lines = raw.split(/\r?\n/);
+      const parsed = [];
+      lines.forEach((line, idx) => {
+        let cleaned = line.trim();
+        if (!cleaned) return;
+        cleaned = cleaned.replace(/^([•\-*☐☑✓✔]|\[[ xX]?\]|\(\s*\))\s*/, '').trim();
+        if (!cleaned) return;
+
+        let qty = '';
+        const leadMatch = cleaned.match(/^(\d+)\s*[x×]?\s+(.+)$/i);
+        if (leadMatch) {
+          qty = parseInt(leadMatch[1], 10);
+          cleaned = leadMatch[2].trim();
+        } else {
+          const trailMatch = cleaned.match(/^(.+?)\s+[x×]\s*(\d+)$/i);
+          if (trailMatch) {
+            cleaned = trailMatch[1].trim();
+            qty = parseInt(trailMatch[2], 10);
+          }
+        }
+
+        parsed.push({
+          id: `prev-${idx}-${Date.now()}`,
+          text: cleaned,
+          qty,
+          selected: true
+        });
+      });
+      return parsed;
+    }
+
+    function renderPreview() {
+      const selectedCount = previewItems.filter(i => i.selected).length;
+      previewCountLabel.textContent = `Aperçu (${selectedCount} élément${selectedCount > 1 ? 's' : ''} sélectionné${selectedCount > 1 ? 's' : ''})`;
+      confirmImportBtn.disabled = selectedCount === 0;
+
+      previewListEl.innerHTML = '';
+      if (previewItems.length === 0) {
+        previewListEl.innerHTML = `<div class="empty-state">Colle du texte ci-dessus pour voir l'aperçu.</div>`;
         return;
       }
 
-      const title = rawTitle || 'Import Google Keep';
-      const pLists = state.lists.filter(l => l.profile === profile);
-      const newList = {
-        id: uid(),
-        profile,
-        title,
-        icon: '📝',
-        position: pLists.length
-      };
+      previewItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'preview-row';
 
-      const newItems = lines.map((label, idx) => ({
-        id: uid(),
-        list_id: newList.id,
-        label,
-        qty: '',
-        checked: false,
-        position: idx
-      }));
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'item-check';
+        cb.checked = item.selected;
+        cb.addEventListener('change', () => {
+          item.selected = cb.checked;
+          renderPreview();
+        });
 
-      state.lists.push(newList);
-      state.items.push(...newItems);
-      saveLocal();
-      closeModal('keepModal');
-      openProfile(profile);
+        const textSpan = document.createElement('span');
+        textSpan.className = 'preview-text';
+        textSpan.textContent = item.text;
 
-      if (sb) {
-        await sb.from('capdepart_lists').insert([{ id: newList.id, profile: newList.profile, title: newList.title, position: newList.position }]);
-        await sb.from('capdepart_items').insert(newItems.map(({ id, list_id, label, checked, position }) => ({ id, list_id, label, checked, position })));
-      }
-      showToast(`${newItems.length} éléments importés depuis Keep`);
+        const qtyInp = document.createElement('input');
+        qtyInp.type = 'number';
+        qtyInp.className = 'preview-qty';
+        qtyInp.min = '0';
+        qtyInp.step = '1';
+        qtyInp.value = item.qty === '' ? '' : item.qty;
+        qtyInp.placeholder = 'Qté';
+        qtyInp.addEventListener('input', () => {
+          const v = qtyInp.value.trim();
+          item.qty = v === '' ? '' : Math.max(0, parseInt(v, 10) || 0);
+        });
+
+        row.append(cb, textSpan, qtyInp);
+        previewListEl.appendChild(row);
+      });
     }
 
-    function exportJSON() {
-      const payload = {
-        app: 'Top Départ',
-        exported_at: new Date().toISOString(),
-        lists: state.lists,
-        items: state.items
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    document.getElementById('openImportBtn').addEventListener('click', () => {
+      keepRawInput.value = '';
+      previewItems = [];
+      targetProfileSelect.value = state.activeProfile;
+      populateTargetLists();
+      renderPreview();
+      importModal.classList.add('open');
+      keepRawInput.focus();
+    });
+
+    function closeImportModal() {
+      importModal.classList.remove('open');
+    }
+
+    document.getElementById('closeImportBtn').addEventListener('click', closeImportModal);
+    document.getElementById('cancelImportBtn').addEventListener('click', closeImportModal);
+    importModal.addEventListener('click', e => {
+      if (e.target === importModal) closeImportModal();
+    });
+
+    targetProfileSelect.addEventListener('change', populateTargetLists);
+
+    keepRawInput.addEventListener('input', () => {
+      previewItems = parseKeepText(keepRawInput.value);
+      renderPreview();
+    });
+
+    document.getElementById('toggleSelectAllPreviewBtn').addEventListener('click', () => {
+      if (previewItems.length === 0) return;
+      const allSelected = previewItems.every(i => i.selected);
+      previewItems.forEach(i => { i.selected = !allSelected; });
+      renderPreview();
+    });
+
+    confirmImportBtn.addEventListener('click', () => {
+      const profKey = targetProfileSelect.value;
+      const listId = targetListSelect.value;
+      const targetList = state.profiles[profKey]?.lists.find(l => l.id === listId);
+      if (!targetList) return;
+
+      previewItems.filter(i => i.selected).forEach((item, idx) => {
+        targetList.items.push({
+          id: `imp-${Date.now()}-${idx}`,
+          text: item.text,
+          qty: item.qty,
+          checked: false
+        });
+      });
+
+      state.activeProfile = profKey;
+      state.activeListId = targetList.id;
+      state.view = 'list';
+      saveState();
+      closeImportModal();
+      render();
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      state.view = 'home';
+      state.activeListId = null;
+      editingItemId = null;
+      saveState();
+      render();
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `top-depart-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `capdepart-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Sauvegarde JSON téléchargée');
-    }
+    });
 
-    function triggerImportJSON() {
-      document.getElementById('jsonFileInput').click();
-    }
+    document.getElementById('importJsonTriggerBtn').addEventListener('click', () => {
+      document.getElementById('importJsonFile').click();
+    });
 
-    function handleImportJSON(event) {
-      const file = event.target.files[0];
+    document.getElementById('importJsonFile').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          const parsed = parsePayloadToFlat(data);
-          if (!confirm(`Remplacer les listes actuelles par les ${parsed.lists.length} catégories et ${parsed.items.length} éléments du fichier JSON ?`)) {
-            return;
-          }
-
-          state.lists = parsed.lists;
-          state.items = parsed.items;
-          saveLocal();
-          renderAll();
-          await syncAllToSupabase();
-          showToast('Import JSON terminé et synchronisé');
-        } catch (err) {
-          alert('Impossible de lire ce fichier JSON : ' + err.message);
-        } finally {
-          event.target.value = '';
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!data.profiles || !data.profiles.fourgon || !data.profiles.avion) {
+          alert('Fichier JSON non reconnu pour CapDépart.');
+          return;
         }
-      };
-      reader.readAsText(file);
-    }
+        state = normalizeState({
+          view: 'home',
+          activeProfile: 'fourgon',
+          activeListId: null,
+          profiles: data.profiles
+        });
+        saveState();
+        render();
+      } catch {
+        alert('Impossible de lire ce fichier JSON.');
+      } finally {
+        e.target.value = '';
+      }
+    });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    initApp();
+    render();
   </script>
 </body>
 </html>
