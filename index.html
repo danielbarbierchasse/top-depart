@@ -2084,11 +2084,68 @@
       }
     });
 
-    render();
-const SB_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
-const SB_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
-const sbClient = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
-function pushStateToCloud() { if (!sbClient || typeof state === 'undefined') return; sbClient.from('capdepart_state').upsert({ id: 'main', payload: { activeProfile: state.activeProfile || 'fourgon', profiles: state.profiles }, updated_at: new Date().toISOString() }).then(({ error }) => { if (error) console.error(error); }); }
+ render();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SB_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
+    const SB_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
+    const sbClient = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+
+    let isApplyingCloud = false;
+    let cloudSyncTimer = null;
+
+    function pushStateToCloud() {
+      if (!sbClient || isApplyingCloud || typeof state === 'undefined') return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(async () => {
+        const payload = {
+          activeProfile: state.activeProfile || 'fourgon',
+          profiles: state.profiles
+        };
+        const { error } = await sbClient
+          .from('capdepart_state')
+          .upsert({ id: 'main', payload, updated_at: new Date().toISOString() });
+        if (error) console.error('Erreur envoi Supabase :', error);
+      }, 250);
+    }
+
+    const _baseSaveState = saveState;
+    saveState = function () {
+      _baseSaveState();
+      pushStateToCloud();
+    };
+
+    async function pullCloudState() {
+      if (!sbClient || typeof state === 'undefined') return;
+      const { data, error } = await sbClient
+        .from('capdepart_state')
+        .select('payload')
+        .eq('id', 'main')
+        .maybeSingle();
+
+      if (error) {
+        console.error('Erreur lecture Supabase :', error);
+        return;
+      }
+
+      if (data && data.payload && data.payload.profiles) {
+        isApplyingCloud = true;
+        state = normalizeState({
+          view: state.view,
+          activeProfile: data.payload.activeProfile || state.activeProfile,
+          activeListId: state.activeListId,
+          profiles: data.payload.profiles
+        });
+        _baseSaveState();
+        render();
+        isApplyingCloud = false;
+      } else {
+        pushStateToCloud();
+      }
+    }
+
+    pullCloudState();
   </script>
 </body>
 </html>
