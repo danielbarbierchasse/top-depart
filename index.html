@@ -3,682 +3,631 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0e11" />
   <title>Top Départ</title>
-  <meta name="theme-color" content="#0f1012" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Top Départ" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0f1012;
-      --surface: #181a1f;
-      --surface-2: #22252c;
-      --border: #2e323c;
+      --bg: #0d0e11;
+      --surface: #15171c;
+      --surface-hover: #1c1f26;
+      --border: #262932;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #e03e3e;
-      --accent-hover: #c53030;
-      --ok: #22c55e;
-      --radius: 14px;
+      --text-muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --green: #10b981;
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 90px;
+      line-height: 1.5;
+      padding-bottom: 60px;
     }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(15, 16, 18, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background: rgba(13, 14, 17, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
+      gap: 12px;
+      cursor: pointer;
     }
 
-    .sync-badge {
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .sync-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
+      background: var(--surface);
       border: 1px solid var(--border);
+      color: var(--text-muted);
     }
+
     .sync-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #f59e0b;
+      background: var(--amber);
     }
-    .sync-dot.online { background: var(--ok); }
-    .sync-dot.error { background: var(--accent); }
+    .sync-pill.online .sync-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .sync-pill.online { color: #d1fae5; border-color: rgba(16, 185, 129, 0.35); }
+    .sync-pill.offline .sync-dot { background: #ef4444; }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Sélecteur de profil Fourgon / Avion */
-    .profiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .profile-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: all 0.15s ease;
-    }
-    .profile-card.active {
-      border-color: var(--accent);
-      background: linear-gradient(145deg, #1d1517, #181a1f);
-    }
-    .profile-icon {
-      font-size: 1.8rem;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      background: var(--surface-2);
-      border-radius: 12px;
-    }
-    .profile-title { font-weight: 700; font-size: 1rem; }
-    .profile-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-
-    /* Barre d'actions */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    button {
-      background: var(--surface-2);
+    .btn {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 8px 14px;
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    button:hover { border-color: #4b5563; }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    button.primary:hover { background: var(--accent-hover); }
-
-    /* Cartes de listes */
-    .lists-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      transition: all 0.15s ease;
     }
 
-    .list-card {
+    .btn:hover { background: var(--surface-hover); border-color: #3a3f4d; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    /* Home Illustrated Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .trip-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trip-card:hover {
+      transform: translateY(-3px);
+      border-color: #3f4554;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .trip-card.van:hover { border-color: rgba(245, 158, 11, 0.5); }
+    .trip-card.plane:hover { border-color: rgba(56, 189, 248, 0.5); }
+
+    .card-art {
+      height: 195px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: 22px 24px 24px;
+      position: relative;
+    }
+
+    .trip-card.van .card-body {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, rgba(21, 23, 28, 0) 100%);
+    }
+
+    .trip-card.plane .card-body {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.09) 0%, rgba(21, 23, 28, 0) 100%);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #d1d5db;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
       overflow: hidden;
     }
 
-    .list-header {
-      padding: 12px 14px;
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .trip-card.van .progress-fill { background: var(--amber); }
+    .trip-card.plane .progress-fill { background: var(--blue); }
+
+    .progress-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    /* Checklist View */
+    .view-hidden { display: none !important; }
+
+    .checklist-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
     }
 
-    .list-title-wrap {
+    .checklist-title-group {
       display: flex;
       align-items: center;
+      gap: 14px;
+    }
+
+    .checklist-title-group h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      min-width: 0;
+      margin-bottom: 24px;
+      align-items: center;
     }
-    .color-pill {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      flex-shrink: 0;
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      min-width: 210px;
+      flex: 1;
+      max-width: 320px;
     }
-    .list-name {
+
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-title {
+      font-size: 1.02rem;
       font-weight: 700;
-      font-size: 1rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .list-count {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-2);
+
+    .cat-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.06);
       padding: 2px 8px;
       border-radius: 999px;
     }
 
-    .list-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .cat-actions { display: flex; gap: 4px; }
+
     .icon-btn {
-      padding: 6px 8px;
-      font-size: 0.85rem;
       background: transparent;
-      border-color: transparent;
-      color: var(--muted);
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 0.85rem;
     }
-    .icon-btn:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
+
+    .icon-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .icon-btn.danger:hover { color: #f87171; }
 
     .items-list {
       list-style: none;
-      margin: 0;
-      padding: 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .item-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.02);
       transition: background 0.12s;
     }
-    .item-row:last-child { border-bottom: none; }
-    .item-row:hover { background: rgba(255, 255, 255, 0.02); }
 
-    .item-check {
-      width: 22px;
-      height: 22px;
+    .item-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+    .item-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .item-checkbox {
+      width: 18px;
+      height: 18px;
       accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .item-text {
-      flex: 1;
-      font-size: 0.95rem;
-      cursor: pointer;
-      word-break: break-word;
-    }
     .item-row.checked .item-text {
       text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .item-qty {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: #fca5a5;
-      border: 1px solid rgba(224, 62, 62, 0.35);
-      flex-shrink: 0;
+      color: var(--text-muted);
+      opacity: 0.65;
     }
 
     .add-item-form {
       display: flex;
-      gap: 8px;
-      padding: 10px 14px;
-      background: rgba(0, 0, 0, 0.18);
-      border-top: 1px solid var(--border);
+      gap: 6px;
     }
 
-    input[type="text"], select {
+    .add-item-input {
+      flex: 1;
       background: var(--bg);
-      color: var(--text);
       border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.9rem;
-      outline: none;
+      font-size: 0.85rem;
     }
-    input[type="text"]:focus { border-color: var(--accent); }
-    .input-main { flex: 1; min-width: 0; }
-    .input-qty { width: 72px; text-align: center; }
 
-    /* Modale simple */
-    dialog {
+    .add-item-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
       background: var(--surface);
-      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      width: min(92vw, 420px);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.6);
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
-    .modal-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .modal-row label { font-size: 0.85rem; color: var(--muted); }
-    .colors-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .color-choice {
-      width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent; cursor: pointer;
-    }
-    .color-choice.selected { border-color: #fff; transform: scale(1.08); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+    .modal h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .modal textarea, .modal select, .modal input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      font-family: inherit;
     }
+
+    .modal textarea { min-height: 150px; resize: vertical; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1f232c;
+      color: #fff;
+      border: 1px solid #374151;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media print {
-      header, .toolbar, .add-item-form, .list-actions, .icon-btn { display: none !important; }
-      body { background: #fff; color: #000; }
-      .list-card { border: 1px solid #ccc; break-inside: avoid; margin-bottom: 12px; }
+      header, .toolbar, .add-item-form, .cat-actions, .icon-btn, #homeView { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .cat-card { border: 1px solid #ccc; background: #fff; break-inside: avoid; }
+      .cat-title, .item-text { color: #000 !important; }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="brand">
-      <span>🧭 Top Départ</span>
+    <div class="brand" onclick="showHome()">
+      <h1>Top Départ</h1>
+      <span id="syncPill" class="sync-pill">
+        <span class="sync-dot"></span>
+        <span id="syncText">Connexion...</span>
+      </span>
     </div>
-    <div class="sync-badge" id="syncBadge">
-      <span class="sync-dot" id="syncDot"></span>
-      <span id="syncText">Connexion...</span>
+
+    <div class="header-actions">
+      <button class="btn" onclick="openKeepModal()">Importer Keep</button>
+      <button class="btn" onclick="exportJSON()">Export JSON</button>
+      <button class="btn" onclick="triggerImportJSON()">Import JSON</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="handleImportJSON(event)" />
     </div>
   </header>
 
-  <main class="container">
-    <section class="profiles">
-      <div class="profile-card active" id="prof-fourgon" onclick="switchProfile('fourgon')">
-        <div class="profile-icon">🚐</div>
-        <div>
-          <div class="profile-title">Fourgon</div>
-          <div class="profile-sub" id="stat-fourgon">0 / 0 prêts</div>
+  <!-- HOME VIEW -->
+  <main id="homeView" class="container">
+    <div class="cards-grid">
+      <!-- Carte Fourgon -->
+      <div class="trip-card van" onclick="openProfile('fourgon')">
+        <div class="card-art">
+          <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vanSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b1e10"/>
+                <stop offset="100%" stop-color="#14110e"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="240" fill="url(#vanSky)"/>
+            <!-- Sun -->
+            <circle cx="470" cy="64" r="34" fill="#f59e0b" opacity="0.22"/>
+            <circle cx="470" cy="64" r="20" fill="#f59e0b"/>
+            <!-- Hills -->
+            <path d="M0 165 Q 140 120 300 155 T 600 140 L 600 240 L 0 240 Z" fill="#1c1917"/>
+            <path d="M0 185 Q 200 150 420 175 T 600 165 L 600 240 L 0 240 Z" fill="#121110"/>
+            <!-- Road -->
+            <rect x="0" y="196" width="600" height="44" fill="#0c0c0e"/>
+            <line x1="20" y1="216" x2="70" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="115" y1="216" x2="165" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="210" y1="216" x2="260" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="305" y1="216" x2="355" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="400" y1="216" x2="450" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="495" y1="216" x2="545" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            <!-- Campervan Body -->
+            <g transform="translate(135, 86)">
+              <!-- Roof rack / Solar panel -->
+              <rect x="35" y="0" width="90" height="7" rx="3" fill="#64748b"/>
+              <!-- Main shell -->
+              <path d="M16 14 H185 C198 14 206 22 212 42 L222 72 C225 78 225 84 225 92 V102 C225 107 221 110 216 110 H14 C8 110 4 106 4 100 V26 C4 19 9 14 16 14 Z" fill="#f8fafc"/>
+              <!-- Amber Stripe -->
+              <rect x="4" y="68" width="221" height="12" fill="#f59e0b"/>
+              <!-- Windows -->
+              <rect x="24" y="28" width="44" height="26" rx="5" fill="#1e293b"/>
+              <rect x="80" y="28" width="54" height="26" rx="5" fill="#1e293b"/>
+              <path d="M148 28 H184 C190 28 194 31 197 38 L203 54 H148 Z" fill="#bae6fd"/>
+              <!-- Headlight -->
+              <rect x="217" y="83" width="8" height="10" rx="2" fill="#fef08a"/>
+              <!-- Wheels -->
+              <circle cx="54" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="54" cy="110" r="9" fill="#cbd5e1"/>
+              <circle cx="176" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+              <circle cx="176" cy="110" r="9" fill="#cbd5e1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="badge-tag">ROAD TRIP &amp; AUTONOMIE</span>
+          <h2 class="card-title">Fourgon</h2>
+          <p class="card-desc" id="vanDesc">7 catégories · Chargement, bivouac, matériel et vie à bord</p>
+          <div class="card-progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="vanProgressFill" style="width:0%"></div></div>
+            <span class="progress-label" id="vanProgressText">0 / 0</span>
+          </div>
         </div>
       </div>
-      <div class="profile-card" id="prof-avion" onclick="switchProfile('avion')">
-        <div class="profile-icon">✈️</div>
-        <div>
-          <div class="profile-title">Voyage en avion</div>
-          <div class="profile-sub" id="stat-avion">0 / 0 prêts</div>
-        </div>
-      </div>
-    </section>
 
-    <div class="toolbar">
-      <button class="primary" onclick="openListModal()">+ Nouvelle catégorie</button>
-      <button onclick="uncheckAllCurrent()">↺ Tout décocher</button>
-      <button onclick="exportJsonBackup()">⬇ Sauvegarde JSON</button>
-      <button onclick="window.print()">🖨 Imprimer</button>
+      <!-- Carte Voyage en avion -->
+      <div class="trip-card plane" onclick="openProfile('avion')">
+        <div class="card-art">
+          <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="planeSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f2334"/>
+                <stop offset="100%" stop-color="#11161d"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="240" fill="url(#planeSky)"/>
+            <!-- Moon -->
+            <circle cx="145" cy="72" r="32" fill="#38bdf8" opacity="0.16"/>
+            <!-- Clouds -->
+            <ellipse cx="430" cy="155" rx="75" ry="14" fill="#1e293b" opacity="0.7"/>
+            <ellipse cx="140" cy="175" rx="90" ry="15" fill="#1e293b" opacity="0.7"/>
+            <!-- Flight path dashed line -->
+            <path d="M55 182 Q 280 145 545 102" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 10" opacity="0.7"/>
+            <!-- Airplane -->
+            <g transform="translate(230, 38) rotate(-12)">
+              <!-- Back Wing -->
+              <polygon points="88,52 128,12 146,14 116,52" fill="#94a3b8"/>
+              <!-- Tail fin -->
+              <polygon points="14,52 2,20 22,20 42,52" fill="#0284c7"/>
+              <!-- Fuselage -->
+              <path d="M10 52 H188 C210 52 224 58 228 65 C224 72 208 76 186 76 H24 C14 76 8 68 10 52 Z" fill="#f8fafc"/>
+              <!-- Blue belly accent -->
+              <path d="M24 70 H195 C206 70 218 68 225 65 C221 72 206 76 186 76 H24 Z" fill="#38bdf8"/>
+              <!-- Cockpit window -->
+              <path d="M196 56 H212 C217 56 221 59 223 62 H196 Z" fill="#0f172a"/>
+              <!-- Passenger windows -->
+              <circle cx="65" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="80" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="95" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="110" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="125" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="140" cy="62" r="2.8" fill="#1e293b"/>
+              <circle cx="155" cy="62" r="2.8" fill="#1e293b"/>
+              <!-- Front Wing -->
+              <polygon points="94,68 134,108 154,106 124,68" fill="#cbd5e1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="badge-tag">BAGAGES &amp; DÉPART</span>
+          <h2 class="card-title">Voyage en avion</h2>
+          <p class="card-desc" id="planeDesc">6 catégories · Valise, documents, santé et électronique</p>
+          <div class="card-progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="planeProgressFill" style="width:0%"></div></div>
+            <span class="progress-label" id="planeProgressText">0 / 0</span>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div id="listsContainer" class="lists-grid"></div>
   </main>
 
-  <!-- Modale création / édition de catégorie -->
-  <dialog id="listModal">
-    <form method="dialog" id="listForm" onsubmit="saveListModal(event)">
-      <h3 id="modalTitle" style="margin-top:0">Nouvelle catégorie</h3>
-      <input type="hidden" id="editListId" />
-      <div class="modal-row">
-        <label>Nom de la catégorie</label>
-        <input type="text" id="listNameInput" placeholder="Ex : Vêtements, Trousse pharmacie..." required />
+  <!-- CHECKLIST VIEW -->
+  <section id="checklistView" class="container view-hidden">
+    <div class="checklist-topbar">
+      <div class="checklist-title-group">
+        <button class="btn" onclick="showHome()">← Accueil</button>
+        <h2 id="activeProfileTitle">Fourgon</h2>
       </div>
-      <div class="modal-row">
-        <label>Icône (émoji)</label>
-        <input type="text" id="listIconInput" value="🎒" maxlength="4" />
-      </div>
-      <div class="modal-row">
-        <label>Couleur</label>
-        <div class="colors-row" id="colorPicker"></div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" onclick="document.getElementById('listModal').close()">Annuler</button>
-        <button type="submit" class="primary">Enregistrer</button>
-      </div>
-    </form>
-  </dialog>
+      <span class="progress-label" id="activeProgressBadge">0 / 0 prêts</span>
+    </div>
 
-  <script>
-    // --- CONFIGURATION SUPABASE ---
-    const SUPABASE_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    const PALETTE = ['#e03e3e', '#f97316', '#eab308', '#3b82f6', '#8b5cf6', '#ec4899', '#64748b'];
-
-    let state = {
-      profile: localStorage.getItem('capdepart_profile') || 'fourgon',
-      lists: [],
-      items: [],
-      selectedColor: '#e03e3e'
-    };
-
-    function uid(prefix = 'id') {
-      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    }
-
-    function setSyncStatus(status, label) {
-      const dot = document.getElementById('syncDot');
-      const text = document.getElementById('syncText');
-      dot.className = 'sync-dot ' + (status === 'online' ? 'online' : status === 'error' ? 'error' : '');
-      text.textContent = label;
-    }
-
-    // --- CHARGEMENT INITIAL & SEED SI BASE VIDE ---
-    async function loadData(seedIfEmpty = false) {
-      try {
-        const [resLists, resItems] = await Promise.all([
-          db.from('capdepart_lists').select('*').order('sort_order', { ascending: true }),
-          db.from('capdepart_items').select('*').order('sort_order', { ascending: true })
-        ]);
-
-        if (resLists.error) throw resLists.error;
-        if (resItems.error) throw resItems.error;
-
-        state.lists = resLists.data || [];
-        state.items = resItems.data || [];
-
-        if (seedIfEmpty && state.lists.length === 0) {
-          await seedDefaultLists();
-          return;
-        }
-
-        localStorage.setItem('capdepart_cache', JSON.stringify({ lists: state.lists, items: state.items }));
-        setSyncStatus('online', 'Synchronisé');
-        render();
-      } catch (err) {
-        console.error('Erreur Supabase:', err);
-        const cached = localStorage.getItem('capdepart_cache');
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          state.lists = parsed.lists || [];
-          state.items = parsed.items || [];
-          render();
-        }
-        setSyncStatus('error', 'Hors ligne (cache)');
-      }
-    }
-
-    async function seedDefaultLists() {
-      const l1 = { id: uid('lst'), profile: 'fourgon', name: 'Vie à bord & Électricité', icon: '🚐', color: '#e03e3e', sort_order: 0 };
-      const l2 = { id: uid('lst'), profile: 'avion', name: 'Papiers & Sac cabine', icon: '🛂', color: '#3b82f6', sort_order: 0 };
-      await db.from('capdepart_lists').insert([l1, l2]);
-      await db.from('capdepart_items').insert([
-        { id: uid('itm'), list_id: l1.id, text: 'Cales de mise à niveau', qty: '2', checked: false, sort_order: 0 },
-        { id: uid('itm'), list_id: l1.id, text: 'Rallonge électrique + adaptateur P17', qty: '1', checked: false, sort_order: 1 },
-        { id: uid('itm'), list_id: l2.id, text: 'Passeports + copies numériques', qty: '2', checked: false, sort_order: 0 },
-        { id: uid('itm'), list_id: l2.id, text: 'Sac à viande', qty: '2', checked: false, sort_order: 1 }
-      ]);
-      await loadData(false);
-    }
-
-    // --- TEMPS RÉEL (REALTIME) ---
-    function subscribeRealtime() {
-      db.channel('capdepart-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_lists' }, () => loadData(false))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_items' }, () => loadData(false))
-        .subscribe((status) => {
-          if (status === 'SUBSCRIBED') setSyncStatus('online', 'En direct');
-        });
-    }
-
-    // --- ACTIONS UTILISATEUR ---
-    function switchProfile(profile) {
-      state.profile = profile;
-      localStorage.setItem('capdepart_profile', profile);
-      render();
-    }
-
-    async function toggleItem(itemId, checked) {
-      const itm = state.items.find(i => i.id === itemId);
-      if (itm) itm.checked = checked;
-      render();
-      const { error } = await db.from('capdepart_items').update({ checked, updated_at: new Date().toISOString() }).eq('id', itemId);
-      if (error) setSyncStatus('error', 'Erreur synchro');
-    }
-
-    async function addItem(e, listId) {
-      e.preventDefault();
-      const form = e.target;
-      const textInput = form.querySelector('.input-main');
-      const qtyInput = form.querySelector('.input-qty');
-      const text = textInput.value.trim();
-      const qty = qtyInput.value.trim();
-      if (!text) return;
-
-      const listItems = state.items.filter(i => i.list_id === listId);
-      const newItem = {
-        id: uid('itm'),
-        list_id: listId,
-        text,
-        qty,
-        checked: false,
-        sort_order: listItems.length
-      };
-
-      state.items.push(newItem);
-      textInput.value = '';
-      qtyInput.value = '';
-      render();
-
-      const { error } = await db.from('capdepart_items').insert(newItem);
-      if (error) setSyncStatus('error', 'Erreur ajout');
-    }
-
-    async function deleteItem(itemId) {
-      state.items = state.items.filter(i => i.id !== itemId);
-      render();
-      await db.from('capdepart_items').delete().eq('id', itemId);
-    }
-
-    async function uncheckAllCurrent() {
-      const currentListIds = state.lists.filter(l => l.profile === state.profile).map(l => l.id);
-      if (!currentListIds.length) return;
-      state.items.forEach(i => {
-        if (currentListIds.includes(i.list_id)) i.checked = false;
-      });
-      render();
-      await db.from('capdepart_items').update({ checked: false }).in('list_id', currentListIds);
-    }
-
-    async function deleteList(listId) {
-      if (!confirm('Supprimer cette catégorie et tous ses éléments ?')) return;
-      state.lists = state.lists.filter(l => l.id !== listId);
-      state.items = state.items.filter(i => i.list_id !== listId);
-      render();
-      await db.from('capdepart_lists').delete().eq('id', listId);
-    }
-
-    // --- MODALE CATÉGORIE ---
-    function renderColorPicker() {
-      const wrap = document.getElementById('colorPicker');
-      wrap.innerHTML = PALETTE.map(c => `
-        <div class="color-choice ${state.selectedColor === c ? 'selected' : ''}"
-             style="background:${c}"
-             onclick="selectColor('${c}')"></div>
-      `).join('');
-    }
-
-    function selectColor(c) {
-      state.selectedColor = c;
-      renderColorPicker();
-    }
-
-    function openListModal(listId = null) {
-      const modal = document.getElementById('listModal');
-      const title = document.getElementById('modalTitle');
-      const idField = document.getElementById('editListId');
-      const nameInput = document.getElementById('listNameInput');
-      const iconInput = document.getElementById('listIconInput');
-
-      if (listId) {
-        const lst = state.lists.find(l => l.id === listId);
-        title.textContent = 'Modifier la catégorie';
-        idField.value = lst.id;
-        nameInput.value = lst.name;
-        iconInput.value = lst.icon;
-        state.selectedColor = lst.color;
-      } else {
-        title.textContent = 'Nouvelle catégorie';
-        idField.value = '';
-        nameInput.value = '';
-        iconInput.value = '🎒';
-        state.selectedColor = '#e03e3e';
-      }
-      renderColorPicker();
-      modal.showModal();
-    }
-
-    async function saveListModal(e) {
-      e.preventDefault();
-      const id = document.getElementById('editListId').value;
-      const name = document.getElementById('listNameInput').value.trim();
-      const icon = document.getElementById('listIconInput').value.trim() || '📌';
-      const color = state.selectedColor;
-      if (!name) return;
-
-      document.getElementById('listModal').close();
-
-      if (id) {
-        const lst = state.lists.find(l => l.id === id);
-        if (lst) { lst.name = name; lst.icon = icon; lst.color = color; }
-        render();
-        await db.from('capdepart_lists').update({ name, icon, color, updated_at: new Date().toISOString() }).eq('id', id);
-      } else {
-        const profileLists = state.lists.filter(l => l.profile === state.profile);
-        const newList = {
-          id: uid('lst'),
-          profile: state.profile,
-          name,
-          icon,
-          color,
-          sort_order: profileLists.length
-        };
-        state.lists.push(newList);
-        render();
-        await db.from('capdepart_lists').insert(newList);
-      }
-    }
-
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify({ lists: state.lists, items: state.items }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `topdepart-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-    }
-
-    // --- RENDU ---
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
-
-    function render() {
-      document.getElementById('prof-fourgon').classList.toggle('active', state.profile === 'fourgon');
-      document.getElementById('prof-avion').classList.toggle('active', state.profile === 'avion');
-
-      ['fourgon', 'avion'].forEach(p => {
-        const pListIds = state.lists.filter(l => l.profile === p).map(l => l.id);
-        const pItems = state.items.filter(i => pListIds.includes(i.list_id));
-        const done = pItems.filter(i => i.checked).length;
-        document.getElementById(`stat-${p}`).textContent = `${done} / ${pItems.length} prêts`;
-      });
-
-      const container = document.getElementById('listsContainer');
-      const currentLists = state.lists.filter(l => l.profile === state.profile);
-
-      if (!currentLists.length) {
-        container.innerHTML = `<div class="empty-state">Aucune catégorie pour ce mode de voyage.<br>Clique sur <strong>+ Nouvelle catégorie</strong> pour commencer.</div>`;
-        return;
-      }
-
-      container.innerHTML = currentLists.map(lst => {
-        const listItems = state.items.filter(i => i.list_id === lst.id);
-        const doneCount = listItems.filter(i => i.checked).length;
-
-        return `
-          <article class="list-card">
-            <div class="list-header">
-              <div class="list-title-wrap">
-                <span class="color-pill" style="background:${escapeHtml(lst.color)}"></span>
-                <span>${escapeHtml(lst.icon)}</span>
-                <span class="list-name">${escapeHtml(lst.name)}</span>
-                <span class="list-count">${doneCount}/${listItems.length}</span>
-              </div>
-              <div class="list-actions">
-                <button class="icon-btn" title="Modifier" onclick="openListModal('${lst.id}')">✏️</button>
-                <button class="icon-btn" title="Supprimer" onclick="deleteList('${lst.id}')">🗑️</button>
-              </div>
-            </div>
-            <ul class="items-list">
-              ${listItems.map(itm => `
-                <li class="item-row ${itm.checked ? 'checked' : ''}">
-                  <input type="checkbox" class="item-check" ${itm.checked ? 'checked' : ''}
-                         onchange="toggleItem('${itm.id}', this.checked)" />
-                  <span class="item-text" onclick="toggleItem('${itm.id}', ${!itm.checked})">${escapeHtml(itm.text)}</span>
-                  ${itm.qty ? `<span class="item-qty">×${escapeHtml(itm.qty)}</span>` : ''}
-                  <button class="icon-btn" title="Retirer" onclick="deleteItem('${itm.id}')">✕</button>
-                </li>
-              `).join('')}
-            </ul>
-            <form class="add-item-form" onsubmit="addItem(event, '${lst.id}')">
-              <input type="text" class="input-main" placeholder="Ajouter un article..." required />
-              <input type="text" class="input-qty" placeholder="Qté" />
-              <button type="submit" class="primary">+</button>
-            </form>
-          </article>
-        `;
-      }).join('');
-    }
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    loadData(true);
-    subscribeRealtime();
-  </script>
-</body>
-</html>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="openNewCategoryModal()">+ Nouvelle catégorie</button>
+      <button class="btn" onclick="uncheckAllCurrent()">↺ Tout décocher</button>
+      <button class="btn" id="toggleHideCheckedBtn" onclick="toggleHideChecked()">Masquer cochés</button>
+      <button class="btn" onclick="window.print()">Imprimer</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="Filtrer un objet
