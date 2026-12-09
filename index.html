@@ -630,4 +630,600 @@
       <button class="btn" onclick="uncheckAllCurrent()">↺ Tout décocher</button>
       <button class="btn" id="toggleHideCheckedBtn" onclick="toggleHideChecked()">Masquer cochés</button>
       <button class="btn" onclick="window.print()">Imprimer</button>
-      <input type="text" id="searchInput" class="search-input" placeholder="Filtrer un objet
+      <input type="text" id="searchInput" class="search-input" placeholder="Filtrer un objet..." oninput="renderChecklist()" />
+    </div>
+
+    <div id="categoriesGrid" class="categories-grid"></div>
+  </section>
+
+  <!-- MODAL: IMPORTER KEEP -->
+  <div id="keepModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('keepModal')">
+    <div class="modal">
+      <h3>Importer une liste Google Keep</h3>
+      <p>Colle ta liste copiée depuis Google Keep (une ligne par article, avec ou sans tirets/cases). Elle sera ajoutée comme nouvelle catégorie.</p>
+      <select id="keepTargetProfile">
+        <option value="fourgon">Dans : Fourgon</option>
+        <option value="avion">Dans : Voyage en avion</option>
+      </select>
+      <input type="text" id="keepCategoryTitle" placeholder="Nom de la catégorie (ex: Trousse de secours)" />
+      <textarea id="keepTextInput" placeholder="- Passeport&#10;- Carte d'identité&#10;- Permis international&#10;- Réservations hôtels"></textarea>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('keepModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="importFromKeep()">Importer la liste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOUVELLE CATÉGORIE -->
+  <div id="catModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('catModal')">
+    <div class="modal">
+      <h3>Nouvelle catégorie</h3>
+      <p>Ajoute une rubrique à ta liste de départ.</p>
+      <input type="text" id="newCatTitleInput" placeholder="Ex: Électricité &amp; Solaire, Documents, Cuisine..." onkeydown="if(event.key==='Enter') createCategory()" />
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('catModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="createCategory()">Créer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // --- CONFIGURATION SUPABASE ---
+    const SUPABASE_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
+    let sb = null;
+
+    if (window.supabase) {
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+
+    // --- DONNÉES INITIALES PAR DÉFAUT (si base vide) ---
+    const DEFAULT_SEED = {
+      fourgon: [
+        {
+          title: 'Documents & Sécurité',
+          items: ['Carte grise & assurance fourgon', 'Permis de conduire + cartes vitale/mutuelle', 'Double des clés du Jumper', 'Gilets jaunes + triangle + extincteur', 'Cales de mise à niveau', 'Lampe frontale + piles/recharge']
+        },
+        {
+          title: 'Électricité & Eau',
+          items: ['Rallonge électrique + adaptateur prise P17', 'Tuyau d’eau + raccords rapides + arrosoir', 'Câbles de démarrage', 'Chargeurs 12V / USB-C', 'Test niveau batterie cellule']
+        },
+        {
+          title: 'Cuisine & Vie à bord',
+          items: ['Cafetière + café', 'Popote, poêle, couverts, verres', 'Éponge, liquide vaisselle bio, torchons', 'Sacs poubelle + essuie-tout', 'Sel, poivre, huile d’olive, épices', 'Jerrican / réserve d’eau potable']
+        },
+        {
+          title: 'Couchage & Linge',
+          items: ['Draps / couette / oreillers', 'Serviettes microfibre', 'Trousse de toilette', 'Lessive main + corde à linge + pinces']
+        },
+        {
+          title: 'Extérieur & Vélos',
+          items: ['Table pliante + 2 fauteuils', 'Porte-vélos + antivol + chargeur VAE', 'Chaussures de rando + bâtons', 'Casquettes + lunettes de soleil + crème solaire']
+        },
+        {
+          title: 'Outillage & Dépannage',
+          items: ['Caisse à outils de base + multimètre', 'Fusibles de rechange + colliers Rilsan', 'Scotch américain + WD-40', 'Liquide de refroidissement + huile moteur']
+        },
+        {
+          title: 'Pharmacie',
+          items: ['Paracétamol / Ibuprofène', 'Pansements, désinfectant, compresses', 'Pince à tiques + pince à épiler', 'Répulsif moustiques']
+        }
+      ],
+      avion: [
+        {
+          title: 'Documents & Argent',
+          items: ['Passeports (validité > 6 mois)', 'Billets d’avion + confirmations hôtels', 'Permis de conduire international', 'Cartes bancaires (plafonds vérifiés)', 'Euros / devises en espèces', 'Copies numériques sur téléphone / Cloud']
+        },
+        {
+          title: 'Vêtements (sans chemise)',
+          items: ['T-shirts respirants', 'Polos', 'Pantalons légers / shorts', 'Sous-vêtements & chaussettes', 'Coupe-vent / polaire légère', 'Maillot de bain', 'Sac à viande (drap de sac)']
+        },
+        {
+          title: 'Chaussures',
+          items: ['Baskets / chaussures de marche confortables', 'Sandales / tongs']
+        },
+        {
+          title: 'Électronique & Photo',
+          items: ['Smartphones + chargeurs', 'Lumix FZ1000 II + batteries + cartes SD', 'Batterie externe (en cabine uniquement)', 'Adaptateur prise universel', 'Écouteurs']
+        },
+        {
+          title: 'Santé & Toilette',
+          items: ['Ordonnances + traitements habituels', 'Trousse pharmacie voyage (digestif, antalgiques, pansements)', 'Répulsif moustiques tropical', 'Crème solaire + lunettes de soleil', 'Trousse de toilette format cabine (< 100 ml)']
+        },
+        {
+          title: 'Sac à dos cabine',
+          items: ['Pochette documents à portée de main', 'Stylo noir (formulaires douane)', 'Gourde vide (à remplir après contrôle)', 'Mouchoirs + gel hydroalcoolique']
+        }
+      ]
+    };
+
+    // --- ÉTAT LOCAL ---
+    let state = {
+      lists: [], // { id, profile, title, position }
+      items: [], // { id, list_id, label, checked, position }
+      activeProfile: null,
+      hideChecked: false,
+      online: false
+    };
+
+    const STORAGE_KEY = 'topdepart_state_v1';
+
+    function uid() {
+      return (crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function setSyncStatus(isOnline, label) {
+      state.online = isOnline;
+      const pill = document.getElementById('syncPill');
+      const txt = document.getElementById('syncText');
+      pill.className = 'sync-pill ' + (isOnline ? 'online' : 'offline');
+      txt.textContent = label;
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ lists: state.lists, items: state.items }));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.lists)) state.lists = parsed.lists;
+          if (Array.isArray(parsed.items)) state.items = parsed.items;
+        }
+      } catch (e) { console.warn('Erreur lecture cache local', e); }
+    }
+
+    // --- INITIALISATION & SYNCHRONISATION SUPABASE ---
+    async function initApp() {
+      loadLocal();
+      renderAll();
+
+      if (!sb) {
+        setSyncStatus(false, 'Hors ligne (cache)');
+        return;
+      }
+
+      try {
+        const [{ data: listsData, error: listsErr }, { data: itemsData, error: itemsErr }] = await Promise.all([
+          sb.from('capdepart_lists').select('*').order('position', { ascending: true }),
+          sb.from('capdepart_items').select('*').order('position', { ascending: true })
+        ]);
+
+        if (listsErr || itemsErr) throw (listsErr || itemsErr);
+
+        if ((!listsData || listsData.length === 0) && state.lists.length === 0) {
+          await seedInitialData();
+        } else {
+          state.lists = listsData || [];
+          state.items = itemsData || [];
+          saveLocal();
+        }
+
+        setSyncStatus(true, 'En direct');
+        renderAll();
+        subscribeRealtime();
+      } catch (err) {
+        console.error('Erreur Supabase:', err);
+        setSyncStatus(false, 'Hors ligne (cache)');
+        if (state.lists.length === 0) {
+          buildLocalSeed();
+          renderAll();
+        }
+      }
+    }
+
+    function buildLocalSeed() {
+      const lists = [];
+      const items = [];
+      ['fourgon', 'avion'].forEach(profile => {
+        DEFAULT_SEED[profile].forEach((cat, idx) => {
+          const listId = uid();
+          lists.push({ id: listId, profile, title: cat.title, position: idx });
+          cat.items.forEach((label, iIdx) => {
+            items.push({ id: uid(), list_id: listId, label, checked: false, position: iIdx });
+          });
+        });
+      });
+      state.lists = lists;
+      state.items = items;
+      saveLocal();
+    }
+
+    async function seedInitialData() {
+      buildLocalSeed();
+      if (!sb) return;
+      await sb.from('capdepart_lists').insert(state.lists);
+      await sb.from('capdepart_items').insert(state.items);
+    }
+
+    function subscribeRealtime() {
+      if (!sb) return;
+      sb.channel('topdepart-realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_lists' }, payload => {
+          if (payload.eventType === 'INSERT') {
+            if (!state.lists.some(l => l.id === payload.new.id)) state.lists.push(payload.new);
+          } else if (payload.eventType === 'UPDATE') {
+            const idx = state.lists.findIndex(l => l.id === payload.new.id);
+            if (idx > -1) state.lists[idx] = payload.new;
+          } else if (payload.eventType === 'DELETE') {
+            state.lists = state.lists.filter(l => l.id !== payload.old.id);
+          }
+          saveLocal();
+          renderAll();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'capdepart_items' }, payload => {
+          if (payload.eventType === 'INSERT') {
+            if (!state.items.some(i => i.id === payload.new.id)) state.items.push(payload.new);
+          } else if (payload.eventType === 'UPDATE') {
+            const idx = state.items.findIndex(i => i.id === payload.new.id);
+            if (idx > -1) state.items[idx] = payload.new;
+          } else if (payload.eventType === 'DELETE') {
+            state.items = state.items.filter(i => i.id !== payload.old.id);
+          }
+          saveLocal();
+          renderAll();
+        })
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') setSyncStatus(true, 'En direct');
+        });
+    }
+
+    // --- NAVIGATION ---
+    function showHome() {
+      state.activeProfile = null;
+      document.getElementById('homeView').classList.remove('view-hidden');
+      document.getElementById('checklistView').classList.add('view-hidden');
+      renderHomeStats();
+    }
+
+    function openProfile(profile) {
+      state.activeProfile = profile;
+      document.getElementById('activeProfileTitle').textContent = profile === 'fourgon' ? 'Fourgon' : 'Voyage en avion';
+      document.getElementById('homeView').classList.add('view-hidden');
+      document.getElementById('checklistView').classList.remove('view-hidden');
+      renderChecklist();
+    }
+
+    // --- RENDU ---
+    function renderAll() {
+      renderHomeStats();
+      if (state.activeProfile) renderChecklist();
+    }
+
+    function getStats(profile) {
+      const pLists = state.lists.filter(l => l.profile === profile);
+      const listIds = new Set(pLists.map(l => l.id));
+      const pItems = state.items.filter(i => listIds.has(i.list_id));
+      const checked = pItems.filter(i => i.checked).length;
+      return { cats: pLists.length, total: pItems.length, checked };
+    }
+
+    function renderHomeStats() {
+      const van = getStats('fourgon');
+      const plane = getStats('avion');
+
+      document.getElementById('vanDesc').textContent = `${van.cats} catégorie${van.cats > 1 ? 's' : ''} · Chargement, bivouac, matériel et vie à bord`;
+      document.getElementById('vanProgressText').textContent = `${van.checked} / ${van.total}`;
+      document.getElementById('vanProgressFill').style.width = van.total ? `${Math.round((van.checked / van.total) * 100)}%` : '0%';
+
+      document.getElementById('planeDesc').textContent = `${plane.cats} catégorie${plane.cats > 1 ? 's' : ''} · Valise, documents, santé et électronique`;
+      document.getElementById('planeProgressText').textContent = `${plane.checked} / ${plane.total}`;
+      document.getElementById('planeProgressFill').style.width = plane.total ? `${Math.round((plane.checked / plane.total) * 100)}%` : '0%';
+    }
+
+    function renderChecklist() {
+      if (!state.activeProfile) return;
+      const stats = getStats(state.activeProfile);
+      document.getElementById('activeProgressBadge').textContent = `${stats.checked} / ${stats.total} prêts`;
+
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('categoriesGrid');
+      const pLists = state.lists
+        .filter(l => l.profile === state.activeProfile)
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+
+      if (pLists.length === 0) {
+        grid.innerHTML = `<div class="cat-card" style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted)">Aucune catégorie pour ce mode de voyage. Clique sur <strong>+ Nouvelle catégorie</strong> pour commencer.</div>`;
+        return;
+      }
+
+      grid.innerHTML = pLists.map(list => {
+        const allCatItems = state.items
+          .filter(i => i.list_id === list.id)
+          .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+
+        const checkedCount = allCatItems.filter(i => i.checked).length;
+
+        const visibleItems = allCatItems.filter(item => {
+          if (state.hideChecked && item.checked) return false;
+          if (query && !item.label.toLowerCase().includes(query) && !list.title.toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        const itemsHtml = visibleItems.map(item => `
+          <li class="item-row ${item.checked ? 'checked' : ''}">
+            <label class="item-label">
+              <input type="checkbox" class="item-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItem('${item.id}', this.checked)" />
+              <span class="item-text">${escapeHtml(item.label)}</span>
+            </label>
+            <button class="icon-btn danger" title="Supprimer" onclick="deleteItem('${item.id}')">✕</button>
+          </li>
+        `).join('');
+
+        return `
+          <div class="cat-card">
+            <div class="cat-header">
+              <div class="cat-title">
+                <span>${escapeHtml(list.title)}</span>
+                <span class="cat-count">${checkedCount}/${allCatItems.length}</span>
+              </div>
+              <div class="cat-actions">
+                <button class="icon-btn" title="Renommer" onclick="renameCategory('${list.id}')">✎</button>
+                <button class="icon-btn danger" title="Supprimer la catégorie" onclick="deleteCategory('${list.id}')">🗑</button>
+              </div>
+            </div>
+            <ul class="items-list">${itemsHtml}</ul>
+            <form class="add-item-form" onsubmit="addItem(event, '${list.id}')">
+              <input type="text" class="add-item-input" placeholder="+ Ajouter un élément..." required />
+              <button type="submit" class="btn btn-sm">+</button>
+            </form>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // --- ACTIONS CRUD ---
+    async function toggleItem(itemId, isChecked) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.checked = isChecked;
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_items').update({ checked: isChecked }).eq('id', itemId);
+    }
+
+    async function addItem(e, listId) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const label = input.value.trim();
+      if (!label) return;
+      input.value = '';
+
+      const catItems = state.items.filter(i => i.list_id === listId);
+      const newItem = {
+        id: uid(),
+        list_id: listId,
+        label,
+        checked: false,
+        position: catItems.length
+      };
+
+      state.items.push(newItem);
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_items').insert([newItem]);
+    }
+
+    async function deleteItem(itemId) {
+      state.items = state.items.filter(i => i.id !== itemId);
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_items').delete().eq('id', itemId);
+    }
+
+    function openNewCategoryModal() {
+      document.getElementById('newCatTitleInput').value = '';
+      document.getElementById('catModal').classList.remove('view-hidden');
+      setTimeout(() => document.getElementById('newCatTitleInput').focus(), 50);
+    }
+
+    async function createCategory() {
+      const title = document.getElementById('newCatTitleInput').value.trim();
+      if (!title || !state.activeProfile) return;
+      closeModal('catModal');
+
+      const pLists = state.lists.filter(l => l.profile === state.activeProfile);
+      const newList = {
+        id: uid(),
+        profile: state.activeProfile,
+        title,
+        position: pLists.length
+      };
+
+      state.lists.push(newList);
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_lists').insert([newList]);
+      showToast('Catégorie ajoutée');
+    }
+
+    async function renameCategory(listId) {
+      const list = state.lists.find(l => l.id === listId);
+      if (!list) return;
+      const next = prompt('Nouveau nom de la catégorie :', list.title);
+      if (!next || !next.trim()) return;
+      list.title = next.trim();
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_lists').update({ title: list.title }).eq('id', listId);
+    }
+
+    async function deleteCategory(listId) {
+      if (!confirm('Supprimer cette catégorie et tous ses éléments ?')) return;
+      state.lists = state.lists.filter(l => l.id !== listId);
+      state.items = state.items.filter(i => i.list_id !== listId);
+      saveLocal();
+      renderAll();
+      if (sb) {
+        await sb.from('capdepart_items').delete().eq('list_id', listId);
+        await sb.from('capdepart_lists').delete().eq('id', listId);
+      }
+      showToast('Catégorie supprimée');
+    }
+
+    async function uncheckAllCurrent() {
+      if (!state.activeProfile) return;
+      const listIds = state.lists.filter(l => l.profile === state.activeProfile).map(l => l.id);
+      if (listIds.length === 0) return;
+
+      state.items.forEach(item => {
+        if (listIds.includes(item.list_id)) item.checked = false;
+      });
+      saveLocal();
+      renderAll();
+      if (sb) await sb.from('capdepart_items').update({ checked: false }).in('list_id', listIds);
+      showToast('Toutes les cases ont été décochées');
+    }
+
+    function toggleHideChecked() {
+      state.hideChecked = !state.hideChecked;
+      const btn = document.getElementById('toggleHideCheckedBtn');
+      btn.textContent = state.hideChecked ? 'Afficher tout' : 'Masquer cochés';
+      renderChecklist();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('view-hidden');
+    }
+
+    // --- IMPORT GOOGLE KEEP ---
+    function openKeepModal() {
+      if (state.activeProfile) {
+        document.getElementById('keepTargetProfile').value = state.activeProfile;
+      }
+      document.getElementById('keepCategoryTitle').value = '';
+      document.getElementById('keepTextInput').value = '';
+      document.getElementById('keepModal').classList.remove('view-hidden');
+    }
+
+    async function importFromKeep() {
+      const profile = document.getElementById('keepTargetProfile').value;
+      const rawTitle = document.getElementById('keepCategoryTitle').value.trim();
+      const rawText = document.getElementById('keepTextInput').value;
+
+      const lines = rawText
+        .split(/\r?\n/)
+        .map(line => line.replace(/^[\s\-*•\[\]xX✓✔☑☐]+/, '').trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('Colle au moins un élément à importer');
+        return;
+      }
+
+      const title = rawTitle || 'Import Google Keep';
+      const pLists = state.lists.filter(l => l.profile === profile);
+      const newList = {
+        id: uid(),
+        profile,
+        title,
+        position: pLists.length
+      };
+
+      const newItems = lines.map((label, idx) => ({
+        id: uid(),
+        list_id: newList.id,
+        label,
+        checked: false,
+        position: idx
+      }));
+
+      state.lists.push(newList);
+      state.items.push(...newItems);
+      saveLocal();
+      closeModal('keepModal');
+      openProfile(profile);
+
+      if (sb) {
+        await sb.from('capdepart_lists').insert([newList]);
+        await sb.from('capdepart_items').insert(newItems);
+      }
+      showToast(`${newItems.length} éléments importés depuis Keep`);
+    }
+
+    // --- EXPORT & IMPORT JSON ---
+    function exportJSON() {
+      const payload = {
+        app: 'Top Départ',
+        exported_at: new Date().toISOString(),
+        lists: state.lists,
+        items: state.items
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `top-depart-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde JSON téléchargée');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('jsonFileInput').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.lists) || !Array.isArray(data.items)) {
+            throw new Error('Format JSON non reconnu');
+          }
+          if (!confirm(`Remplacer les listes actuelles par les ${data.lists.length} catégories et ${data.items.length} éléments du fichier JSON ?`)) {
+            return;
+          }
+
+          state.lists = data.lists;
+          state.items = data.items;
+          saveLocal();
+          renderAll();
+
+          if (sb) {
+            await sb.from('capdepart_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+            await sb.from('capdepart_lists').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+            if (state.lists.length) await sb.from('capdepart_lists').insert(state.lists);
+            if (state.items.length) await sb.from('capdepart_items').insert(state.items);
+          }
+          showToast('Import JSON terminé et synchronisé');
+        } catch (err) {
+          alert('Impossible de lire ce fichier JSON : ' + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // --- SERVICE WORKER ---
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
