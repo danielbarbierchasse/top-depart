@@ -2085,6 +2085,10 @@
     });
 
     render();
+const SB_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
+const SB_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
+const sbClient = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+function pushStateToCloud() { if (!sbClient || typeof state === 'undefined') return; sbClient.from('capdepart_state').upsert({ id: 'main', payload: { activeProfile: state.activeProfile || 'fourgon', profiles: state.profiles }, updated_at: new Date().toISOString() }).then(({ error }) => { if (error) console.error(error); }); }
   </script>
 </body>
 </html>
