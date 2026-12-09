@@ -755,6 +755,19 @@
       .search-input {
         width: 100%;
       }
+      .item-row {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      .item-text,
+      .edit-text-input {
+        flex: 1 1 calc(100% - 32px);
+        word-break: normal;
+        overflow-wrap: anywhere;
+      }
+      .qty-box {
+        margin-left: 27px;
+      }
     }
 
     @media print {
