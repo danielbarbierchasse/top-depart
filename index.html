@@ -36,7 +36,6 @@
       padding-bottom: 60px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -117,14 +116,12 @@
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
 
-    /* Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
       padding: 28px 20px;
     }
 
-    /* Home Illustrated Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -160,16 +157,9 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .card-art svg { width: 100%; height: 100%; display: block; }
 
-    .card-body {
-      padding: 22px 24px 24px;
-      position: relative;
-    }
+    .card-body { padding: 22px 24px 24px; position: relative; }
 
     .trip-card.van .card-body {
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, rgba(21, 23, 28, 0) 100%);
@@ -201,17 +191,9 @@
       letter-spacing: -0.02em;
     }
 
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
 
-    .card-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .card-progress-wrap { display: flex; align-items: center; gap: 12px; }
 
     .progress-bar {
       flex: 1;
@@ -221,23 +203,12 @@
       overflow: hidden;
     }
 
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
     .trip-card.van .progress-fill { background: var(--amber); }
     .trip-card.plane .progress-fill { background: var(--blue); }
 
-    .progress-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #e5e7eb;
-      white-space: nowrap;
-    }
+    .progress-label { font-size: 0.8rem; font-weight: 700; color: #e5e7eb; white-space: nowrap; }
 
-    /* Checklist View */
     .view-hidden { display: none !important; }
 
     .checklist-topbar {
@@ -251,16 +222,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .checklist-title-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .checklist-title-group h2 {
-      font-size: 1.6rem;
-      font-weight: 800;
-    }
+    .checklist-title-group { display: flex; align-items: center; gap: 14px; }
+    .checklist-title-group h2 { font-size: 1.6rem; font-weight: 800; }
 
     .toolbar {
       display: flex;
@@ -284,7 +247,6 @@
 
     .search-input:focus { outline: none; border-color: var(--accent); }
 
-    /* Categories Grid */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -381,16 +343,25 @@
       flex-shrink: 0;
     }
 
+    .qty-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
     .item-row.checked .item-text {
       text-decoration: line-through;
       color: var(--text-muted);
       opacity: 0.65;
     }
 
-    .add-item-form {
-      display: flex;
-      gap: 6px;
-    }
+    .add-item-form { display: flex; gap: 6px; }
 
     .add-item-input {
       flex: 1;
@@ -404,7 +375,6 @@
 
     .add-item-input:focus { outline: none; border-color: var(--accent); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -443,14 +413,8 @@
     }
 
     .modal textarea { min-height: 150px; resize: vertical; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -498,10 +462,8 @@
     </div>
   </header>
 
-  <!-- HOME VIEW -->
   <main id="homeView" class="container">
     <div class="cards-grid">
-      <!-- Carte Fourgon -->
       <div class="trip-card van" onclick="openProfile('fourgon')">
         <div class="card-art">
           <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -512,13 +474,10 @@
               </linearGradient>
             </defs>
             <rect width="600" height="240" fill="url(#vanSky)"/>
-            <!-- Sun -->
             <circle cx="470" cy="64" r="34" fill="#f59e0b" opacity="0.22"/>
             <circle cx="470" cy="64" r="20" fill="#f59e0b"/>
-            <!-- Hills -->
             <path d="M0 165 Q 140 120 300 155 T 600 140 L 600 240 L 0 240 Z" fill="#1c1917"/>
             <path d="M0 185 Q 200 150 420 175 T 600 165 L 600 240 L 0 240 Z" fill="#121110"/>
-            <!-- Road -->
             <rect x="0" y="196" width="600" height="44" fill="#0c0c0e"/>
             <line x1="20" y1="216" x2="70" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
             <line x1="115" y1="216" x2="165" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
@@ -526,21 +485,14 @@
             <line x1="305" y1="216" x2="355" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
             <line x1="400" y1="216" x2="450" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
             <line x1="495" y1="216" x2="545" y2="216" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-            <!-- Campervan Body -->
             <g transform="translate(135, 86)">
-              <!-- Roof rack / Solar panel -->
               <rect x="35" y="0" width="90" height="7" rx="3" fill="#64748b"/>
-              <!-- Main shell -->
               <path d="M16 14 H185 C198 14 206 22 212 42 L222 72 C225 78 225 84 225 92 V102 C225 107 221 110 216 110 H14 C8 110 4 106 4 100 V26 C4 19 9 14 16 14 Z" fill="#f8fafc"/>
-              <!-- Amber Stripe -->
               <rect x="4" y="68" width="221" height="12" fill="#f59e0b"/>
-              <!-- Windows -->
               <rect x="24" y="28" width="44" height="26" rx="5" fill="#1e293b"/>
               <rect x="80" y="28" width="54" height="26" rx="5" fill="#1e293b"/>
               <path d="M148 28 H184 C190 28 194 31 197 38 L203 54 H148 Z" fill="#bae6fd"/>
-              <!-- Headlight -->
               <rect x="217" y="83" width="8" height="10" rx="2" fill="#fef08a"/>
-              <!-- Wheels -->
               <circle cx="54" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
               <circle cx="54" cy="110" r="9" fill="#cbd5e1"/>
               <circle cx="176" cy="110" r="21" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
@@ -551,7 +503,7 @@
         <div class="card-body">
           <span class="badge-tag">ROAD TRIP &amp; AUTONOMIE</span>
           <h2 class="card-title">Fourgon</h2>
-          <p class="card-desc" id="vanDesc">7 catégories · Chargement, bivouac, matériel et vie à bord</p>
+          <p class="card-desc" id="vanDesc">Chargement, bivouac, matériel et vie à bord</p>
           <div class="card-progress-wrap">
             <div class="progress-bar"><div class="progress-fill" id="vanProgressFill" style="width:0%"></div></div>
             <span class="progress-label" id="vanProgressText">0 / 0</span>
@@ -559,7 +511,6 @@
         </div>
       </div>
 
-      <!-- Carte Voyage en avion -->
       <div class="trip-card plane" onclick="openProfile('avion')">
         <div class="card-art">
           <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -570,26 +521,16 @@
               </linearGradient>
             </defs>
             <rect width="600" height="240" fill="url(#planeSky)"/>
-            <!-- Moon -->
             <circle cx="145" cy="72" r="32" fill="#38bdf8" opacity="0.16"/>
-            <!-- Clouds -->
             <ellipse cx="430" cy="155" rx="75" ry="14" fill="#1e293b" opacity="0.7"/>
             <ellipse cx="140" cy="175" rx="90" ry="15" fill="#1e293b" opacity="0.7"/>
-            <!-- Flight path dashed line -->
             <path d="M55 182 Q 280 145 545 102" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="10 10" opacity="0.7"/>
-            <!-- Airplane -->
             <g transform="translate(230, 38) rotate(-12)">
-              <!-- Back Wing -->
               <polygon points="88,52 128,12 146,14 116,52" fill="#94a3b8"/>
-              <!-- Tail fin -->
               <polygon points="14,52 2,20 22,20 42,52" fill="#0284c7"/>
-              <!-- Fuselage -->
               <path d="M10 52 H188 C210 52 224 58 228 65 C224 72 208 76 186 76 H24 C14 76 8 68 10 52 Z" fill="#f8fafc"/>
-              <!-- Blue belly accent -->
               <path d="M24 70 H195 C206 70 218 68 225 65 C221 72 206 76 186 76 H24 Z" fill="#38bdf8"/>
-              <!-- Cockpit window -->
               <path d="M196 56 H212 C217 56 221 59 223 62 H196 Z" fill="#0f172a"/>
-              <!-- Passenger windows -->
               <circle cx="65" cy="62" r="2.8" fill="#1e293b"/>
               <circle cx="80" cy="62" r="2.8" fill="#1e293b"/>
               <circle cx="95" cy="62" r="2.8" fill="#1e293b"/>
@@ -597,7 +538,6 @@
               <circle cx="125" cy="62" r="2.8" fill="#1e293b"/>
               <circle cx="140" cy="62" r="2.8" fill="#1e293b"/>
               <circle cx="155" cy="62" r="2.8" fill="#1e293b"/>
-              <!-- Front Wing -->
               <polygon points="94,68 134,108 154,106 124,68" fill="#cbd5e1"/>
             </g>
           </svg>
@@ -605,7 +545,7 @@
         <div class="card-body">
           <span class="badge-tag">BAGAGES &amp; DÉPART</span>
           <h2 class="card-title">Voyage en avion</h2>
-          <p class="card-desc" id="planeDesc">6 catégories · Valise, documents, santé et électronique</p>
+          <p class="card-desc" id="planeDesc">Valise, documents, santé et électronique</p>
           <div class="card-progress-wrap">
             <div class="progress-bar"><div class="progress-fill" id="planeProgressFill" style="width:0%"></div></div>
             <span class="progress-label" id="planeProgressText">0 / 0</span>
@@ -615,7 +555,6 @@
     </div>
   </main>
 
-  <!-- CHECKLIST VIEW -->
   <section id="checklistView" class="container view-hidden">
     <div class="checklist-topbar">
       <div class="checklist-title-group">
@@ -636,17 +575,16 @@
     <div id="categoriesGrid" class="categories-grid"></div>
   </section>
 
-  <!-- MODAL: IMPORTER KEEP -->
   <div id="keepModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('keepModal')">
     <div class="modal">
       <h3>Importer une liste Google Keep</h3>
-      <p>Colle ta liste copiée depuis Google Keep (une ligne par article, avec ou sans tirets/cases). Elle sera ajoutée comme nouvelle catégorie.</p>
+      <p>Colle ta liste copiée depuis Google Keep (une ligne par article). Elle sera ajoutée comme nouvelle catégorie.</p>
       <select id="keepTargetProfile">
         <option value="fourgon">Dans : Fourgon</option>
         <option value="avion">Dans : Voyage en avion</option>
       </select>
-      <input type="text" id="keepCategoryTitle" placeholder="Nom de la catégorie (ex: Trousse de secours)" />
-      <textarea id="keepTextInput" placeholder="- Passeport&#10;- Carte d'identité&#10;- Permis international&#10;- Réservations hôtels"></textarea>
+      <input type="text" id="keepCategoryTitle" placeholder="Nom de la catégorie" />
+      <textarea id="keepTextInput" placeholder="- Élément 1&#10;- Élément 2"></textarea>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('keepModal')">Annuler</button>
         <button class="btn btn-primary" onclick="importFromKeep()">Importer la liste</button>
@@ -654,12 +592,11 @@
     </div>
   </div>
 
-  <!-- MODAL: NOUVELLE CATÉGORIE -->
   <div id="catModal" class="modal-backdrop view-hidden" onclick="if(event.target===this) closeModal('catModal')">
     <div class="modal">
       <h3>Nouvelle catégorie</h3>
       <p>Ajoute une rubrique à ta liste de départ.</p>
-      <input type="text" id="newCatTitleInput" placeholder="Ex: Électricité &amp; Solaire, Documents, Cuisine..." onkeydown="if(event.key==='Enter') createCategory()" />
+      <input type="text" id="newCatTitleInput" placeholder="Nom de la catégorie..." onkeydown="if(event.key==='Enter') createCategory()" />
       <div class="modal-footer">
         <button class="btn" onclick="closeModal('catModal')">Annuler</button>
         <button class="btn btn-primary" onclick="createCategory()">Créer</button>
@@ -670,85 +607,224 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // --- CONFIGURATION SUPABASE ---
     const SUPABASE_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
     let sb = null;
-
     if (window.supabase) {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     }
 
-    // --- DONNÉES INITIALES PAR DÉFAUT (si base vide) ---
-    const DEFAULT_SEED = {
-      fourgon: [
-        {
-          title: 'Documents & Sécurité',
-          items: ['Carte grise & assurance fourgon', 'Permis de conduire + cartes vitale/mutuelle', 'Double des clés du Jumper', 'Gilets jaunes + triangle + extincteur', 'Cales de mise à niveau', 'Lampe frontale + piles/recharge']
-        },
-        {
-          title: 'Électricité & Eau',
-          items: ['Rallonge électrique + adaptateur prise P17', 'Tuyau d’eau + raccords rapides + arrosoir', 'Câbles de démarrage', 'Chargeurs 12V / USB-C', 'Test niveau batterie cellule']
-        },
-        {
-          title: 'Cuisine & Vie à bord',
-          items: ['Cafetière + café', 'Popote, poêle, couverts, verres', 'Éponge, liquide vaisselle bio, torchons', 'Sacs poubelle + essuie-tout', 'Sel, poivre, huile d’olive, épices', 'Jerrican / réserve d’eau potable']
-        },
-        {
-          title: 'Couchage & Linge',
-          items: ['Draps / couette / oreillers', 'Serviettes microfibre', 'Trousse de toilette', 'Lessive main + corde à linge + pinces']
-        },
-        {
-          title: 'Extérieur & Vélos',
-          items: ['Table pliante + 2 fauteuils', 'Porte-vélos + antivol + chargeur VAE', 'Chaussures de rando + bâtons', 'Casquettes + lunettes de soleil + crème solaire']
-        },
-        {
-          title: 'Outillage & Dépannage',
-          items: ['Caisse à outils de base + multimètre', 'Fusibles de rechange + colliers Rilsan', 'Scotch américain + WD-40', 'Liquide de refroidissement + huile moteur']
-        },
-        {
-          title: 'Pharmacie',
-          items: ['Paracétamol / Ibuprofène', 'Pansements, désinfectant, compresses', 'Pince à tiques + pince à épiler', 'Répulsif moustiques']
-        }
-      ],
-      avion: [
-        {
-          title: 'Documents & Argent',
-          items: ['Passeports (validité > 6 mois)', 'Billets d’avion + confirmations hôtels', 'Permis de conduire international', 'Cartes bancaires (plafonds vérifiés)', 'Euros / devises en espèces', 'Copies numériques sur téléphone / Cloud']
-        },
-        {
-          title: 'Vêtements (sans chemise)',
-          items: ['T-shirts respirants', 'Polos', 'Pantalons légers / shorts', 'Sous-vêtements & chaussettes', 'Coupe-vent / polaire légère', 'Maillot de bain', 'Sac à viande (drap de sac)']
-        },
-        {
-          title: 'Chaussures',
-          items: ['Baskets / chaussures de marche confortables', 'Sandales / tongs']
-        },
-        {
-          title: 'Électronique & Photo',
-          items: ['Smartphones + chargeurs', 'Lumix FZ1000 II + batteries + cartes SD', 'Batterie externe (en cabine uniquement)', 'Adaptateur prise universel', 'Écouteurs']
-        },
-        {
-          title: 'Santé & Toilette',
-          items: ['Ordonnances + traitements habituels', 'Trousse pharmacie voyage (digestif, antalgiques, pansements)', 'Répulsif moustiques tropical', 'Crème solaire + lunettes de soleil', 'Trousse de toilette format cabine (< 100 ml)']
-        },
-        {
-          title: 'Sac à dos cabine',
-          items: ['Pochette documents à portée de main', 'Stylo noir (formulaires douane)', 'Gourde vide (à remplir après contrôle)', 'Mouchoirs + gel hydroalcoolique']
-        }
-      ]
+    const INITIAL_PROFILES = {
+      fourgon: {
+        label: 'Fourgon',
+        subtitle: 'Chargement, bivouac, matériel et vie à bord',
+        lists: [
+          {
+            id: 'fourgon-vetements', name: 'Vêtements dan', icon: '👕', color: '#e03e3e',
+            items: [
+              { id: 'imp-1796739205160-0', text: 'Sweat-shirts / Pulls', qty: 3, checked: false },
+              { id: 'imp-1796739205160-1', text: 'K-way / Coupe-vent / Manteau', qty: 2, checked: false },
+              { id: 'imp-1796739205160-2', text: 'Jeans et pantalons', qty: 3, checked: false },
+              { id: 'imp-1796739205160-3', text: 'T-shirts', qty: 12, checked: false },
+              { id: 'imp-1796739205160-4', text: 'Maillots de bain', qty: 1, checked: false },
+              { id: 'imp-1796739205160-5', text: 'Pyjamas', qty: 1, checked: false },
+              { id: 'imp-1796739205160-6', text: 'Sous-vêtements', qty: 12, checked: false },
+              { id: 'imp-1796739205160-7', text: 'Tongs', qty: 1, checked: false },
+              { id: 'item-1796739308158-ydbn', text: 'pantoufles', qty: 1, checked: false },
+              { id: 'item-1796743914274-5d73', text: 'crocs', qty: 1, checked: false },
+              { id: 'imp-1796739205160-8', text: 'Baskets / Chaussures de randonnée', qty: 1, checked: false },
+              { id: 'imp-1796739205160-9', text: 'Casquettes / Chapeaux', qty: 1, checked: false },
+              { id: 'imp-1796739205160-10', text: 'Coussins', qty: '', checked: false },
+              { id: 'imp-1796739205160-11', text: 'Des draps', qty: '', checked: false },
+              { id: 'imp-1796739205160-12', text: 'Couverture / plaid', qty: '', checked: false }
+            ]
+          },
+          { id: 'fourgon-1796739406566', name: 'vetements la glaude', icon: '👕', color: '#65a30d', items: [] },
+          {
+            id: 'fourgon-papiers', name: 'Papiers & Santé', icon: '📄', color: '#d97706',
+            items: [
+              { id: 'f11', text: 'Cartes grises, assurances & permis', qty: 1, checked: false },
+              { id: 'f12', text: 'Cartes bancaires & espèces', qty: 1, checked: false },
+              { id: 'f13', text: 'Trousse à pharmacie & traitements', qty: 1, checked: false }
+            ]
+          },
+          {
+            id: 'fourgon-1796736866827', name: 'preparation marcel', icon: '🛠️', color: '#2563eb',
+            items: [
+              { id: 'imp-1796737120710-0', text: 'Niveaux', qty: '', checked: false },
+              { id: 'imp-1796737120710-1', text: 'Remplissage eau', qty: '', checked: false },
+              { id: 'imp-1796737120710-2', text: 'Remplissage jerrican', qty: '', checked: false },
+              { id: 'imp-1796737120710-3', text: 'Mise en route frigo', qty: '', checked: false },
+              { id: 'imp-1796737120710-4', text: 'Mise en route WC', qty: '', checked: false },
+              { id: 'imp-1796737120710-5', text: 'Produits clopes', qty: '', checked: false },
+              { id: 'imp-1796737120710-6', text: 'Linge de maison', qty: '', checked: false },
+              { id: 'imp-1796737120710-7', text: 'charge', qty: '', checked: false },
+              { id: 'imp-1796737120710-8', text: 'Produit vaisselle', qty: '', checked: false },
+              { id: 'imp-1796737120710-9', text: 'Écouteurs', qty: '', checked: false },
+              { id: 'imp-1796737120710-10', text: 'Tablette', qty: '', checked: false },
+              { id: 'imp-1796737120710-11', text: 'Livre', qty: '', checked: false },
+              { id: 'imp-1796737120710-12', text: 'Liseuse', qty: '', checked: false },
+              { id: 'imp-1796737120710-13', text: 'Médicaments', qty: '', checked: false },
+              { id: 'imp-1796737120710-14', text: 'Shampooing', qty: '', checked: false },
+              { id: 'imp-1796737120710-15', text: 'Gel douche', qty: '', checked: false },
+              { id: 'imp-1796737120710-16', text: 'Lingettes corps', qty: '', checked: false },
+              { id: 'imp-1796737120710-17', text: 'Lingettes ménage', qty: '', checked: false },
+              { id: 'imp-1796737120710-18', text: 'PQ', qty: '', checked: false },
+              { id: 'imp-1796737120710-19', text: 'Tondeuse', qty: '', checked: false },
+              { id: 'imp-1796737120710-20', text: 'Savon mains', qty: '', checked: false },
+              { id: 'imp-1796737120710-21', text: 'Deo', qty: '', checked: false },
+              { id: 'imp-1796737120710-22', text: 'Passeport', qty: '', checked: false },
+              { id: 'imp-1796737120710-23', text: 'Éponges', qty: '', checked: false },
+              { id: 'imp-1796737120710-24', text: 'Dosettes chlore', qty: '', checked: false },
+              { id: 'imp-1796737120710-25', text: 'Caisse a outils', qty: '', checked: false },
+              { id: 'imp-1796737120710-26', text: 'Gourde', qty: '', checked: false },
+              { id: 'imp-1796737120710-27', text: 'Power bank', qty: '', checked: false }
+            ]
+          },
+          {
+            id: 'fourgon-1796736893006', name: 'nourriture', icon: '🍳', color: '#0d9488',
+            items: [
+              { id: 'imp-1796736965724-0', text: 'Ail en poudre', qty: 1, checked: false },
+              { id: 'imp-1796736965724-1', text: 'Eau gazeuse', qty: 6, checked: false },
+              { id: 'imp-1796736965724-2', text: 'Vin', qty: 2, checked: false },
+              { id: 'imp-1796736965724-3', text: 'Coca', qty: 6, checked: false },
+              { id: 'imp-1796736965724-4', text: 'Farine', qty: 1, checked: false },
+              { id: 'imp-1796736965724-5', text: 'Conserves', qty: 6, checked: false },
+              { id: 'imp-1796736965724-6', text: 'Pâtes', qty: 3, checked: false },
+              { id: 'imp-1796736965724-7', text: 'Riz', qty: 2, checked: false },
+              { id: 'imp-1796736965724-8', text: 'Petit dej', qty: 1, checked: false },
+              { id: 'imp-1796736965724-9', text: 'Lait', qty: 6, checked: false },
+              { id: 'imp-1796736965724-10', text: 'Fruits et légumes', qty: '', checked: false },
+              { id: 'imp-1796736965724-11', text: 'Yaourts', qty: '', checked: false },
+              { id: 'imp-1796736965724-12', text: 'Fromage', qty: '', checked: false },
+              { id: 'imp-1796736965724-13', text: 'Confiture', qty: '', checked: false },
+              { id: 'imp-1796736965724-14', text: 'Moutarde', qty: '', checked: false },
+              { id: 'imp-1796736965724-15', text: 'Beurre', qty: '', checked: false },
+              { id: 'imp-1796736965724-16', text: 'Café', qty: '', checked: false },
+              { id: 'imp-1796736965724-17', text: 'Céréales', qty: '', checked: false },
+              { id: 'imp-1796736965724-18', text: 'Viande', qty: '', checked: false },
+              { id: 'imp-1796736965724-19', text: 'Purée', qty: '', checked: false },
+              { id: 'imp-1796736965724-20', text: 'Polenta', qty: 4, checked: false },
+              { id: 'imp-1796736965724-21', text: 'Sel', qty: '', checked: false },
+              { id: 'imp-1796736965724-22', text: 'Poivre', qty: '', checked: false },
+              { id: 'imp-1796736965724-23', text: 'Sopalin', qty: '', checked: false },
+              { id: 'imp-1796736965724-24', text: 'Eau minérale', qty: 6, checked: false },
+              { id: 'imp-1796736965724-25', text: 'Charcuterie', qty: '', checked: false },
+              { id: 'imp-1796736965724-26', text: 'Biscuits apéro', qty: '', checked: false },
+              { id: 'imp-1796736965724-27', text: 'Huile', qty: 1, checked: false },
+              { id: 'imp-1796736965724-28', text: 'Vinaigre', qty: 1, checked: false },
+              { id: 'imp-1796736965724-29', text: 'Œufs', qty: 8, checked: false },
+              { id: 'imp-1796736965724-30', text: 'Produit wc', qty: 1, checked: false },
+              { id: 'imp-1796736965724-31', text: 'recharge nescafé', qty: 1, checked: false }
+            ]
+          },
+          {
+            id: 'fourgon-1796738013267', name: 'maison avant depart', icon: '🔌', color: '#7c3aed',
+            items: [
+              { id: 'imp-1796738122636-1', text: 'Débrancher télé, imprimante, ordinateur ,frigo', qty: '', checked: false },
+              { id: 'imp-1796738122636-2', text: 'Batterie voiture', qty: 2, checked: false },
+              { id: 'imp-1796738122636-3', text: "Couper l'eau", qty: '', checked: false },
+              { id: 'imp-1796738122636-4', text: 'Éteindre cumulus', qty: '', checked: false },
+              { id: 'imp-1796738122636-5', text: 'Cacher clés', qty: '', checked: false },
+              { id: 'imp-1796738122636-6', text: 'Fermer volets', qty: '', checked: false },
+              { id: 'imp-1796738122636-7', text: 'Rentrer coussins sdj', qty: '', checked: false }
+            ]
+          },
+          {
+            id: 'fourgon-1796738569093', name: 'hivernage', icon: '🚐', color: '#db2777',
+            items: [
+              { id: 'imp-1796738586957-0', text: 'Nettoyage cuves', qty: '', checked: false },
+              { id: 'imp-1796738586957-1', text: 'Purge robinet', qty: '', checked: false },
+              { id: 'imp-1796738586957-2', text: 'Purge cumulus mk PM', qty: '', checked: false },
+              { id: 'imp-1796738586957-3', text: 'Enlever couette et coussins', qty: '', checked: false },
+              { id: 'imp-1796738586957-4', text: 'Graissage joints', qty: '', checked: false },
+              { id: 'imp-1796738586957-5', text: 'Débranchez batterie moteur', qty: '', checked: false },
+              { id: 'imp-1796738586957-6', text: "Absorbeur d'humidité", qty: '', checked: false },
+              { id: 'imp-1796738586957-7', text: 'Bâche', qty: '', checked: false },
+              { id: 'imp-1796738586957-8', text: 'Enlever bouteille de gaz', qty: '', checked: false },
+              { id: 'imp-1796738586957-9', text: 'Nettoyage extérieur', qty: '', checked: false },
+              { id: 'imp-1796738586957-10', text: 'Nettoyage intérieur', qty: '', checked: false }
+            ]
+          }
+        ]
+      },
+      avion: {
+        label: 'Voyage en avion',
+        subtitle: 'Valise, documents, santé et électronique',
+        lists: [
+          {
+            id: 'avion-vetements', name: 'Vêtements dan', icon: '👕', color: '#e03e3e',
+            items: [
+              { id: 'imp-1796738291650-0', text: 't-shirts légers et respirants (mérinos fin ou synthétique séchage rapide)', qty: 7, checked: false },
+              { id: 'imp-1796738291650-1', text: 't-shirt manches longues léger (soleil et moustiques le soir)', qty: 1, checked: false },
+              { id: 'imp-1796738291650-2', text: "polaire fine ou coupe-vent léger déperlant (matins frais à Ella, Lipton's Seat et train)", qty: 1, checked: false },
+              { id: 'imp-1796738291650-3', text: 'shorts légers', qty: 2, checked: false },
+              { id: 'imp-1796738291650-4', text: 'pantalon léger (toile fine ou souple, pour soirées fraîches et temples)', qty: 1, checked: false },
+              { id: 'imp-1796738291650-6', text: 'sous-vêtements', qty: 7, checked: false },
+              { id: 'imp-1796738291650-7', text: 'maillot de bain', qty: 1, checked: false },
+              { id: 'imp-1796738291650-8', text: 'casquette ou chapeau + lunettes de soleil', qty: 1, checked: false },
+              { id: 'imp-1796738291650-10', text: "paire de baskets légères à semelle accrocheuse (dans l'avion)", qty: 1, checked: false },
+              { id: 'imp-1796738291650-11', text: 'paire de sandales ou tongs robustes', qty: 1, checked: false },
+              { id: 'imp-1796738291650-13', text: 'sac à viande (soie ou microfibre fine)', qty: 1, checked: false },
+              { id: 'imp-1796738291650-14', text: 'poncho de pluie léger ou coupe-vent imperméable compact', qty: 1, checked: false },
+              { id: 'item-1796738347338-swz2', text: 'chaussettes', qty: 4, checked: false }
+            ]
+          },
+          { id: 'avion-1796739436785', name: 'vetements la glaude', icon: '🎒', color: '#e2ee3a', items: [] },
+          {
+            id: 'avion-papiers', name: 'Papiers & Santé', icon: '🩺', color: '#d97706',
+            items: [
+              { id: 'a6', text: 'Passeports & copies numériques', qty: 1, checked: false },
+              { id: 'a7', text: 'Billets d’avion & réservations', qty: 1, checked: false },
+              { id: 'item-1796743590186-r8kn', text: 'visa', qty: 1, checked: false }
+            ]
+          },
+          {
+            id: 'avion-technique', name: 'Bagage & Électronique', icon: '🔌', color: '#2563eb',
+            items: [
+              { id: 'a9', text: 'Adaptateur prise universel & chargeurs', qty: 1, checked: false },
+              { id: 'a10', text: 'Batterie externe', qty: 1, checked: false },
+              { id: 'a11', text: 'Appareil photo, cartes mémoire & câbles', qty: 1, checked: false },
+              { id: 'item-1796743528887-vvba', text: 'telephone', qty: 2, checked: false },
+              { id: 'item-1796743543061-846r', text: 'tablette', qty: '', checked: false }
+            ]
+          },
+          {
+            id: 'avion-1796738160792', name: 'maison avant départ', icon: '📄', color: '#0d9488',
+            items: [
+              { id: 'imp-1796738168208-1', text: 'Débrancher télé, imprimante, ordinateur ,frigo', qty: '', checked: false },
+              { id: 'imp-1796738168208-2', text: 'Batterie voiture', qty: '', checked: false },
+              { id: 'imp-1796738168208-3', text: "Couper l'eau", qty: '', checked: false },
+              { id: 'imp-1796738168208-4', text: 'Éteindre cumulus', qty: '', checked: false },
+              { id: 'imp-1796738168208-5', text: 'Cacher clés', qty: '', checked: false },
+              { id: 'imp-1796738168208-6', text: 'Fermer volets', qty: '', checked: false },
+              { id: 'imp-1796738168208-7', text: 'Rentrer coussins sdj', qty: '', checked: false }
+            ]
+          },
+          {
+            id: 'avion-1796743633779', name: 'medicaments', icon: '🩺', color: '#db2777',
+            items: [
+              { id: 'item-1796743654625-cxqn', text: 'traitements dan', qty: '', checked: false },
+              { id: 'item-1796743673512-4tab', text: 'dafalgan', qty: '', checked: false },
+              { id: 'item-1796743707241-7lm2', text: 'spasfon', qty: '', checked: false },
+              { id: 'item-1796743739247-8i37', text: 'immodium', qty: '', checked: false },
+              { id: 'item-1796743760432-6c7c', text: 'gaviscon', qty: '', checked: false },
+              { id: 'item-1796743777700-wxrp', text: 'repulsif moustique', qty: '', checked: false }
+            ]
+          }
+        ]
+      }
     };
 
-    // --- ÉTAT LOCAL ---
     let state = {
-      lists: [], // { id, profile, title, position }
-      items: [], // { id, list_id, label, checked, position }
+      lists: [],
+      items: [],
       activeProfile: null,
       hideChecked: false,
       online: false
     };
 
-    const STORAGE_KEY = 'topdepart_state_v1';
+    const STORAGE_KEY = 'topdepart_state_v2';
 
     function uid() {
       return (crypto.randomUUID)
@@ -787,9 +863,77 @@
       } catch (e) { console.warn('Erreur lecture cache local', e); }
     }
 
-    // --- INITIALISATION & SYNCHRONISATION SUPABASE ---
+    function parsePayloadToFlat(data) {
+      const lists = [];
+      const items = [];
+
+      if (data && data.profiles && typeof data.profiles === 'object') {
+        ['fourgon', 'avion'].forEach(profileKey => {
+          const prof = data.profiles[profileKey];
+          if (!prof || !Array.isArray(prof.lists)) return;
+          prof.lists.forEach((cat, cIdx) => {
+            const listId = cat.id || uid();
+            lists.push({
+              id: listId,
+              profile: profileKey,
+              title: cat.name || cat.title || 'Sans titre',
+              icon: cat.icon || '',
+              color: cat.color || '',
+              position: typeof cat.position === 'number' ? cat.position : cIdx
+            });
+            if (Array.isArray(cat.items)) {
+              cat.items.forEach((it, iIdx) => {
+                items.push({
+                  id: it.id || uid(),
+                  list_id: listId,
+                  label: it.text || it.label || '',
+                  qty: it.qty !== undefined && it.qty !== null ? String(it.qty) : '',
+                  checked: Boolean(it.checked),
+                  position: typeof it.position === 'number' ? it.position : iIdx
+                });
+              });
+            }
+          });
+        });
+        return { lists, items };
+      }
+
+      if (data && Array.isArray(data.lists) && Array.isArray(data.items)) {
+        return {
+          lists: data.lists.map((l, idx) => ({
+            id: l.id || uid(),
+            profile: l.profile || 'fourgon',
+            title: l.title || l.name || 'Sans titre',
+            icon: l.icon || '',
+            color: l.color || '',
+            position: typeof l.position === 'number' ? l.position : idx
+          })),
+          items: data.items.map((i, idx) => ({
+            id: i.id || uid(),
+            list_id: i.list_id,
+            label: i.label || i.text || '',
+            qty: i.qty !== undefined && i.qty !== null ? String(i.qty) : '',
+            checked: Boolean(i.checked),
+            position: typeof i.position === 'number' ? i.position : idx
+          }))
+        };
+      }
+
+      throw new Error('Format JSON non reconnu (ni profiles ni lists/items)');
+    }
+
+    function buildFlatFromProfiles(profilesObj) {
+      return parsePayloadToFlat({ profiles: profilesObj });
+    }
+
     async function initApp() {
       loadLocal();
+      if (state.lists.length === 0) {
+        const seed = buildFlatFromProfiles(INITIAL_PROFILES);
+        state.lists = seed.lists;
+        state.items = seed.items;
+        saveLocal();
+      }
       renderAll();
 
       if (!sb) {
@@ -805,12 +949,12 @@
 
         if (listsErr || itemsErr) throw (listsErr || itemsErr);
 
-        if ((!listsData || listsData.length === 0) && state.lists.length === 0) {
-          await seedInitialData();
-        } else {
-          state.lists = listsData || [];
+        if (listsData && listsData.length > 0) {
+          state.lists = listsData;
           state.items = itemsData || [];
           saveLocal();
+        } else {
+          await syncAllToSupabase();
         }
 
         setSyncStatus(true, 'En direct');
@@ -819,35 +963,21 @@
       } catch (err) {
         console.error('Erreur Supabase:', err);
         setSyncStatus(false, 'Hors ligne (cache)');
-        if (state.lists.length === 0) {
-          buildLocalSeed();
-          renderAll();
-        }
       }
     }
 
-    function buildLocalSeed() {
-      const lists = [];
-      const items = [];
-      ['fourgon', 'avion'].forEach(profile => {
-        DEFAULT_SEED[profile].forEach((cat, idx) => {
-          const listId = uid();
-          lists.push({ id: listId, profile, title: cat.title, position: idx });
-          cat.items.forEach((label, iIdx) => {
-            items.push({ id: uid(), list_id: listId, label, checked: false, position: iIdx });
-          });
-        });
-      });
-      state.lists = lists;
-      state.items = items;
-      saveLocal();
-    }
-
-    async function seedInitialData() {
-      buildLocalSeed();
+    async function syncAllToSupabase() {
       if (!sb) return;
-      await sb.from('capdepart_lists').insert(state.lists);
-      await sb.from('capdepart_items').insert(state.items);
+      await sb.from('capdepart_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      await sb.from('capdepart_lists').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (state.lists.length) {
+        const cleanLists = state.lists.map(({ id, profile, title, position }) => ({ id, profile, title, position }));
+        await sb.from('capdepart_lists').insert(cleanLists);
+      }
+      if (state.items.length) {
+        const cleanItems = state.items.map(({ id, list_id, label, checked, position }) => ({ id, list_id, label, checked, position }));
+        await sb.from('capdepart_items').insert(cleanItems);
+      }
     }
 
     function subscribeRealtime() {
@@ -858,7 +988,7 @@
             if (!state.lists.some(l => l.id === payload.new.id)) state.lists.push(payload.new);
           } else if (payload.eventType === 'UPDATE') {
             const idx = state.lists.findIndex(l => l.id === payload.new.id);
-            if (idx > -1) state.lists[idx] = payload.new;
+            if (idx > -1) state.lists[idx] = { ...state.lists[idx], ...payload.new };
           } else if (payload.eventType === 'DELETE') {
             state.lists = state.lists.filter(l => l.id !== payload.old.id);
           }
@@ -870,7 +1000,7 @@
             if (!state.items.some(i => i.id === payload.new.id)) state.items.push(payload.new);
           } else if (payload.eventType === 'UPDATE') {
             const idx = state.items.findIndex(i => i.id === payload.new.id);
-            if (idx > -1) state.items[idx] = payload.new;
+            if (idx > -1) state.items[idx] = { ...state.items[idx], ...payload.new };
           } else if (payload.eventType === 'DELETE') {
             state.items = state.items.filter(i => i.id !== payload.old.id);
           }
@@ -882,7 +1012,6 @@
         });
     }
 
-    // --- NAVIGATION ---
     function showHome() {
       state.activeProfile = null;
       document.getElementById('homeView').classList.remove('view-hidden');
@@ -898,7 +1027,6 @@
       renderChecklist();
     }
 
-    // --- RENDU ---
     function renderAll() {
       renderHomeStats();
       if (state.activeProfile) renderChecklist();
@@ -916,11 +1044,11 @@
       const van = getStats('fourgon');
       const plane = getStats('avion');
 
-      document.getElementById('vanDesc').textContent = `${van.cats} catégorie${van.cats > 1 ? 's' : ''} · Chargement, bivouac, matériel et vie à bord`;
+      document.getElementById('vanDesc').textContent = `${van.cats} catégories · Chargement, bivouac, matériel et vie à bord`;
       document.getElementById('vanProgressText').textContent = `${van.checked} / ${van.total}`;
       document.getElementById('vanProgressFill').style.width = van.total ? `${Math.round((van.checked / van.total) * 100)}%` : '0%';
 
-      document.getElementById('planeDesc').textContent = `${plane.cats} catégorie${plane.cats > 1 ? 's' : ''} · Valise, documents, santé et électronique`;
+      document.getElementById('planeDesc').textContent = `${plane.cats} catégories · Valise, documents, santé et électronique`;
       document.getElementById('planeProgressText').textContent = `${plane.checked} / ${plane.total}`;
       document.getElementById('planeProgressFill').style.width = plane.total ? `${Math.round((plane.checked / plane.total) * 100)}%` : '0%';
     }
@@ -954,20 +1082,27 @@
           return true;
         });
 
-        const itemsHtml = visibleItems.map(item => `
-          <li class="item-row ${item.checked ? 'checked' : ''}">
-            <label class="item-label">
-              <input type="checkbox" class="item-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItem('${item.id}', this.checked)" />
-              <span class="item-text">${escapeHtml(item.label)}</span>
-            </label>
-            <button class="icon-btn danger" title="Supprimer" onclick="deleteItem('${item.id}')">✕</button>
-          </li>
-        `).join('');
+        const itemsHtml = visibleItems.map(item => {
+          const qtyHtml = item.qty && String(item.qty).trim() !== '' ? `<span class="qty-badge">×${escapeHtml(item.qty)}</span>` : '';
+          return `
+            <li class="item-row ${item.checked ? 'checked' : ''}">
+              <label class="item-label">
+                <input type="checkbox" class="item-checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItem('${item.id}', this.checked)" />
+                <span class="item-text">${escapeHtml(item.label)}</span>
+                ${qtyHtml}
+              </label>
+              <button class="icon-btn danger" title="Supprimer" onclick="deleteItem('${item.id}')">✕</button>
+            </li>
+          `;
+        }).join('');
+
+        const iconPrefix = list.icon ? `<span>${escapeHtml(list.icon)}</span>` : '';
 
         return `
           <div class="cat-card">
             <div class="cat-header">
               <div class="cat-title">
+                ${iconPrefix}
                 <span>${escapeHtml(list.title)}</span>
                 <span class="cat-count">${checkedCount}/${allCatItems.length}</span>
               </div>
@@ -990,7 +1125,6 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    // --- ACTIONS CRUD ---
     async function toggleItem(itemId, isChecked) {
       const item = state.items.find(i => i.id === itemId);
       if (!item) return;
@@ -1012,6 +1146,7 @@
         id: uid(),
         list_id: listId,
         label,
+        qty: '',
         checked: false,
         position: catItems.length
       };
@@ -1019,7 +1154,7 @@
       state.items.push(newItem);
       saveLocal();
       renderAll();
-      if (sb) await sb.from('capdepart_items').insert([newItem]);
+      if (sb) await sb.from('capdepart_items').insert([{ id: newItem.id, list_id: newItem.list_id, label: newItem.label, checked: false, position: newItem.position }]);
     }
 
     async function deleteItem(itemId) {
@@ -1045,13 +1180,14 @@
         id: uid(),
         profile: state.activeProfile,
         title,
+        icon: '📁',
         position: pLists.length
       };
 
       state.lists.push(newList);
       saveLocal();
       renderAll();
-      if (sb) await sb.from('capdepart_lists').insert([newList]);
+      if (sb) await sb.from('capdepart_lists').insert([{ id: newList.id, profile: newList.profile, title: newList.title, position: newList.position }]);
       showToast('Catégorie ajoutée');
     }
 
@@ -1104,7 +1240,6 @@
       document.getElementById(id).classList.add('view-hidden');
     }
 
-    // --- IMPORT GOOGLE KEEP ---
     function openKeepModal() {
       if (state.activeProfile) {
         document.getElementById('keepTargetProfile').value = state.activeProfile;
@@ -1135,6 +1270,7 @@
         id: uid(),
         profile,
         title,
+        icon: '📝',
         position: pLists.length
       };
 
@@ -1142,6 +1278,7 @@
         id: uid(),
         list_id: newList.id,
         label,
+        qty: '',
         checked: false,
         position: idx
       }));
@@ -1153,13 +1290,12 @@
       openProfile(profile);
 
       if (sb) {
-        await sb.from('capdepart_lists').insert([newList]);
-        await sb.from('capdepart_items').insert(newItems);
+        await sb.from('capdepart_lists').insert([{ id: newList.id, profile: newList.profile, title: newList.title, position: newList.position }]);
+        await sb.from('capdepart_items').insert(newItems.map(({ id, list_id, label, checked, position }) => ({ id, list_id, label, checked, position })));
       }
       showToast(`${newItems.length} éléments importés depuis Keep`);
     }
 
-    // --- EXPORT & IMPORT JSON ---
     function exportJSON() {
       const payload = {
         app: 'Top Départ',
@@ -1188,24 +1324,16 @@
       reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data.lists) || !Array.isArray(data.items)) {
-            throw new Error('Format JSON non reconnu');
-          }
-          if (!confirm(`Remplacer les listes actuelles par les ${data.lists.length} catégories et ${data.items.length} éléments du fichier JSON ?`)) {
+          const parsed = parsePayloadToFlat(data);
+          if (!confirm(`Remplacer les listes actuelles par les ${parsed.lists.length} catégories et ${parsed.items.length} éléments du fichier JSON ?`)) {
             return;
           }
 
-          state.lists = data.lists;
-          state.items = data.items;
+          state.lists = parsed.lists;
+          state.items = parsed.items;
           saveLocal();
           renderAll();
-
-          if (sb) {
-            await sb.from('capdepart_items').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-            await sb.from('capdepart_lists').delete().neq('id', '00000000-0000-0000-0000-000000000000');
-            if (state.lists.length) await sb.from('capdepart_lists').insert(state.lists);
-            if (state.items.length) await sb.from('capdepart_items').insert(state.items);
-          }
+          await syncAllToSupabase();
           showToast('Import JSON terminé et synchronisé');
         } catch (err) {
           alert('Impossible de lire ce fichier JSON : ' + err.message);
@@ -1216,7 +1344,6 @@
       reader.readAsText(file);
     }
 
-    // --- SERVICE WORKER ---
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
