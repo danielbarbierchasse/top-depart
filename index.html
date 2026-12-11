@@ -18,7 +18,26 @@
       --accent-hover: #c93232;
       --accent-soft: rgba(224, 62, 62, 0.14);
     }
+:root[data-theme="light"] {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eaedf1;
+      --border: #d5d9e0;
+      --text: #16181d;
+      --muted: #5c6370;
+      --accent: #e03e3e;
+      --accent-hover: #c93232;
+      --accent-soft: rgba(224, 62, 62, 0.12);
+    }
 
+    :root[data-theme="light"] header {
+      background: rgba(244, 245, 247, 0.92);
+    }
+
+    :root[data-theme="light"] button:hover:not(:disabled) {
+      border-color: #b8bec8;
+      background: #dfe3e9;
+    }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -882,6 +901,7 @@
 
       <div class="header-actions">
         <button id="openImportBtn">Importer Keep</button>
+        <button id="themeToggleBtn" type="button" title="Changer de thème" aria-label="Changer de thème">☀️ Clair</button>
         <button id="exportJsonBtn" title="Exporter une sauvegarde JSON">Export JSON</button>
         <button id="importJsonTriggerBtn" title="Importer une sauvegarde JSON">Import JSON</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
@@ -2170,6 +2190,32 @@
     }
 
     pullCloudState();
+    (function initThemeToggle() {
+    const STORAGE_KEY = 'topdepart_theme';
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggleBtn');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        root.setAttribute('data-theme', 'light');
+        if (btn) btn.textContent = '🌙 Sombre';
+      } else {
+        root.removeAttribute('data-theme');
+        if (btn) btn.textContent = '☀️ Clair';
+      }
+    }
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
+    applyTheme(savedTheme);
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem(STORAGE_KEY, nextTheme);
+        applyTheme(nextTheme);
+      });
+    }
+  })();
   </script>
 </body>
 </html>
