@@ -1,6 +1,6 @@
 {
-  "name": "CapDépart",
-  "short_name": "CapDépart",
+  "name": "TOP Depart",
+  "short_name": "TOP Départ",
   "description": "Listes de départ partagées Fourgon & Avion",
   "start_url": "./index.html",
   "scope": "./",
