@@ -767,53 +767,75 @@
       border-top: 1px solid var(--border);
     }
 
-   @media (max-width: 640px) {
-      .home-grid {
-        grid-template-columns: 1fr;
-      }
-      .grid-2 {
-        grid-template-columns: repeat(3, minmax(0, 1fr)); !important;
-        gap: 8px;
-      }
-      .search-input {
-        width: 100%;
-      }
-      .item-row {
-        flex-wrap: wrap;
-        row-gap: 8px;
-        column-gap: 4px;
-      }
-      .item-text,
-      .edit-text-input {
-        flex: 1 1 calc(100% - 30px);
-        word-break: normal;
-        overflow-wrap: anywhere;
-      }
-      .qty-box {
-        margin-left: auto;
-      }
-      .qty-input {
-        width: 38px !important;
-      }
-      .move-btn,
-      .edit-item-btn,
-      .del-item-btn {
-        padding: 4px 5px;
-      }
-   @media (max-width: 640px) {
-      .grid-2 > * {
-        padding: 10px 6px;
-        border-radius: 12px;
-        min-width: 0;
-      }
-      .grid-2 h2,
-      .grid-2 h3 {
-        font-size: 0.8rem;
-        line-height: 1.2;
-        word-break: break-word;
-      }
-    }
+ @media (max-width: 640px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .grid-2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .grid-2 > * {
+    padding: 8px 4px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .grid-2 h2,
+  .grid-2 h3 {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .item-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 4px;
+  }
+
+  .item-text,
+  .edit-text-input {
+    flex: 1 1 calc(100% - 30px);
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .qty-box {
+    margin-left: auto;
+  }
+
+  .qty-input {
+    width: 38px !important;
+  }
+
+  .move-btn,
+  .edit-item-btn,
+  .del-item-btn {
+    padding: 4px 5px;
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .grid-2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .grid-2 > * {
+    padding: 8px 4px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+}
     @media print {
       body {
         background: #fff !important;
