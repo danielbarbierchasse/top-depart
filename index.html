@@ -1476,20 +1476,13 @@
       const navLeft = document.createElement('div');
       navLeft.className = 'nav-left';
 
-      const backBtn = document.createElement('button');
-      backBtn.type = 'button';
-      backBtn.textContent = '← Modes';
-      backBtn.addEventListener('click', () => {
-        state.view = 'home';
-        saveState();
-        render();
-      });
+    
 
       const heading = document.createElement('span');
       heading.className = 'current-mode-badge';
       heading.textContent = `${modeIcon} ${profile.label}`;
 
-      navLeft.append(backBtn, heading);
+     navLeft.append(heading);
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
