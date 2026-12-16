@@ -909,7 +909,31 @@
     min-width: 0;
   }
 }
-    @media print {
+ @media (max-width: 640px) and (orientation: portrait) {
+  .grid-2,
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+  }
+
+  .grid-2 .cat-tile,
+  .category-grid .cat-tile {
+    aspect-ratio: auto;
+    min-height: 92px;
+    padding: 7px 4px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .grid-2 .cat-name,
+  .category-grid .cat-name {
+    font-size: 0.62rem !important;
+    line-height: 1.15 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+  }
+}    @media print {
       body {
         background: #fff !important;
         color: #111 !important;
