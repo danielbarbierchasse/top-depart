@@ -1,4 +1,5 @@
-const CACHE_NAME = 'topdepart-v4';
+const CACHE_NAME = 'topdepart-v5
+  ';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
