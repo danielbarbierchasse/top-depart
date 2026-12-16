@@ -772,7 +772,8 @@
         grid-template-columns: 1fr;
       }
       .grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
       }
       .search-input {
         width: 100%;
@@ -798,6 +799,18 @@
       .edit-item-btn,
       .del-item-btn {
         padding: 4px 5px;
+      }
+   @media (max-width: 640px) {
+      .grid-2 > * {
+        padding: 10px 6px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+      .grid-2 h2,
+      .grid-2 h3 {
+        font-size: 0.8rem;
+        line-height: 1.2;
+        word-break: break-word;
       }
     }
 
