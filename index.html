@@ -1037,6 +1037,7 @@
         <button id="themeToggleBtn" type="button" title="Changer de thème" aria-label="Changer de thème">☀️ Clair</button>
         <button id="exportJsonBtn" title="Exporter une sauvegarde JSON">Export JSON</button>
         <button id="importJsonTriggerBtn" title="Importer une sauvegarde JSON">Import JSON</button>
+        <button id="homeBtn" type="button" title="Retour à l'accueil">Accueil</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
       </div>
     </div>
@@ -2349,6 +2350,18 @@
       });
     }
   })();
+})();
+
+    const homeBtn = document.getElementById('homeBtn');
+    if (homeBtn && typeof state !== 'undefined' && typeof render === 'function') {
+      homeBtn.addEventListener('click', () => {
+        state.view = 'home';
+        state.activeListId = null;
+        if (typeof saveState === 'function') saveState();
+        render();
+      });
+    }
+  </script>
   </script>
 </body>
 </html>
