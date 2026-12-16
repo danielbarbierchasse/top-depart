@@ -279,22 +279,28 @@
     }
 
     /* Écran 2 : tuiles carrées colorées */
-    .category-grid {
+.category-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 8px; /* Écart entre les tuiles */
 }
 
 @media (max-width: 640px), (orientation: portrait) {
   .category-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
+    gap: 6px; /* Écart entre les tuiles en portrait/mobile : augmente (ex. 10px) ou réduis (ex. 4px) */
   }
 
   .category-grid .cat-tile {
-    padding: 8px 6px;
-    border-radius: 12px;
+    padding: 8px 6px; /* Espace intérieur (haut/bas gauche/droite) : augmente pour aérer ou réduis pour gagner de la place */
+    border-radius: 12px; /* Arrondi des coins */
     min-width: 0;
+  }
+
+  .category-grid .cat-tile h2,
+  .category-grid .cat-tile h3 {
+    font-size: 0.78rem; /* Taille du titre dans la tuile : augmente (ex. 0.85rem) ou réduis (ex. 0.7rem) */
+    line-height: 1.2;
   }
 }
 
