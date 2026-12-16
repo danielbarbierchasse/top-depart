@@ -1022,6 +1022,28 @@
         color: #111;
       }
     }
+    .header-actions #homeBtn {
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.header-actions #homeBtn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="light"] .header-actions #homeBtn {
+  border-color: rgba(15, 23, 42, 0.28);
+  background: rgba(15, 23, 42, 0.08);
+  <button id="homeBtn" type="button" title="Retour à l'accueil">🏠 Accueil</button>
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .header-actions #homeBtn:hover {
+  background: rgba(15, 23, 42, 0.15);
+}
   </style>
 </head>
 <body>
