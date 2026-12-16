@@ -279,7 +279,6 @@
     }
 
     /* Écran 2 : tuiles carrées colorées */
-
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -295,9 +294,10 @@
   .category-grid .cat-tile {
     aspect-ratio: auto;
     min-height: 92px;
-    padding: 7px 4px;
+    padding: 7px 3px;
     border-radius: 12px;
     min-width: 0;
+    overflow: hidden;
   }
 
   .category-grid .cat-tile,
@@ -310,11 +310,10 @@
   .category-grid .cat-tile h2,
   .category-grid .cat-tile h3,
   .category-grid .cat-tile .cat-title {
-    font-size: 0.62rem !important;
+    font-size: 0.54rem !important;
     line-height: 1.15 !important;
   }
 }
-
     .cat-tile {
       position: relative;
       aspect-ratio: 1 / 1;
