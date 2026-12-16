@@ -280,10 +280,23 @@
 
     /* Écran 2 : tuiles carrées colorées */
     .category-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 16px;
-    }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px), (orientation: portrait) {
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+  }
+
+  .category-grid .cat-tile {
+    padding: 8px 6px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+}
 
     .cat-tile {
       position: relative;
