@@ -1587,11 +1587,13 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
         clearTimeout(pressTimer);
         pressTimer = null;
         cleanup();
-        if (!isDragging) {
-    if (dx > 12 || dy > 12) {
-      clearTimeout(pressTimer);
-      pressTimer = null;
-      cleanup();
+   if (!isDragging) {
+      if (dx > 12 || dy > 12) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+        cleanup();
+      }
+      return;
     }
     return;
   }
