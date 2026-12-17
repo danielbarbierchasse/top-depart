@@ -2154,7 +2154,25 @@ attachLongPressReorder({
 
         row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
         card.appendChild(row);
-      });
+        row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
+card.appendChild(row);
+
+attachLongPressReorder({
+  el: row,
+  container: card,
+  itemSelector: '.item-row',
+  onReorder: (fromIdx, toIdx) => {
+    const currentList = getCurrentList();
+    if (!currentList || !Array.isArray(currentList.items)) return;
+    if (fromIdx < 0 || fromIdx >= currentList.items.length) return;
+    if (toIdx < 0 || toIdx >= currentList.items.length) return;
+
+    const [moved] = currentList.items.splice(fromIdx, 1);
+    currentList.items.splice(toIdx, 0, moved);
+    saveState();
+    render();
+  }
+});      });
 
       root.appendChild(card);
       updatePrintHeader();
