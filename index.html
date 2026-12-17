@@ -1519,8 +1519,11 @@
       root.appendChild(grid);
     }
 function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
+  el.draggable = false;
+
   let pressTimer = null;
   let isDragging = false;
+  let activePointerId = null;
   let startX = 0;
   let startY = 0;
   let fromIndex = -1;
@@ -1537,43 +1540,72 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
     clearTimeout(pressTimer);
     pressTimer = null;
     if (isDragging) {
-      suppressClickUntil = Date.now() + 250;
+      suppressClickUntil = Date.now() + 300;
     }
+    if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
+      try { el.releasePointerCapture(activePointerId); } catch (_) {}
+    }
+    activePointerId = null;
     isDragging = false;
     el.classList.remove('is-dragging', 'drag-ready');
     clearTargets();
-    window.removeEventListener('pointermove', handleMove);
-    window.removeEventListener('pointerup', handleUp);
-    window.removeEventListener('pointercancel', handleUp);
+    el.removeEventListener('pointermove', handleMove);
+    el.removeEventListener('pointerup', handleUp);
+    el.removeEventListener('pointercancel', handleUp);
+  };
+
+  const findTargetIndex = (clientX, clientY) => {
+    const siblings = getSiblings();
+    const hit = document.elementFromPoint(clientX, clientY);
+    const closest = hit ? hit.closest(itemSelector) : null;
+    if (closest && container.contains(closest)) {
+      return siblings.indexOf(closest);
+    }
+    // Secours : trouver la tuile la plus proche verticalement si on est entre deux lignes
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    siblings.forEach((sib, idx) => {
+      const r = sib.getBoundingClientRect();
+      const centerY = r.top + r.height / 2;
+      const dist = Math.abs(clientY - centerY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
   };
 
   const handleMove = (e) => {
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
     const dx = Math.abs(e.clientX - startX);
     const dy = Math.abs(e.clientY - startY);
 
     if (!isDragging) {
-      if (dx > 10 || dy > 10) {
+      if (dx > 12 || dy > 12) {
         clearTimeout(pressTimer);
         pressTimer = null;
+        cleanup();
       }
       return;
     }
 
     e.preventDefault();
-    const hit = document.elementFromPoint(e.clientX, e.clientY);
-    const targetTile = hit ? hit.closest(itemSelector) : null;
+    const idx = findTargetIndex(e.clientX, e.clientY);
     const siblings = getSiblings();
-
     clearTargets();
-    if (targetTile && container.contains(targetTile)) {
-      currentTargetIndex = siblings.indexOf(targetTile);
-      if (currentTargetIndex !== -1 && currentTargetIndex !== fromIndex) {
-        targetTile.classList.add('drag-over-target');
+
+    if (idx !== -1) {
+      currentTargetIndex = idx;
+      if (idx !== fromIndex && siblings[idx]) {
+        siblings[idx].classList.add('drag-over-target');
       }
     }
   };
 
-  const handleUp = () => {
+  const handleUp = (e) => {
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
     const finalFrom = fromIndex;
     const finalTo = currentTargetIndex;
     const wasDragging = isDragging;
@@ -1583,6 +1615,40 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
       onReorder(finalFrom, finalTo);
     }
   };
+
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('button, input, a, label')) return;
+
+    activePointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    fromIndex = getSiblings().indexOf(el);
+    currentTargetIndex = fromIndex;
+
+    el.addEventListener('pointermove', handleMove, { passive: false });
+    el.addEventListener('pointerup', handleUp);
+    el.addEventListener('pointercancel', handleUp);
+
+    pressTimer = setTimeout(() => {
+      isDragging = true;
+      el.classList.add('drag-ready', 'is-dragging');
+      if (el.setPointerCapture) {
+        try { el.setPointerCapture(activePointerId); } catch (_) {}
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (_) {}
+      }
+    }, 350);
+  });
+
+  el.addEventListener('click', (e) => {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+}
 
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
