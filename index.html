@@ -1549,7 +1549,7 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
     }
     if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
       try { el.releasePointerCapture(activePointerId); } catch (_) {}
-      el.style.touchAction = '';'
+      el.style.touchAction = '';
     }
     activePointerId = null;
     isDragging = false;
