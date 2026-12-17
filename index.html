@@ -1057,6 +1057,24 @@
     padding: 8px 10px !important;
   }
 }
+.drag-ready {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.is-dragging {
+  opacity: 0.85;
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  z-index: 30;
+  position: relative;
+}
+
+.drag-over-target {
+  outline: 2px dashed currentColor;
+  outline-offset: -2px;
+}
   </style>
 </head>
 <body>
@@ -1500,7 +1518,7 @@
 
       root.appendChild(grid);
     }
-
+function attachLongPressReorder({ el, container, itemSelector, onReorder }) { ... }
     function renderCategories(root) {
       const profile = getCurrentProfile();
       const modeIcon = state.activeProfile === 'fourgon' ? '🚐' : '✈️';
@@ -1551,7 +1569,17 @@
           tile.classList.remove('dragging');
           document.querySelectorAll('.cat-tile.drag-over').forEach(el => el.classList.remove('drag-over'));
         });
-
+attachLongPressReorder({
+  el: tile,
+  container: grid,
+  itemSelector: '.cat-tile',
+  onReorder: (fromIdx, toIdx) => {
+    const [moved] = profile.lists.splice(fromIdx, 1);
+    profile.lists.splice(toIdx, 0, moved);
+    saveState();
+    render();
+  }
+});
         tile.addEventListener('dragover', e => {
           e.preventDefault();
           if (draggedListId && draggedListId !== list.id) {
