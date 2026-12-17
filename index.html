@@ -1587,28 +1587,33 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
     const dx = Math.abs(e.clientX - startX);
     const dy = Math.abs(e.clientY - startY);
 
-    if (!isDragging) {
-      if (dx > 12 || dy > 12) {
-        clearTimeout(pressTimer);
-        pressTimer = null;
-        cleanup();
-}
-   return;
-      }
-   if (isDragging && e.cancelable) {
-      e.preventDefault();
-    }
-    const idx = findTargetIndex(e.clientX, e.clientY);
-    const siblings = getSiblings();
-    clearTargets();
 
-    if (idx !== -1) {
-      currentTargetIndex = idx;
-      if (idx !== fromIndex && siblings[idx]) {
-        siblings[idx].classList.add('drag-over-target');
+
       }
+    if (!isDragging) {
+    if (dx > 12 || dy > 12) {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+      cleanup();
     }
-  };
+    return;
+  }
+
+  if (e.cancelable) {
+    e.preventDefault();
+  }
+  const idx = findTargetIndex(e.clientX, e.clientY);
+  const siblings = getSiblings();
+  clearTargets();
+
+  if (idx !== -1) {
+    currentTargetIndex = idx;
+    if (idx !== fromIndex && siblings[idx]) {
+      siblings[idx].classList.add('drag-over-target');
+    }
+  }
+};
+   
 
   const handleUp = (e) => {
     if (activePointerId !== null && e.pointerId !== activePointerId) return;
