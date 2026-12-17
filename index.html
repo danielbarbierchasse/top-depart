@@ -1070,7 +1070,12 @@
   z-index: 30;
   position: relative;
 }
-
+.is-dragging,
+.is-dragging * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .drag-over-target {
   outline: 2px dashed currentColor;
   outline-offset: -2px;
