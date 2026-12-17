@@ -1642,13 +1642,7 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
     }, 350);
   });
 
-  el.addEventListener('click', (e) => {
-    if (Date.now() < suppressClickUntil) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-}
+ 
 
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
