@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Depart
-  </title>
+  <title>Top Depart</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f1012" />
   <style>
@@ -19,7 +18,8 @@
       --accent-hover: #c93232;
       --accent-soft: rgba(224, 62, 62, 0.14);
     }
-:root[data-theme="light"] {
+
+    :root[data-theme="light"] {
       --bg: #f4f5f7;
       --surface: #ffffff;
       --surface-2: #eaedf1;
@@ -39,6 +39,7 @@
       border-color: #b8bec8;
       background: #dfe3e9;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -279,41 +280,42 @@
     }
 
     /* Écran 2 : tuiles carrées colorées */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
 
-@media (max-width: 640px), (orientation: portrait) {
-  .category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
-  }
+    @media (max-width: 640px), (orientation: portrait) {
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+      }
 
-  .category-grid .cat-tile {
-    aspect-ratio: auto;
-    min-height: 92px;
-    padding: 7px 3px;
-    border-radius: 12px;
-    min-width: 0;
-    overflow: hidden;
-  }
+      .category-grid .cat-tile {
+        aspect-ratio: auto;
+        min-height: 92px;
+        padding: 7px 3px;
+        border-radius: 12px;
+        min-width: 0;
+        overflow: hidden;
+      }
 
-  .category-grid .cat-tile,
-  .category-grid .cat-tile * {
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    hyphens: none !important;
-  }
+      .category-grid .cat-tile,
+      .category-grid .cat-tile * {
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+      }
 
-  .category-grid .cat-tile h2,
-  .category-grid .cat-tile h3,
-  .category-grid .cat-tile .cat-title {
-    font-size: 0.62rem !important;
-    line-height: 1.15 !important;
-  }
-}
+      .category-grid .cat-tile h2,
+      .category-grid .cat-tile h3,
+      .category-grid .cat-tile .cat-title {
+        font-size: 0.62rem !important;
+        line-height: 1.15 !important;
+      }
+    }
+
     .cat-tile {
       position: relative;
       aspect-ratio: 1 / 1;
@@ -334,17 +336,6 @@
       transform: translateY(-3px);
       border-color: var(--tile-color, #e03e3e);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .cat-tile.dragging {
-      opacity: 0.45;
-      transform: scale(0.98);
-    }
-
-    .cat-tile.drag-over {
-      border-style: dashed;
-      border-width: 2px;
-      border-color: #fff;
     }
 
     .cat-top {
@@ -689,11 +680,11 @@
       resize: vertical;
     }
 
-   .grid-2 {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-    }    
+    }
 
     .swatches {
       display: flex;
@@ -796,7 +787,7 @@
       border-top: 1px solid var(--border);
     }
 
-@media (max-width: 640px) {
+    @media (max-width: 640px) {
       .home-grid {
         grid-template-columns: 1fr;
       }
@@ -864,76 +855,48 @@
         min-width: 0;
       }
     }
-  .search-input {
-    width: 100%;
-  }
 
-  .item-row {
-    flex-wrap: wrap;
-    row-gap: 8px;
-    column-gap: 4px;
-  }
+    @media (max-width: 900px) and (orientation: portrait) {
+      .grid-2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+        min-width: 0;
+      }
 
-  .item-text,
-  .edit-text-input {
-    flex: 1 1 calc(100% - 30px);
-    word-break: normal;
-    overflow-wrap: anywhere;
-  }
+      .grid-2 > * {
+        padding: 8px 4px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+    }
 
-  .qty-box {
-    margin-left: auto;
-  }
+    @media (max-width: 640px) and (orientation: portrait) {
+      .grid-2,
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+      }
 
-  .qty-input {
-    width: 38px !important;
-  }
+      .grid-2 .cat-tile,
+      .category-grid .cat-tile {
+        aspect-ratio: auto;
+        min-height: 92px;
+        padding: 7px 4px;
+        border-radius: 12px;
+        min-width: 0;
+      }
 
-  .move-btn,
-  .edit-item-btn,
-  .del-item-btn {
-    padding: 4px 5px;
-  }
-}
+      .grid-2 .cat-name,
+      .category-grid .cat-name {
+        font-size: 0.72rem !important;
+        line-height: 1.15 !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+      }
+    }
 
-@media (max-width: 900px) and (orientation: portrait) {
-  .grid-2 {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .grid-2 > * {
-    padding: 8px 4px;
-    border-radius: 12px;
-    min-width: 0;
-  }
-}
- @media (max-width: 640px) and (orientation: portrait) {
-  .grid-2,
-  .category-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px;
-  }
-
-  .grid-2 .cat-tile,
-  .category-grid .cat-tile {
-    aspect-ratio: auto;
-    min-height: 92px;
-    padding: 7px 4px;
-    border-radius: 12px;
-    min-width: 0;
-  }
-
-  .grid-2 .cat-name,
-  .category-grid .cat-name {
-    font-size: 0.72rem !important;
-    line-height: 1.15 !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    hyphens: none !important;
-  }
-}    @media print {
+    @media print {
       body {
         background: #fff !important;
         color: #111 !important;
@@ -1022,64 +985,69 @@
         color: #111;
       }
     }
+
     .header-actions #homeBtn {
-  font-weight: 700;
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
+      font-weight: 700;
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
 
-.header-actions #homeBtn:hover {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.55);
-}
+    .header-actions #homeBtn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
 
-[data-theme="light"] .header-actions #homeBtn {
-  border-color: rgba(15, 23, 42, 0.28);
-  background: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
-}
+    [data-theme="light"] .header-actions #homeBtn {
+      border-color: rgba(15, 23, 42, 0.28);
+      background: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
 
-[data-theme="light"] .header-actions #homeBtn:hover {
-  background: rgba(15, 23, 42, 0.15);
-}
-@media (min-width: 700px) and (orientation: landscape) {
-  .category-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
+    [data-theme="light"] .header-actions #homeBtn:hover {
+      background: rgba(15, 23, 42, 0.15);
+    }
 
-  .cat-tile {
-    min-height: 48px !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    padding: 8px 10px !important;
-  }
-}
-.drag-ready {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
+    @media (min-width: 700px) and (orientation: landscape) {
+      .category-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
 
-.is-dragging {
-  opacity: 0.85;
-  transform: scale(1.02);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-  z-index: 30;
-  position: relative;
-}
-.is-dragging,
-.is-dragging * {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.drag-over-target {
-  outline: 2px dashed currentColor;
-  outline-offset: -2px;
-}
+      .cat-tile {
+        min-height: 48px !important;
+        height: auto !important;
+        aspect-ratio: auto !important;
+        padding: 8px 10px !important;
+      }
+    }
+
+    .cat-tile,
+    .item-row {
+      touch-action: pan-y;
+    }
+
+    .drag-ready,
+    .is-dragging,
+    .is-dragging * {
+      touch-action: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .is-dragging {
+      opacity: 0.85;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      z-index: 30;
+      position: relative;
+    }
+
+    .drag-over-target {
+      outline: 2px dashed currentColor;
+      outline-offset: -2px;
+    }
   </style>
 </head>
 <body>
@@ -1095,7 +1063,7 @@
         <button id="themeToggleBtn" type="button" title="Changer de thème" aria-label="Changer de thème">☀️ Clair</button>
         <button id="exportJsonBtn" title="Exporter une sauvegarde JSON">Export JSON</button>
         <button id="importJsonTriggerBtn" title="Importer une sauvegarde JSON">Import JSON</button>
-    <button id="homeBtn" type="button" title="Retour à l'accueil">🏠 Accueil</button>
+        <button id="homeBtn" type="button" title="Retour à l'accueil">🏠 Accueil</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
       </div>
     </div>
@@ -1329,7 +1297,6 @@
     let onlyRemaining = false;
     let searchQuery = '';
     let editingItemId = null;
-    let draggedListId = null;
     let editingListId = null;
     let selectedListIcon = '📌';
     let selectedListColor = '#e03e3e';
@@ -1431,19 +1398,6 @@
       render();
     }
 
-    function reorderLists(sourceId, targetId) {
-      if (!sourceId || !targetId || sourceId === targetId) return;
-      const profile = getCurrentProfile();
-      const lists = profile.lists;
-      const fromIdx = lists.findIndex(l => l.id === sourceId);
-      const toIdx = lists.findIndex(l => l.id === targetId);
-      if (fromIdx === -1 || toIdx === -1) return;
-      const [moved] = lists.splice(fromIdx, 1);
-      lists.splice(toIdx, 0, moved);
-      saveState();
-      render();
-    }
-
     function updatePrintHeader() {
       const profile = getCurrentProfile();
       const currentList = getCurrentList();
@@ -1523,146 +1477,157 @@
 
       root.appendChild(grid);
     }
-function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
-  el.draggable = false;
 
-  let pressTimer = null;
-  let isDragging = false;
-  let activePointerId = null;
-  let startX = 0;
-  let startY = 0;
-  let fromIndex = -1;
-  let currentTargetIndex = -1;
-  let suppressClickUntil = 0;
+    function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
+      el.draggable = false;
 
-  const getSiblings = () => Array.from(container.querySelectorAll(itemSelector));
+      let pressTimer = null;
+      let isDragging = false;
+      let activePointerId = null;
+      let startX = 0;
+      let startY = 0;
+      let fromIndex = -1;
+      let currentTargetIndex = -1;
+      let suppressClickUntil = 0;
+      let prevBodyOverflow = '';
+      let prevHtmlTouchAction = '';
 
-  const clearTargets = () => {
-    getSiblings().forEach(node => node.classList.remove('drag-over-target'));
-  };
+      const getSiblings = () => Array.from(container.querySelectorAll(itemSelector));
 
-  const cleanup = () => {
-    clearTimeout(pressTimer);
-    pressTimer = null;
-    if (isDragging) {
-      suppressClickUntil = Date.now() + 300;
-    }
-    if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
-      try { el.releasePointerCapture(activePointerId); } catch (_) {}
-      el.style.touchAction = '';
-    }
-    activePointerId = null;
-    isDragging = false;
-    el.classList.remove('is-dragging', 'drag-ready');
-    clearTargets();
-    el.removeEventListener('pointermove', handleMove);
-    el.removeEventListener('pointerup', handleUp);
-    el.removeEventListener('pointercancel', handleUp);
-  };
+      const clearTargets = () => {
+        getSiblings().forEach(node => node.classList.remove('drag-over-target'));
+      };
 
-  const findTargetIndex = (clientX, clientY) => {
-    const siblings = getSiblings();
-    const hit = document.elementFromPoint(clientX, clientY);
-    const closest = hit ? hit.closest(itemSelector) : null;
-    if (closest && container.contains(closest)) {
-      return siblings.indexOf(closest);
-    }
-    // Secours : trouver la tuile la plus proche verticalement si on est entre deux lignes
-    let bestIdx = -1;
-    let bestDist = Infinity;
-    siblings.forEach((sib, idx) => {
-      const r = sib.getBoundingClientRect();
-      const centerY = r.top + r.height / 2;
-      const dist = Math.abs(clientY - centerY);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestIdx = idx;
-      }
-    });
-    return bestIdx;
-  };
+      const lockPageScroll = () => {
+        prevBodyOverflow = document.body.style.overflow;
+        prevHtmlTouchAction = document.documentElement.style.touchAction;
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.touchAction = 'none';
+        el.style.touchAction = 'none';
+      };
 
- const handleMove = (e) => {
-    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      const unlockPageScroll = () => {
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.touchAction = prevHtmlTouchAction;
+        el.style.touchAction = '';
+      };
 
-    const dx = Math.abs(e.clientX - startX);
-    const dy = Math.abs(e.clientY - startY);
-
-    if (!isDragging) {
-      if (dx > 12 || dy > 12) {
+      const cleanup = () => {
         clearTimeout(pressTimer);
         pressTimer = null;
+        if (isDragging) {
+          suppressClickUntil = Date.now() + 300;
+        }
+        if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
+          try { el.releasePointerCapture(activePointerId); } catch (_) {}
+        }
+        unlockPageScroll();
+        activePointerId = null;
+        isDragging = false;
+        el.classList.remove('is-dragging', 'drag-ready');
+        clearTargets();
+        el.removeEventListener('pointermove', handleMove);
+        el.removeEventListener('pointerup', handleUp);
+        el.removeEventListener('pointercancel', handleUp);
+      };
+
+      const findTargetIndex = (clientX, clientY) => {
+        const siblings = getSiblings();
+        const hit = document.elementFromPoint(clientX, clientY);
+        const closest = hit ? hit.closest(itemSelector) : null;
+        if (closest && container.contains(closest)) {
+          return siblings.indexOf(closest);
+        }
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        siblings.forEach((sib, idx) => {
+          const r = sib.getBoundingClientRect();
+          const centerY = r.top + r.height / 2;
+          const dist = Math.abs(clientY - centerY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+        return bestIdx;
+      };
+
+      const handleMove = (e) => {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+
+        if (!isDragging) {
+          if (dx > 12 || dy > 12) {
+            cleanup();
+          }
+          return;
+        }
+
+        if (e.cancelable) {
+          e.preventDefault();
+        }
+
+        const idx = findTargetIndex(e.clientX, e.clientY);
+        const siblings = getSiblings();
+        clearTargets();
+
+        if (idx !== -1) {
+          currentTargetIndex = idx;
+          if (idx !== fromIndex && siblings[idx]) {
+            siblings[idx].classList.add('drag-over-target');
+          }
+        }
+      };
+
+      const handleUp = (e) => {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        const finalFrom = fromIndex;
+        const finalTo = currentTargetIndex;
+        const wasDragging = isDragging;
         cleanup();
-      }
-      return;
+
+        if (wasDragging && finalFrom !== -1 && finalTo !== -1 && finalFrom !== finalTo) {
+          onReorder(finalFrom, finalTo);
+        }
+      };
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button, input, a, label')) return;
+
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        fromIndex = getSiblings().indexOf(el);
+        currentTargetIndex = fromIndex;
+
+        el.addEventListener('pointermove', handleMove, { passive: false });
+        el.addEventListener('pointerup', handleUp);
+        el.addEventListener('pointercancel', handleUp);
+
+        pressTimer = setTimeout(() => {
+          isDragging = true;
+          lockPageScroll();
+          el.classList.add('drag-ready', 'is-dragging');
+          if (el.setPointerCapture) {
+            try { el.setPointerCapture(activePointerId); } catch (_) {}
+          }
+          if (navigator.vibrate) {
+            try { navigator.vibrate(25); } catch (_) {}
+          }
+        }, 350);
+      });
+
+      el.addEventListener('click', (e) => {
+        if (Date.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
     }
 
-  if (e.cancelable) {
-    e.preventDefault();
-  }
-  const idx = findTargetIndex(e.clientX, e.clientY);
-  const siblings = getSiblings();
-  clearTargets();
-
-  if (idx !== -1) {
-    currentTargetIndex = idx;
-    if (idx !== fromIndex && siblings[idx]) {
-      siblings[idx].classList.add('drag-over-target');
-    }
-  }
-};
-   
-
-  const handleUp = (e) => {
-    if (activePointerId !== null && e.pointerId !== activePointerId) return;
-    const finalFrom = fromIndex;
-    const finalTo = currentTargetIndex;
-    const wasDragging = isDragging;
-    cleanup();
-
-    if (wasDragging && finalFrom !== -1 && finalTo !== -1 && finalFrom !== finalTo) {
-      onReorder(finalFrom, finalTo);
-    }
-  };
-
-  el.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (e.target.closest('button, input, a, label')) return;
-
-    activePointerId = e.pointerId;
-    startX = e.clientX;
-    startY = e.clientY;
-    fromIndex = getSiblings().indexOf(el);
-    currentTargetIndex = fromIndex;
-
-    el.addEventListener('pointermove', handleMove, { passive: false });
-    el.addEventListener('pointerup', handleUp);
-    el.addEventListener('pointercancel', handleUp);
-
-    pressTimer = setTimeout(() => {
-      isDragging = true;
-      el.style.touchAction = 'none';
-      el.classList.add('drag-ready', 'is-dragging');
-      if (el.setPointerCapture) {
-        try { el.setPointerCapture(activePointerId); } catch (_) {}
-      }
-      if (navigator.vibrate) {
-        try { navigator.vibrate(25); } catch (_) {}
-      }
-    }, 350);
-  });
-
- 
-
-  
-
-  el.addEventListener('click', (e) => {
-    if (Date.now() < suppressClickUntil) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-}
     function renderCategories(root) {
       const profile = getCurrentProfile();
       const modeIcon = state.activeProfile === 'fourgon' ? '🚐' : '✈️';
@@ -1673,13 +1638,11 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
       const navLeft = document.createElement('div');
       navLeft.className = 'nav-left';
 
-    
-
       const heading = document.createElement('span');
       heading.className = 'current-mode-badge';
       heading.textContent = `${modeIcon} ${profile.label}`;
 
-     navLeft.append(heading);
+      navLeft.append(heading);
 
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
@@ -1697,49 +1660,17 @@ function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
         const tile = document.createElement('div');
         tile.className = 'cat-tile';
         tile.style.setProperty('--tile-color', list.color || '#e03e3e');
-        tile.draggable = true;
 
-        tile.addEventListener('dragstart', e => {
-          draggedListId = list.id;
-          tile.classList.add('dragging');
-          if (e.dataTransfer) {
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', list.id);
+        attachLongPressReorder({
+          el: tile,
+          container: grid,
+          itemSelector: '.cat-tile',
+          onReorder: (fromIdx, toIdx) => {
+            const [moved] = profile.lists.splice(fromIdx, 1);
+            profile.lists.splice(toIdx, 0, moved);
+            saveState();
+            render();
           }
-        });
-
-        tile.addEventListener('dragend', () => {
-          draggedListId = null;
-          tile.classList.remove('dragging');
-          document.querySelectorAll('.cat-tile.drag-over').forEach(el => el.classList.remove('drag-over'));
-        });
-attachLongPressReorder({
-  el: tile,
-  container: grid,
-  itemSelector: '.cat-tile',
-  onReorder: (fromIdx, toIdx) => {
-    const [moved] = profile.lists.splice(fromIdx, 1);
-    profile.lists.splice(toIdx, 0, moved);
-    saveState();
-    render();
-  }
-});
-        tile.addEventListener('dragover', e => {
-          e.preventDefault();
-          if (draggedListId && draggedListId !== list.id) {
-            tile.classList.add('drag-over');
-          }
-        });
-
-        tile.addEventListener('dragleave', () => {
-          tile.classList.remove('drag-over');
-        });
-
-        tile.addEventListener('drop', e => {
-          e.preventDefault();
-          tile.classList.remove('drag-over');
-          const sourceId = draggedListId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
-          reorderLists(sourceId, list.id);
         });
 
         const top = document.createElement('div');
@@ -1809,7 +1740,7 @@ attachLongPressReorder({
 
       const hint = document.createElement('div');
       hint.className = 'drag-hint';
-      hint.textContent = 'Astuce : glisse-dépose une tuile pour changer l’ordre des listes, ou clique sur ✎ pour choisir couleur et dessin.';
+      hint.textContent = 'Astuce : maintiens appuyé 350 ms sur une tuile puis glisse pour changer l’ordre des listes, ou clique sur ✎ pour choisir couleur et dessin.';
       root.appendChild(hint);
     }
 
@@ -2144,25 +2075,24 @@ attachLongPressReorder({
 
         row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
         card.appendChild(row);
-        row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
-card.appendChild(row);
 
-attachLongPressReorder({
-  el: row,
-  container: card,
-  itemSelector: '.item-row',
-  onReorder: (fromIdx, toIdx) => {
-    const currentList = getCurrentList();
-    if (!currentList || !Array.isArray(currentList.items)) return;
-    if (fromIdx < 0 || fromIdx >= currentList.items.length) return;
-    if (toIdx < 0 || toIdx >= currentList.items.length) return;
+        attachLongPressReorder({
+          el: row,
+          container: card,
+          itemSelector: '.item-row',
+          onReorder: (fromIdx, toIdx) => {
+            const currentList = getCurrentList();
+            if (!currentList || !Array.isArray(currentList.items)) return;
+            if (fromIdx < 0 || fromIdx >= currentList.items.length) return;
+            if (toIdx < 0 || toIdx >= currentList.items.length) return;
 
-    const [moved] = currentList.items.splice(fromIdx, 1);
-    currentList.items.splice(toIdx, 0, moved);
-    saveState();
-    render();
-  }
-});      });
+            const [moved] = currentList.items.splice(fromIdx, 1);
+            currentList.items.splice(toIdx, 0, moved);
+            saveState();
+            render();
+          }
+        });
+      });
 
       root.appendChild(card);
       updatePrintHeader();
@@ -2480,7 +2410,7 @@ attachLongPressReorder({
       }
     });
 
- render();
+    render();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -2542,32 +2472,33 @@ attachLongPressReorder({
     }
 
     pullCloudState();
+
     (function initThemeToggle() {
-    const STORAGE_KEY = 'topdepart_theme';
-    const root = document.documentElement;
-    const btn = document.getElementById('themeToggleBtn');
+      const STORAGE_KEY = 'topdepart_theme';
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
 
-    function applyTheme(theme) {
-      if (theme === 'light') {
-        root.setAttribute('data-theme', 'light');
-        if (btn) btn.textContent = '🌙 Sombre';
-      } else {
-        root.removeAttribute('data-theme');
-        if (btn) btn.textContent = '☀️ Clair';
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          root.setAttribute('data-theme', 'light');
+          if (btn) btn.textContent = '🌙 Sombre';
+        } else {
+          root.removeAttribute('data-theme');
+          if (btn) btn.textContent = '☀️ Clair';
+        }
       }
-    }
 
-    const savedTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
-    applyTheme(savedTheme);
+      const savedTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
+      applyTheme(savedTheme);
 
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        localStorage.setItem(STORAGE_KEY, nextTheme);
-        applyTheme(nextTheme);
-      });
-    }
-  })();
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          localStorage.setItem(STORAGE_KEY, nextTheme);
+          applyTheme(nextTheme);
+        });
+      }
+    })();
 
     const homeBtn = document.getElementById('homeBtn');
     if (homeBtn && typeof state !== 'undefined' && typeof render === 'function') {
@@ -2579,6 +2510,5 @@ attachLongPressReorder({
       });
     }
   </script>
-
 </body>
 </html>
