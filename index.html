@@ -1496,10 +1496,17 @@
         getSiblings().forEach(node => node.classList.remove('drag-over-target'));
       };
 
-      const detachDocListeners = () => {
+      const handleTouchMove = (e) => {
+        if (isDragging && e.cancelable) {
+          e.preventDefault();
+        }
+      };
+
+      const detachListeners = () => {
         document.removeEventListener('pointermove', handleMove);
         document.removeEventListener('pointerup', handleUp);
         document.removeEventListener('pointercancel', handleUp);
+        document.removeEventListener('touchmove', handleTouchMove);
       };
 
       const cleanup = (triggerClickSuppression) => {
@@ -1507,9 +1514,12 @@
           clearTimeout(pressTimer);
           pressTimer = null;
         }
-        detachDocListeners();
+        detachListeners();
         if (triggerClickSuppression) {
           suppressClickUntil = Date.now() + 350;
+        }
+        if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
+          try { el.releasePointerCapture(activePointerId); } catch (_) {}
         }
         activePointerId = null;
         isDragging = false;
@@ -1595,11 +1605,15 @@
         document.addEventListener('pointermove', handleMove, { passive: false });
         document.addEventListener('pointerup', handleUp);
         document.addEventListener('pointercancel', handleUp);
+        document.addEventListener('touchmove', handleTouchMove, { passive: false });
 
         pressTimer = setTimeout(() => {
           isDragging = true;
           el.style.touchAction = 'none';
           el.classList.add('drag-ready', 'is-dragging');
+          if (el.setPointerCapture) {
+            try { el.setPointerCapture(activePointerId); } catch (_) {}
+          }
           if (navigator.vibrate) {
             try { navigator.vibrate(25); } catch (_) {}
           }
