@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topdepart-v26
+const CACHE_NAME = 'topdepart-v27
   ';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
