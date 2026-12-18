@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Départ</title>
+  <title>Top Depart</title>
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f1012" />
   <style>
-    /* Design tokens & thème sombre par défaut */
     :root {
       --bg: #0f1012;
       --surface: #17191d;
@@ -359,6 +359,7 @@
     .cat-tools {
       display: flex;
       gap: 4px;
+      align-items: center;
     }
 
     .tile-mini-btn {
@@ -390,6 +391,53 @@
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 14px;
+    }
+
+    /* Poignée de glisser dédiée ⋮⋮ */
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      letter-spacing: -2px;
+      cursor: grab;
+      touch-action: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      flex-shrink: 0;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .drag-handle:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .cat-tile .drag-handle {
+      width: 26px;
+      height: 26px;
+      font-size: 1rem;
+      background: rgba(15, 16, 18, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    :root[data-theme="light"] .cat-tile .drag-handle {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(0, 0, 0, 0.1);
     }
 
     /* Écran 3 : détail d'une liste */
@@ -508,7 +556,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 10px 14px 10px 6px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -619,7 +667,7 @@
       font-size: 0.92rem;
     }
 
-    /* Modales et message non bloquant */
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -644,10 +692,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
-    }
-
-    .modal.modal-sm {
-      max-width: 420px;
     }
 
     .modal-header {
@@ -686,8 +730,8 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .swatches {
@@ -791,36 +835,28 @@
       border-top: 1px solid var(--border);
     }
 
-    .toast-banner {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 70;
-    }
-
-    .toast-banner.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     @media (max-width: 640px) {
       .home-grid {
         grid-template-columns: 1fr;
       }
 
       .grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .grid-2 > * {
+        padding: 8px 4px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+
+      .grid-2 h2,
+      .grid-2 h3 {
+        font-size: 0.72rem;
+        line-height: 1.2;
+        word-break: break-word;
       }
 
       .search-input {
@@ -835,7 +871,7 @@
 
       .item-text,
       .edit-text-input {
-        flex: 1 1 calc(100% - 30px);
+        flex: 1 1 calc(100% - 66px);
         word-break: normal;
         overflow-wrap: anywhere;
       }
@@ -852,6 +888,59 @@
       .edit-item-btn,
       .del-item-btn {
         padding: 4px 5px;
+      }
+    }
+
+    @media (orientation: portrait) {
+      .grid-2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .grid-2 > * {
+        padding: 8px 4px;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+      .grid-2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .grid-2 > * {
+        padding: 8px 4px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 640px) and (orientation: portrait) {
+      .grid-2,
+      .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px;
+      }
+
+      .grid-2 .cat-tile,
+      .category-grid .cat-tile {
+        aspect-ratio: auto;
+        min-height: 92px;
+        padding: 7px 4px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+
+      .grid-2 .cat-name,
+      .category-grid .cat-name {
+        font-size: 0.72rem !important;
+        line-height: 1.15 !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
       }
     }
 
@@ -872,8 +961,8 @@
       .move-btn,
       .edit-item-btn,
       .del-item-btn,
-      .modal-backdrop,
-      .toast-banner {
+      .drag-handle,
+      .modal-backdrop {
         display: none !important;
       }
 
@@ -983,17 +1072,12 @@
       }
     }
 
-    .cat-tile,
-    .item-row {
-      touch-action: pan-y;
-    }
-
-    .drag-ready,
     .is-dragging,
     .is-dragging * {
       touch-action: none !important;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .is-dragging {
@@ -1005,7 +1089,7 @@
     }
 
     .drag-over-target {
-      outline: 2px dashed currentColor;
+      outline: 2px dashed var(--accent);
       outline-offset: -2px;
     }
   </style>
@@ -1019,10 +1103,10 @@
       </div>
 
       <div class="header-actions">
-        <button id="openImportBtn" type="button">Importer Keep</button>
+        <button id="openImportBtn">Importer Keep</button>
         <button id="themeToggleBtn" type="button" title="Changer de thème" aria-label="Changer de thème">☀️ Clair</button>
-        <button id="exportJsonBtn" type="button" title="Exporter une sauvegarde JSON">Export JSON</button>
-        <button id="importJsonTriggerBtn" type="button" title="Importer une sauvegarde JSON">Import JSON</button>
+        <button id="exportJsonBtn" title="Exporter une sauvegarde JSON">Export JSON</button>
+        <button id="importJsonTriggerBtn" title="Importer une sauvegarde JSON">Import JSON</button>
         <button id="homeBtn" type="button" title="Retour à l'accueil">🏠 Accueil</button>
         <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
       </div>
@@ -1031,12 +1115,11 @@
 
   <main id="appRoot"></main>
 
-  <!-- Modale création / édition de liste -->
   <div class="modal-backdrop" id="listModal">
     <div class="modal">
       <div class="modal-header">
         <h2 id="listModalTitle">Nouvelle liste</h2>
-        <button class="ghost" type="button" id="closeListModalBtn" aria-label="Fermer">✕</button>
+        <button class="ghost" id="closeListModalBtn" aria-label="Fermer">✕</button>
       </div>
 
       <div class="field">
@@ -1061,12 +1144,11 @@
     </div>
   </div>
 
-  <!-- Modale import Google Keep -->
   <div class="modal-backdrop" id="importModal">
     <div class="modal">
       <div class="modal-header">
         <h2><span class="brand-dot"></span> Importer depuis Google Keep</h2>
-        <button class="ghost" type="button" id="closeImportBtn" aria-label="Fermer">✕</button>
+        <button class="ghost" id="closeImportBtn" aria-label="Fermer">✕</button>
       </div>
 
       <div class="field">
@@ -1107,30 +1189,8 @@
     </div>
   </div>
 
-  <!-- Modale de confirmation non bloquante -->
-  <div class="modal-backdrop" id="confirmModal">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h2 id="confirmModalTitle">Confirmation</h2>
-        <button class="ghost" type="button" id="closeConfirmBtn" aria-label="Fermer">✕</button>
-      </div>
-      <p id="confirmModalMessage" style="color:var(--muted); font-size:0.92rem;"></p>
-      <div class="modal-footer">
-        <button type="button" id="cancelConfirmBtn">Annuler</button>
-        <button type="button" class="primary" id="okConfirmBtn">Confirmer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notification discrète -->
-  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
-
   <script>
-    /**
-     * Configuration et constantes globales de l'application Top Départ.
-     */
-    const STORAGE_KEY = 'topdepart_v2_data';
-    const THEME_STORAGE_KEY = 'topdepart_theme';
+    const STORAGE_KEY = 'capdepart_v2_data';
     const COLORS = ['#e03e3e', '#d97706', '#2563eb', '#0d9488', '#7c3aed', '#db2777', '#65a30d', '#64748b'];
     const ICONS = ['🚐', '✈️', '👕', '📄', '🩺', '🛠️', '🍳', '🔌', '🎒', '🥾', '🧴', '📌'];
 
@@ -1231,64 +1291,8 @@
       }
     };
 
-    /**
-     * Affiche un message toast temporaire non bloquant.
-     */
-    let toastTimer = null;
-    function showToast(message) {
-      const banner = document.getElementById('toastBanner');
-      if (!banner) return;
-      banner.textContent = message;
-      banner.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        banner.classList.remove('show');
-      }, 2600);
-    }
-
-    /**
-     * Modale de confirmation personnalisée (remplace window.confirm).
-     */
-    let pendingConfirmCallback = null;
-    const confirmModal = document.getElementById('confirmModal');
-    const confirmModalTitle = document.getElementById('confirmModalTitle');
-    const confirmModalMessage = document.getElementById('confirmModalMessage');
-
-    function openConfirmModal({ title, message, onConfirm }) {
-      confirmModalTitle.textContent = title || 'Confirmation';
-      confirmModalMessage.textContent = message || '';
-      pendingConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
-      confirmModal.classList.add('open');
-    }
-
-    function closeConfirmModal() {
-      confirmModal.classList.remove('open');
-      pendingConfirmCallback = null;
-    }
-
-    document.getElementById('closeConfirmBtn').addEventListener('click', closeConfirmModal);
-    document.getElementById('cancelConfirmBtn').addEventListener('click', closeConfirmModal);
-    confirmModal.addEventListener('click', e => {
-      if (e.target === confirmModal) closeConfirmModal();
-    });
-    document.getElementById('okConfirmBtn').addEventListener('click', () => {
-      const cb = pendingConfirmCallback;
-      closeConfirmModal();
-      if (cb) cb();
-    });
-
-    /**
-     * Fonctions de clonage, normalisation et persistance de l'état.
-     */
     function cloneDefault() {
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function fallbackIcon(key, idx) {
-      const pool = key === 'fourgon'
-        ? ['🛠️', '👕', '📄', '🍳', '🔌', '🥾', '📌']
-        : ['👕', '🩺', '🔌', '📄', '🎒', '🧴', '📌'];
-      return pool[idx % pool.length];
     }
 
     function normalizeState(parsed) {
@@ -1304,7 +1308,7 @@
             base.profiles[key].lists = srcProf.lists.map((l, idx) => ({
               id: l.id || `${key}-list-${idx}`,
               name: l.name || `Liste ${idx + 1}`,
-              icon: l.icon || fallbackIcon(key, idx),
+              icon: l.icon || COLORS_OR_ICON_FALLBACK(key, idx),
               color: l.color || COLORS[idx % COLORS.length],
               items: Array.isArray(l.items) ? l.items : []
             }));
@@ -1318,13 +1322,17 @@
       return base;
     }
 
+    function COLORS_OR_ICON_FALLBACK(key, idx) {
+      const pool = key === 'fourgon' ? ['🛠️', '👕', '📄', '🍳', '🔌', '🥾', '📌'] : ['👕', '🩺', '🔌', '📄', '🎒', '🧴', '📌'];
+      return pool[idx % pool.length];
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneDefault();
         return normalizeState(JSON.parse(raw));
-      } catch (err) {
-        console.error('Erreur chargement état local :', err);
+      } catch {
         return cloneDefault();
       }
     }
@@ -1341,9 +1349,7 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Erreur sauvegarde état local :', err);
-      }
+      } catch {}
     }
 
     function getCurrentProfile() {
@@ -1356,9 +1362,6 @@
       return profile.lists.find(l => l.id === state.activeListId) || null;
     }
 
-    /**
-     * Illustrations SVG pour les modes Fourgon et Voyage en avion.
-     */
     function getModeIllustrationSVG(key) {
       if (key === 'fourgon') {
         return `
@@ -1426,9 +1429,6 @@
       `;
     }
 
-    /**
-     * Déplace un élément dans le tableau réel de la liste courante.
-     */
     function moveItem(itemId, direction) {
       const currentList = getCurrentList();
       if (!currentList) return;
@@ -1442,9 +1442,6 @@
       render();
     }
 
-    /**
-     * Met à jour l'en-tête d'impression.
-     */
     function updatePrintHeader() {
       const profile = getCurrentProfile();
       const currentList = getCurrentList();
@@ -1458,16 +1455,12 @@
       });
       titleEl.textContent = currentList
         ? `${profile.label} — ${currentList.name}`
-        : `Top Départ — ${profile.label}`;
-      metaEl.textContent = `Top Départ · ${dateStr}`;
+        : `CapDépart — ${profile.label}`;
+      metaEl.textContent = `CapDépart · ${dateStr}`;
     }
 
-    /**
-     * Point d'entrée de rendu selon la vue active.
-     */
     function render() {
       const root = document.getElementById('appRoot');
-      if (!root) return;
       root.innerHTML = '';
 
       if (state.view === 'home') {
@@ -1479,9 +1472,6 @@
       }
     }
 
-    /**
-     * Écran 1 : Accueil avec deux modes (Fourgon / Voyage en avion).
-     */
     function renderHome(root) {
       const grid = document.createElement('div');
       grid.className = 'home-grid';
@@ -1532,21 +1522,15 @@
       root.appendChild(grid);
     }
 
-    /**
-     * Réordonnancement par appui long (350 ms) compatible touch, pen et clic gauche souris,
-     * avec blocage explicite du défilement pendant le glisser.
-     */
-    function attachLongPressReorder({ el, container, itemSelector, onReorder }) {
+    /* Glisser-déposer immédiat via la poignée dédiée ⋮⋮ */
+    function attachHandleReorder({ handle, el, container, itemSelector, onReorder }) {
+      handle.draggable = false;
       el.draggable = false;
 
-      let pressTimer = null;
       let isDragging = false;
       let activePointerId = null;
-      let startX = 0;
-      let startY = 0;
       let fromIndex = -1;
       let currentTargetIndex = -1;
-      let suppressClickUntil = 0;
 
       const getSiblings = () => Array.from(container.querySelectorAll(itemSelector));
 
@@ -1554,10 +1538,9 @@
         getSiblings().forEach(node => node.classList.remove('drag-over-target'));
       };
 
-      const handleTouchStart = (e) => {
-        if (isDragging && e.cancelable) {
-          e.preventDefault();
-        }
+      const preventContext = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
       };
 
       const handleTouchMove = (e) => {
@@ -1570,26 +1553,18 @@
         document.removeEventListener('pointermove', handleMove);
         document.removeEventListener('pointerup', handleUp);
         document.removeEventListener('pointercancel', handleUp);
-        document.removeEventListener('touchstart', handleTouchStart);
         document.removeEventListener('touchmove', handleTouchMove);
+        document.removeEventListener('contextmenu', preventContext, true);
       };
 
-      const cleanup = (triggerClickSuppression) => {
-        if (pressTimer !== null) {
-          clearTimeout(pressTimer);
-          pressTimer = null;
-        }
+      const cleanup = () => {
         detachListeners();
-        if (triggerClickSuppression) {
-          suppressClickUntil = Date.now() + 350;
-        }
-        if (activePointerId !== null && el.hasPointerCapture && el.hasPointerCapture(activePointerId)) {
-          try { el.releasePointerCapture(activePointerId); } catch (_) {}
+        if (activePointerId !== null && handle.hasPointerCapture && handle.hasPointerCapture(activePointerId)) {
+          try { handle.releasePointerCapture(activePointerId); } catch (_) {}
         }
         activePointerId = null;
         isDragging = false;
-        el.style.touchAction = '';
-        el.classList.remove('is-dragging', 'drag-ready');
+        el.classList.remove('is-dragging');
         clearTargets();
       };
 
@@ -1615,21 +1590,8 @@
       };
 
       const handleMove = (e) => {
-        if (activePointerId !== null && e.pointerId !== activePointerId) return;
-
-        const dx = Math.abs(e.clientX - startX);
-        const dy = Math.abs(e.clientY - startY);
-
-        if (!isDragging) {
-          if (dx > 12 || dy > 12) {
-            cleanup(false);
-          }
-          return;
-        }
-
-        if (e.cancelable) {
-          e.preventDefault();
-        }
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        if (e.cancelable) e.preventDefault();
 
         const idx = findTargetIndex(e.clientX, e.clientY);
         const siblings = getSiblings();
@@ -1648,53 +1610,48 @@
         const finalFrom = fromIndex;
         const finalTo = currentTargetIndex;
         const wasDragging = isDragging;
-        cleanup(wasDragging);
+        cleanup();
 
         if (wasDragging && finalFrom !== -1 && finalTo !== -1 && finalFrom !== finalTo) {
           onReorder(finalFrom, finalTo);
         }
       };
 
-      el.addEventListener('pointerdown', (e) => {
+      handle.addEventListener('contextmenu', preventContext);
+
+      handle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+
+      handle.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        if (e.pointerType !== 'touch' && e.pointerType !== 'pen' && e.pointerType !== 'mouse') return;
-        if (e.target.closest('button, input, a, label')) return;
+        e.preventDefault();
+        e.stopPropagation();
 
-        cleanup(false);
+        cleanup();
 
+        isDragging = true;
         activePointerId = e.pointerId;
-        startX = e.clientX;
-        startY = e.clientY;
         fromIndex = getSiblings().indexOf(el);
         currentTargetIndex = fromIndex;
+        el.classList.add('is-dragging');
+
+        if (handle.setPointerCapture) {
+          try { handle.setPointerCapture(activePointerId); } catch (_) {}
+        }
+        if (navigator.vibrate) {
+          try { navigator.vibrate(15); } catch (_) {}
+        }
 
         document.addEventListener('pointermove', handleMove, { passive: false });
         document.addEventListener('pointerup', handleUp);
         document.addEventListener('pointercancel', handleUp);
-        document.addEventListener('touchstart', handleTouchStart, { passive: false });
         document.addEventListener('touchmove', handleTouchMove, { passive: false });
-
-        pressTimer = setTimeout(() => {
-          isDragging = true;
-          el.style.touchAction = 'none';
-          el.classList.add('drag-ready', 'is-dragging');
-          if (navigator.vibrate) {
-            try { navigator.vibrate(25); } catch (_) {}
-          }
-        }, 350);
+        document.addEventListener('contextmenu', preventContext, true);
       });
-
-      el.addEventListener('click', (e) => {
-        if (Date.now() < suppressClickUntil) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      }, true);
     }
 
-    /**
-     * Écran 2 : Tuiles de catégories personnalisables et réordonnables.
-     */
     function renderCategories(root) {
       const profile = getCurrentProfile();
       const modeIcon = state.activeProfile === 'fourgon' ? '🚐' : '✈️';
@@ -1728,18 +1685,6 @@
         tile.className = 'cat-tile';
         tile.style.setProperty('--tile-color', list.color || '#e03e3e');
 
-        attachLongPressReorder({
-          el: tile,
-          container: grid,
-          itemSelector: '.cat-tile',
-          onReorder: (fromIdx, toIdx) => {
-            const [moved] = profile.lists.splice(fromIdx, 1);
-            profile.lists.splice(toIdx, 0, moved);
-            saveState();
-            render();
-          }
-        });
-
         const top = document.createElement('div');
         top.className = 'cat-top';
 
@@ -1749,6 +1694,13 @@
 
         const tools = document.createElement('div');
         tools.className = 'cat-tools';
+
+        const handle = document.createElement('button');
+        handle.type = 'button';
+        handle.className = 'drag-handle';
+        handle.textContent = '⋮⋮';
+        handle.title = 'Glisser pour déplacer';
+        handle.setAttribute('aria-label', 'Glisser pour déplacer cette liste');
 
         const styleBtn = document.createElement('button');
         styleBtn.type = 'button';
@@ -1767,20 +1719,27 @@
         delBtn.title = 'Supprimer cette liste';
         delBtn.addEventListener('click', e => {
           e.stopPropagation();
-          openConfirmModal({
-            title: 'Supprimer la liste',
-            message: `Supprimer la liste "${list.name}" ?`,
-            onConfirm: () => {
-              profile.lists = profile.lists.filter(l => l.id !== list.id);
-              saveState();
-              render();
-              showToast('Liste supprimée.');
-            }
-          });
+          if (!confirm(`Supprimer la liste "${list.name}" ?`)) return;
+          profile.lists = profile.lists.filter(l => l.id !== list.id);
+          saveState();
+          render();
         });
 
-        tools.append(styleBtn, delBtn);
+        tools.append(handle, styleBtn, delBtn);
         top.append(iconEl, tools);
+
+        attachHandleReorder({
+          handle,
+          el: tile,
+          container: grid,
+          itemSelector: '.cat-tile',
+          onReorder: (fromIdx, toIdx) => {
+            const [moved] = profile.lists.splice(fromIdx, 1);
+            profile.lists.splice(toIdx, 0, moved);
+            saveState();
+            render();
+          }
+        });
 
         const bottom = document.createElement('div');
         const nameEl = document.createElement('div');
@@ -1813,14 +1772,10 @@
 
       const hint = document.createElement('div');
       hint.className = 'drag-hint';
-      hint.textContent = 'Astuce : maintiens appuyé 350 ms sur une tuile puis glisse pour changer l’ordre des listes, ou clique sur ✎ pour choisir couleur et dessin.';
+      hint.textContent = 'Astuce : glisse la poignée ⋮⋮ pour changer l’ordre des listes, ou clique sur ✎ pour choisir couleur et dessin.';
       root.appendChild(hint);
     }
 
-    /**
-     * Écran 3 : Détail d'une liste avec tri visuel des éléments cochés en bas
-     * sans altérer l'ordre d'origine enregistré dans currentList.items.
-     */
     function renderListDetail(root) {
       const profile = getCurrentProfile();
       const currentList = getCurrentList();
@@ -2016,6 +1971,14 @@
         const row = document.createElement('div');
         row.className = 'item-row' + (item.checked ? ' checked' : '');
 
+        const handle = document.createElement('button');
+        handle.type = 'button';
+        handle.className = 'drag-handle';
+        handle.textContent = '⋮⋮';
+        handle.title = 'Glisser pour déplacer';
+        handle.setAttribute('aria-label', 'Glisser pour déplacer');
+        row.appendChild(handle);
+
         const cb = document.createElement('input');
         cb.type = 'checkbox';
         cb.className = 'item-check';
@@ -2155,18 +2118,24 @@
         row.append(upBtn, downBtn, qtyBox, editBtn, delBtn);
         card.appendChild(row);
 
-        attachLongPressReorder({
+        attachHandleReorder({
+          handle,
           el: row,
           container: card,
           itemSelector: '.item-row',
           onReorder: (fromIdx, toIdx) => {
-            const listRef = getCurrentList();
-            if (!listRef || !Array.isArray(listRef.items)) return;
-            if (fromIdx < 0 || fromIdx >= listRef.items.length) return;
-            if (toIdx < 0 || toIdx >= listRef.items.length) return;
+            const currentList = getCurrentList();
+            if (!currentList || !Array.isArray(currentList.items)) return;
+            const fromItem = filtered[fromIdx];
+            const toItem = filtered[toIdx];
+            if (!fromItem || !toItem) return;
 
-            const [moved] = listRef.items.splice(fromIdx, 1);
-            listRef.items.splice(toIdx, 0, moved);
+            const realFrom = currentList.items.findIndex(i => i.id === fromItem.id);
+            const realTo = currentList.items.findIndex(i => i.id === toItem.id);
+            if (realFrom === -1 || realTo === -1) return;
+
+            const [moved] = currentList.items.splice(realFrom, 1);
+            currentList.items.splice(realTo, 0, moved);
             saveState();
             render();
           }
@@ -2177,9 +2146,6 @@
       updatePrintHeader();
     }
 
-    /**
-     * Gestion de la modale de création / édition d'une catégorie.
-     */
     const listModal = document.getElementById('listModal');
     const listModalTitle = document.getElementById('listModalTitle');
     const listNameInput = document.getElementById('listNameInput');
@@ -2288,9 +2254,6 @@
       render();
     });
 
-    /**
-     * Import depuis Google Keep avec détection des quantités.
-     */
     const importModal = document.getElementById('importModal');
     const keepRawInput = document.getElementById('keepRawInput');
     const targetProfileSelect = document.getElementById('targetProfileSelect');
@@ -2431,8 +2394,7 @@
       const targetList = state.profiles[profKey]?.lists.find(l => l.id === listId);
       if (!targetList) return;
 
-      const imported = previewItems.filter(i => i.selected);
-      imported.forEach((item, idx) => {
+      previewItems.filter(i => i.selected).forEach((item, idx) => {
         targetList.items.push({
           id: `imp-${Date.now()}-${idx}`,
           text: item.text,
@@ -2447,37 +2409,24 @@
       saveState();
       closeImportModal();
       render();
-      showToast(`${imported.length} élément${imported.length > 1 ? 's' : ''} importé${imported.length > 1 ? 's' : ''}.`);
     });
 
-    /**
-     * Actions d'en-tête : accueil, thème, export et import JSON.
-     */
-    function goHome() {
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
       state.view = 'home';
       state.activeListId = null;
       editingItemId = null;
       saveState();
       render();
-    }
-
-    document.getElementById('brandHomeBtn').addEventListener('click', goHome);
-    document.getElementById('homeBtn').addEventListener('click', goHome);
+    });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `topdepart-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Sauvegarde JSON exportée.');
-      } catch (err) {
-        console.error('Erreur export JSON :', err);
-        showToast('Impossible d’exporter le fichier JSON.');
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `capdepart-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
     document.getElementById('importJsonTriggerBtn').addEventListener('click', () => {
@@ -2491,7 +2440,7 @@
         const text = await file.text();
         const data = JSON.parse(text);
         if (!data.profiles || !data.profiles.fourgon || !data.profiles.avion) {
-          showToast('Fichier JSON non reconnu pour Top Départ.');
+          alert('Fichier JSON non reconnu pour CapDépart.');
           return;
         }
         state = normalizeState({
@@ -2502,19 +2451,78 @@
         });
         saveState();
         render();
-        showToast('Sauvegarde JSON importée.');
-      } catch (err) {
-        console.error('Erreur lecture JSON :', err);
-        showToast('Impossible de lire ce fichier JSON.');
+      } catch {
+        alert('Impossible de lire ce fichier JSON.');
       } finally {
         e.target.value = '';
       }
     });
 
-    /**
-     * Initialisation du thème clair / sombre.
-     */
+    render();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SB_URL = 'https://alitbbubadwgqqnogpzy.supabase.co';
+    const SB_KEY = 'sb_publishable_PC08npsAK63X1xOkKublhw_IyxJQAPb';
+    const sbClient = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+
+    let isApplyingCloud = false;
+    let cloudSyncTimer = null;
+
+    function pushStateToCloud() {
+      if (!sbClient || isApplyingCloud || typeof state === 'undefined') return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(async () => {
+        const payload = {
+          activeProfile: state.activeProfile || 'fourgon',
+          profiles: state.profiles
+        };
+        const { error } = await sbClient
+          .from('capdepart_state')
+          .upsert({ id: 'main', payload, updated_at: new Date().toISOString() });
+        if (error) console.error('Erreur envoi Supabase :', error);
+      }, 250);
+    }
+
+    const _baseSaveState = saveState;
+    saveState = function () {
+      _baseSaveState();
+      pushStateToCloud();
+    };
+
+    async function pullCloudState() {
+      if (!sbClient || typeof state === 'undefined') return;
+      const { data, error } = await sbClient
+        .from('capdepart_state')
+        .select('payload')
+        .eq('id', 'main')
+        .maybeSingle();
+
+      if (error) {
+        console.error('Erreur lecture Supabase :', error);
+        return;
+      }
+
+      if (data && data.payload && data.payload.profiles) {
+        isApplyingCloud = true;
+        state = normalizeState({
+          view: state.view,
+          activeProfile: data.payload.activeProfile || state.activeProfile,
+          activeListId: state.activeListId,
+          profiles: data.payload.profiles
+        });
+        _baseSaveState();
+        render();
+        isApplyingCloud = false;
+      } else {
+        pushStateToCloud();
+      }
+    }
+
+    pullCloudState();
+
     (function initThemeToggle() {
+      const STORAGE_KEY = 'topdepart_theme';
       const root = document.documentElement;
       const btn = document.getElementById('themeToggleBtn');
 
@@ -2528,26 +2536,27 @@
         }
       }
 
-      try {
-        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
-        applyTheme(savedTheme);
-      } catch (_) {
-        applyTheme('dark');
-      }
+      const savedTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
+      applyTheme(savedTheme);
 
       if (btn) {
         btn.addEventListener('click', () => {
           const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-          try {
-            localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-          } catch (_) {}
+          localStorage.setItem(STORAGE_KEY, nextTheme);
           applyTheme(nextTheme);
         });
       }
     })();
 
-    // Premier rendu au chargement
-    render();
+    const homeBtn = document.getElementById('homeBtn');
+    if (homeBtn && typeof state !== 'undefined' && typeof render === 'function') {
+      homeBtn.addEventListener('click', () => {
+        state.view = 'home';
+        state.activeListId = null;
+        if (typeof saveState === 'function') saveState();
+        render();
+      });
+    }
   </script>
 </body>
 </html>
